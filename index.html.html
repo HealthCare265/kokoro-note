@@ -4,60 +4,53 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>こころの整理ノート｜モヤモヤを整える無料セルフケアツール</title>
-  <meta name="description" content="普段は無料で使えるセルフケアノート。頭の中のモヤモヤを言葉にして整理し、必要なときだけ専門家へ1往復の相談ができます。" />
+  <meta name="description" content="頭の中のモヤモヤを書き出して、客観的に見つめるための無料セルフケアノート。認知行動療法（CBT）やACTの視点で思考を整理し、必要なときだけ専門家へフィードバックを依頼できます。" />
 
-  <!-- OGP設定（SNS・LINEシェア時のカード表示） -->
+  <!-- OGP / SNSシェア設定 -->
   <meta property="og:title" content="こころの整理ノート｜モヤモヤを整える無料セルフケアツール" />
-  <meta property="og:description" content="普段は無料で使えるセルフケアノート。頭の中のモヤモヤを言葉にして整理し、必要なときだけ専門家へ1往復の相談ができます。" />
+  <meta property="og:description" content="頭の中のモヤモヤを書き出して客観的に見つめるセルフケアノート。普段は無料・ブラウザ完結で使え、必要なときだけ1往復のフィードバックを依頼できます。" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kokoro-note-two.vercel.app" />
   <meta property="og:site_name" content="こころの整理ノート" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="こころの整理ノート｜モヤモヤを整える無料セルフケアツール" />
+  <meta name="twitter:description" content="頭の中のモヤモヤを書き出して客観的に見つめる無料セルフケアノート。認知行動療法・ACTベース。" />
 
-  <!-- ノートと若葉のSVGファビコン -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233D6B5E'/%3E%3Crect x='16' y='12' width='32' height='40' rx='5' fill='%23FAF9F6'/%3E%3Cpath d='M32 42V26M32 33c-5-6-10-4-10 1 0 4 5 5 10-1zm0-4c5-6 10-4 10 1 0 4-5 5-10-1z' stroke='%233D6B5E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <!-- ファビコン（インラインSVG） -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234A7C6F'/%3E%3Cpath d='M32 50c-10-5.5-16-14.5-16-25.5C16 18 23 12.5 32 10c9 2.5 16 8 16 14.5C48 35.5 42 44.5 32 50z' fill='%23EEF4F2'/%3E%3Cpath d='M32 50V22' stroke='%234A7C6F' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
+  <!-- Google Fonts & Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Noto Sans JP"', 'Inter', 'sans-serif'],
+            sans: ['"Noto Sans JP"', 'sans-serif'],
           },
           colors: {
-            cream: '#FAF9F6',
-            sand: '#F2EFE9',
-            paper: '#FFFFFF',
+            canvas: '#F8F9F7',
+            card: '#FFFFFF',
+            borderline: '#E5EAE6',
             sage: {
-              50: '#F2F6F4',
-              100: '#E1EBE7',
-              200: '#C3D7CF',
-              500: '#4A7C6E',
-              600: '#3D6B5E',
-              700: '#2E5248',
+              DEFAULT: '#4A7C6F',
+              hover: '#3B6459',
+              tint: '#EEF4F2',
+              light: '#D7E6E1',
+              dark: '#2E5148',
             },
-            slatecalm: {
-              50: '#F1F5F8',
-              100: '#E1EAF1',
-              500: '#4E6B82',
-              600: '#3B5468',
-              700: '#2B3E4D',
+            sand: {
+              DEFAULT: '#D98A4E',
+              tint: '#FDF6F0',
+              border: '#F2D8C2',
+              dark: '#A65F29',
             },
-            warm: {
-              50: '#FDF8F2',
-              100: '#F9ECDC',
-              200: '#F0D5B6',
-              600: '#B86B2B',
-              700: '#94521C',
-            },
-            ink: '#262C33',
-            muted: '#646E78',
+            charcoal: '#263238',
+            subtext: '#5A676D',
           },
         },
       },
@@ -66,18 +59,18 @@
 
   <style>
     body {
-      background-color: #FAF9F6;
-      color: #262C33;
+      background-color: #F8F9F7;
+      color: #263238;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* カスタムスライダー */
+    /* レンジスライダーのカスタムスタイル */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       height: 8px;
       border-radius: 9999px;
-      background: #E1EBE7;
+      background: #DCE6E2;
       outline: none;
     }
     input[type="range"]::-webkit-slider-thumb {
@@ -86,122 +79,132 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: #3D6B5E;
+      background: #4A7C6F;
       cursor: pointer;
       border: 3px solid #FFFFFF;
-      box-shadow: 0 2px 6px rgba(46, 82, 72, 0.25);
+      box-shadow: 0 2px 6px rgba(46, 81, 72, 0.25);
       transition: transform 0.15s ease;
     }
     input[type="range"]::-webkit-slider-thumb:hover {
       transform: scale(1.1);
     }
 
-    /* ACT 脱フュージョンアニメーション */
-    @keyframes floatCloud {
-      0% { opacity: 0; transform: translateY(18px) scale(1.03); }
+    /* ACT 脱フュージョン・アニメーション */
+    @keyframes floatThought {
+      0% { opacity: 0; transform: translateY(16px) scale(1.02); }
       35% { opacity: 1; transform: translateY(0px) scale(1); }
-      100% { opacity: 0.96; transform: translateY(-10px) scale(0.96); }
+      100% { opacity: 0.96; transform: translateY(-8px) scale(0.96); }
     }
-    @keyframes gentleBob {
-      0%, 100% { transform: translateY(-10px) scale(0.96); }
-      50% { transform: translateY(-16px) scale(0.95); }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(-8px) scale(0.96); }
+      50% { transform: translateY(-14px) scale(0.95); }
     }
-    .defusion-animate {
-      animation: floatCloud 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-                 gentleBob 4.5s ease-in-out 1.7s infinite;
+    .defusion-card-anim {
+      animation: floatThought 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                 gentleFloat 4.5s ease-in-out 1.5s infinite;
     }
 
-    /* トースト・モーダルアニメーション */
-    @keyframes toastIn {
-      from { opacity: 0; transform: translate(-50%, 14px); }
+    /* トースト＆モーダルアニメーション */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translate(-50%, 12px); }
       to { opacity: 1; transform: translate(-50%, 0); }
     }
-    .toast-enter { animation: toastIn 0.25s ease-out forwards; }
+    .toast-anim {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
 
-    @keyframes modalIn {
-      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+    @keyframes modalScaleIn {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .modal-enter { animation: modalIn 0.2s ease-out forwards; }
+    .modal-anim {
+      animation: modalScaleIn 0.2s ease-out forwards;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans selection:bg-sage-100 selection:text-sage-700">
+<body class="min-h-screen flex flex-col font-sans selection:bg-sage-tint selection:text-sage-dark">
 
-  <!-- ==========================================
-       ヘッダー
-  =========================================== -->
-  <header class="bg-paper/90 backdrop-blur-md border-b border-stone-200/80 sticky top-0 z-30">
+  <!-- =========================================================================
+       ヘッダー / ヒーローセクション
+  ========================================================================== -->
+  <header class="bg-card/90 backdrop-blur-md border-b border-borderline sticky top-0 z-30">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-sage-600 flex items-center justify-center text-white shadow-xs shrink-0">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-sage-tint border border-sage-light flex items-center justify-center text-sage shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5-2.5-7-6.5-7-11.5C5 6.5 8 4 12 3c4 1 7 3.5 7 6.5 0 5-2.5 9-7 11.5z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9" />
           </svg>
         </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight text-ink leading-tight">こころの整理ノート</h1>
-          <p class="text-[11px] sm:text-xs text-muted leading-snug mt-0.5">
-            普段は無料で使えるセルフケアノート。必要な時だけ専門家へ1往復の相談ができます。
-          </p>
-        </div>
+        <span class="font-bold text-base sm:text-lg tracking-tight text-charcoal">こころの整理ノート</span>
       </div>
 
-      <button type="button" onclick="switchMainTab('records')"
-        class="text-xs font-semibold text-sage-700 bg-sage-50 hover:bg-sage-100 border border-sage-200/80 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shrink-0">
+      <button type="button" onclick="switchTab('records')"
+        class="text-xs font-semibold text-sage-dark bg-sage-tint hover:bg-sage-light/70 border border-sage-light px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shrink-0">
         <span>マイ記録</span>
-        <span id="header-record-count" class="bg-sage-600 text-white text-[11px] px-1.5 py-0.2 rounded-full">0</span>
+        <span id="header-badge-count" class="bg-sage text-white text-[11px] font-bold px-1.5 py-0.2 rounded-full">0</span>
       </button>
     </div>
   </header>
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
-    <!-- ==========================================
-         メインナビゲーション（4タブ）
-    =========================================== -->
-    <nav class="bg-sand p-1.5 rounded-2xl grid grid-cols-2 sm:grid-cols-4 gap-1.5 border border-stone-200/60" role="tablist">
-      <button id="tab-btn-cbt" type="button" role="tab" aria-selected="true" onclick="switchMainTab('cbt')"
-        class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-paper text-sage-700 shadow-sm text-center">
+    <!-- ヒーローカード -->
+    <section class="bg-card rounded-3xl border border-borderline p-5 sm:p-7 shadow-xs space-y-3">
+      <div class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-sage-dark bg-sage-tint border border-sage-light px-3 py-1 rounded-full">
+        <span>普段は無料・ブラウザ完結のセルフケアノート</span>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-bold text-charcoal leading-snug">
+        こころの整理ノート
+      </h1>
+      <p class="text-xs sm:text-sm text-subtext leading-relaxed">
+        頭の中のモヤモヤを書き出して、客観的に見つめるための小さなワークスペース。必要なときだけ、心理学の視点から1往復のフィードバックを受け取ることもできます。
+      </p>
+    </section>
+
+    <!-- =========================================================================
+         4タブ・ナビゲーション
+    ========================================================================== -->
+    <nav class="bg-[#EBF0EC] p-1.5 rounded-2xl grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="tablist">
+      <button id="tab-btn-cbt" type="button" role="tab" aria-selected="true" onclick="switchTab('cbt')"
+        class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-card text-sage-dark shadow-xs text-center">
         モヤモヤを分解する
-        <span class="block text-[10px] font-normal text-muted mt-0.5">CBTベース</span>
+        <span class="block text-[10px] font-normal text-subtext mt-0.5">認知行動療法ベース</span>
       </button>
 
-      <button id="tab-btn-act" type="button" role="tab" aria-selected="false" onclick="switchMainTab('act')"
-        class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-muted hover:text-ink text-center">
+      <button id="tab-btn-act" type="button" role="tab" aria-selected="false" onclick="switchTab('act')"
+        class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-subtext hover:text-charcoal text-center">
         考えすぎと距離をとる
-        <span class="block text-[10px] font-normal text-muted mt-0.5">ACT 脱フュージョン</span>
+        <span class="block text-[10px] font-normal text-subtext mt-0.5">ACT 脱フュージョン</span>
       </button>
 
-      <button id="tab-btn-matrix" type="button" role="tab" aria-selected="false" onclick="switchMainTab('matrix')"
-        class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-muted hover:text-ink text-center">
+      <button id="tab-btn-matrix" type="button" role="tab" aria-selected="false" onclick="switchTab('matrix')"
+        class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-subtext hover:text-charcoal text-center">
         今の自分マップ
-        <span class="block text-[10px] font-normal text-muted mt-0.5">ACT マトリックス</span>
+        <span class="block text-[10px] font-normal text-subtext mt-0.5">ACTマトリックス</span>
       </button>
 
-      <button id="tab-btn-records" type="button" role="tab" aria-selected="false" onclick="switchMainTab('records')"
-        class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-muted hover:text-ink text-center">
-        マイ記録＆相談
-        <span class="block text-[10px] font-normal text-muted mt-0.5">保存履歴・アドバイス依頼</span>
+      <button id="tab-btn-records" type="button" role="tab" aria-selected="false" onclick="switchTab('records')"
+        class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-subtext hover:text-charcoal text-center">
+        <span class="inline-flex items-center justify-center gap-1.5">
+          <span>マイ記録＆相談</span>
+          <span id="tab-badge-count" class="bg-sage text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+        </span>
+        <span class="block text-[10px] font-normal text-subtext mt-0.5">振り返り・相談依頼</span>
       </button>
     </nav>
 
-    <!-- ==========================================
+    <!-- =========================================================================
          タブ1：モヤモヤを分解する（CBT 4要素整理）
-    =========================================== -->
-    <section id="panel-cbt" class="bg-paper rounded-3xl border border-stone-200/80 p-5 sm:p-7 shadow-sm space-y-5">
-      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-stone-100 pb-4">
-        <div class="space-y-1.5 max-w-xl">
-          <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sage-700 bg-sage-50 px-2.5 py-0.5 rounded-full">
-            <span>このワークについて</span>
-          </div>
-          <h2 class="text-base sm:text-lg font-bold text-ink">モヤモヤを分解する（CBT 4要素整理）</h2>
-          <p class="text-xs text-muted leading-relaxed">
-            頭の中でごちゃ混ぜになった気持ちを「出来事・考え・感情・体の反応・行動」に分けて書き出します。事実と気持ちを切り分けるだけで、心の渋滞がすっとほどけやすくなります。
-          </p>
+    ========================================================================== -->
+    <section id="panel-cbt" class="bg-card rounded-3xl border border-borderline p-5 sm:p-7 shadow-xs space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-charcoal">モヤモヤを分解する</h2>
+          <p class="text-xs text-subtext mt-0.5">認知行動療法（CBT）ベース</p>
         </div>
-        <button type="button" onclick="applyExampleDirect('cbt')"
-          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage-50 hover:bg-sage-100 text-sage-700 border border-sage-200/80 transition flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="fillCbtExample()"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage-tint hover:bg-sage-light/80 text-sage-dark border border-sage-light transition flex items-center gap-1.5 shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
           </svg>
@@ -209,68 +212,88 @@
         </button>
       </div>
 
-      <div>
-        <label for="cbt-event" class="block text-sm font-semibold text-ink mb-1">出来事（客観的な事実）</label>
-        <textarea id="cbt-event" rows="2" placeholder="例：会議やゼミでうまく意見が言えず、あとから気まずくなった"
-          class="w-full rounded-xl border border-stone-200 bg-cream px-3.5 py-2.5 text-sm text-ink placeholder:text-stone-400 focus:bg-paper focus:border-sage-500 focus:ring-2 focus:ring-sage-100 outline-none transition resize-none"></textarea>
+      <!-- 3行ミニ解説ボックス -->
+      <div class="bg-sage-tint/70 border border-sage-light rounded-2xl p-4 text-xs sm:text-sm text-charcoal leading-relaxed">
+        つらい出来事があったとき、頭の中は「事実」「考え」「感情」「体の反応」がごちゃ混ぜになりがちです。4つの箱に書き出して切り分けるだけで、心の重さが少し軽くなります。
       </div>
 
+      <!-- 出来事 -->
+      <div>
+        <label for="cbt-event" class="block text-sm font-bold text-charcoal mb-1">出来事（カメラで撮れる客観的な事実）</label>
+        <textarea id="cbt-event" rows="2" placeholder="例：会議（またはゼミ）の発表で言葉に詰まり、予定より説明が短くなってしまった"
+          class="w-full rounded-xl border border-borderline bg-canvas/70 px-3.5 py-2.5 text-sm text-charcoal placeholder:text-slate-400 focus:bg-card focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
+      </div>
+
+      <!-- 4要素グリッド -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="bg-cream rounded-2xl border border-stone-200/70 p-4">
+        <!-- 頭に浮かんだ考え -->
+        <div class="bg-canvas/70 rounded-2xl border border-borderline p-4">
           <div class="flex items-center gap-2 mb-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-sage-600"></span>
-            <label for="cbt-cognition" class="text-sm font-semibold text-ink">頭に浮かんだ考え（認知）</label>
+            <span class="w-2.5 h-2.5 rounded-full bg-sage"></span>
+            <label for="cbt-cognition" class="text-sm font-bold text-charcoal">頭に浮かんだ考え（自動思考・認知）</label>
           </div>
-          <textarea id="cbt-cognition" rows="3" placeholder="例：「ダメな人だと思われたに違いない」"
-            class="w-full rounded-xl border border-stone-200 bg-paper px-3 py-2 text-sm text-ink placeholder:text-stone-400 focus:border-sage-500 focus:ring-2 focus:ring-sage-100 outline-none transition resize-none"></textarea>
+          <textarea id="cbt-cognition" rows="3" placeholder="例：「準備不足のダメな人だと思われたに違いない」「もう信頼を失った」"
+            class="w-full rounded-xl border border-borderline bg-card px-3 py-2 text-sm text-charcoal placeholder:text-slate-400 focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
         </div>
 
-        <div class="bg-cream rounded-2xl border border-stone-200/70 p-4 flex flex-col justify-between">
+        <!-- 感情と強さ -->
+        <div class="bg-canvas/70 rounded-2xl border border-borderline p-4 flex flex-col justify-between space-y-3">
           <div>
-            <div class="flex items-center gap-2 mb-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-              <label for="cbt-emotion" class="text-sm font-semibold text-ink">そのときの感情</label>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-sand"></span>
+              <label for="cbt-emotion" class="text-sm font-bold text-charcoal">感情と強さ</label>
+            </div>
+            <!-- クイック選択チップ -->
+            <div class="flex flex-wrap gap-1.5 mb-2" id="emotion-chips">
+              <button type="button" onclick="toggleEmotionChip('不安')" class="emotion-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-card border border-borderline text-subtext hover:border-sage hover:text-sage-dark transition">不安</button>
+              <button type="button" onclick="toggleEmotionChip('焦り')" class="emotion-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-card border border-borderline text-subtext hover:border-sage hover:text-sage-dark transition">焦り</button>
+              <button type="button" onclick="toggleEmotionChip('落ち込み')" class="emotion-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-card border border-borderline text-subtext hover:border-sage hover:text-sage-dark transition">落ち込み</button>
+              <button type="button" onclick="toggleEmotionChip('怒り')" class="emotion-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-card border border-borderline text-subtext hover:border-sage hover:text-sage-dark transition">怒り</button>
+              <button type="button" onclick="toggleEmotionChip('罪悪感')" class="emotion-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-card border border-borderline text-subtext hover:border-sage hover:text-sage-dark transition">罪悪感</button>
             </div>
             <input id="cbt-emotion" type="text" placeholder="例：焦り、落ち込み、恥ずかしさ"
-              class="w-full rounded-xl border border-stone-200 bg-paper px-3 py-2 text-sm text-ink placeholder:text-stone-400 focus:border-sage-500 focus:ring-2 focus:ring-sage-100 outline-none transition" />
+              class="w-full rounded-xl border border-borderline bg-card px-3 py-2 text-sm text-charcoal placeholder:text-slate-400 focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition" />
           </div>
-          <div class="mt-3 pt-3 border-t border-stone-200/60">
+
+          <div class="pt-2 border-t border-borderline">
             <div class="flex items-center justify-between text-xs mb-1.5">
-              <span class="text-muted font-medium">気持ちの強さ（0〜100%）</span>
-              <span id="cbt-intensity-val" class="font-bold text-sage-700 bg-sage-50 px-2 py-0.5 rounded-md">60%</span>
+              <span class="text-subtext font-medium">気持ちの強さ（0〜100%）</span>
+              <span id="cbt-intensity-val" class="font-bold text-sage-dark bg-sage-tint px-2 py-0.5 rounded-md">65%</span>
             </div>
-            <input id="cbt-intensity" type="range" min="0" max="100" value="60" class="w-full"
+            <input id="cbt-intensity" type="range" min="0" max="100" value="65" class="w-full"
               oninput="document.getElementById('cbt-intensity-val').textContent = this.value + '%'" />
           </div>
         </div>
 
-        <div class="bg-cream rounded-2xl border border-stone-200/70 p-4">
+        <!-- 体の反応 -->
+        <div class="bg-canvas/70 rounded-2xl border border-borderline p-4">
           <div class="flex items-center gap-2 mb-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-            <label for="cbt-body" class="text-sm font-semibold text-ink">体の反応</label>
+            <label for="cbt-body" class="text-sm font-bold text-charcoal">体の反応</label>
           </div>
-          <textarea id="cbt-body" rows="3" placeholder="例：肩がこわばる、胃が重い、呼吸が浅くなる"
-            class="w-full rounded-xl border border-stone-200 bg-paper px-3 py-2 text-sm text-ink placeholder:text-stone-400 focus:border-sage-500 focus:ring-2 focus:ring-sage-100 outline-none transition resize-none"></textarea>
+          <textarea id="cbt-body" rows="3" placeholder="例：肩に力が入る、胃が重い、顔が熱くなる、寝つきが悪い"
+            class="w-full rounded-xl border border-borderline bg-card px-3 py-2 text-sm text-charcoal placeholder:text-slate-400 focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
         </div>
 
-        <div class="bg-cream rounded-2xl border border-stone-200/70 p-4">
+        <!-- とった行動・その結果 -->
+        <div class="bg-canvas/70 rounded-2xl border border-borderline p-4">
           <div class="flex items-center gap-2 mb-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-slatecalm-500"></span>
-            <label for="cbt-behavior" class="text-sm font-semibold text-ink">とった行動</label>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+            <label for="cbt-behavior" class="text-sm font-bold text-charcoal">とった行動・その結果</label>
           </div>
-          <textarea id="cbt-behavior" rows="3" placeholder="例：その後ずっと黙り込んだ、帰宅後もスマホを見続けた"
-            class="w-full rounded-xl border border-stone-200 bg-paper px-3 py-2 text-sm text-ink placeholder:text-stone-400 focus:border-sage-500 focus:ring-2 focus:ring-sage-100 outline-none transition resize-none"></textarea>
+          <textarea id="cbt-behavior" rows="3" placeholder="例：その後ずっと黙り込み、帰宅後も何度も失敗場面を思い出して疲れてしまった"
+            class="w-full rounded-xl border border-borderline bg-card px-3 py-2 text-sm text-charcoal placeholder:text-slate-400 focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
         </div>
       </div>
 
       <div class="flex items-center justify-end gap-2.5 pt-2">
         <button type="button" onclick="resetCbtForm()"
-          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink hover:bg-stone-100 transition">
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-subtext hover:text-charcoal hover:bg-slate-100 transition">
           クリア
         </button>
         <button type="button" onclick="saveCbtRecord()"
-          class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sage-600 hover:bg-sage-700 active:scale-[0.98] text-white shadow-sm transition flex items-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sage hover:bg-sage-hover active:scale-[0.98] text-white shadow-xs transition flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
           </svg>
           ノートに保存する
@@ -278,22 +301,17 @@
       </div>
     </section>
 
-    <!-- ==========================================
+    <!-- =========================================================================
          タブ2：考えすぎと距離をとる（ACT 脱フュージョン）
-    =========================================== -->
-    <section id="panel-act" class="hidden bg-paper rounded-3xl border border-stone-200/80 p-5 sm:p-7 shadow-sm space-y-5">
-      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-stone-100 pb-4">
-        <div class="space-y-1.5 max-w-xl">
-          <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slatecalm-600 bg-slatecalm-50 px-2.5 py-0.5 rounded-full">
-            <span>このワークについて</span>
-          </div>
-          <h2 class="text-base sm:text-lg font-bold text-ink">考えすぎと距離をとる（ACT 脱フュージョン）</h2>
-          <p class="text-xs text-muted leading-relaxed">
-            頭から離れない言葉を「絶対の事実」ではなく「今浮かんでいるただの思考」として少し離して眺めます。言葉に振り回される力をゆるめ、今日できる小さな一歩に繋げます。
-          </p>
+    ========================================================================== -->
+    <section id="panel-act" class="hidden bg-card rounded-3xl border border-borderline p-5 sm:p-7 shadow-xs space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-charcoal">考えすぎと距離をとる</h2>
+          <p class="text-xs text-subtext mt-0.5">ACT 脱フュージョン ＆ コミットメント</p>
         </div>
-        <button type="button" onclick="applyExampleDirect('act')"
-          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slatecalm-50 hover:bg-slatecalm-100 text-slatecalm-600 border border-slatecalm-100 transition flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="fillActExample()"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage-tint hover:bg-sage-light/80 text-sage-dark border border-sage-light transition flex items-center gap-1.5 shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
           </svg>
@@ -301,17 +319,23 @@
         </button>
       </div>
 
-      <div class="bg-cream rounded-2xl border border-stone-200/70 p-4 sm:p-5 space-y-3">
+      <!-- 3行ミニ解説ボックス -->
+      <div class="bg-sage-tint/70 border border-sage-light rounded-2xl p-4 text-xs sm:text-sm text-charcoal leading-relaxed">
+        不安や自己否定は、無理に消そうとするほど頭の中で大きくなります。考えを「事実」ではなく「ただ頭に浮かんだ言葉」として眺める練習と、大切な価値に向けた小さな一歩を整理します。
+      </div>
+
+      <!-- Step 1 -->
+      <div class="bg-canvas/70 rounded-2xl border border-borderline p-4 sm:p-5 space-y-3">
         <div class="flex items-center gap-2">
-          <span class="text-[11px] font-bold text-slatecalm-600 bg-slatecalm-50 border border-slatecalm-100 px-2.5 py-0.5 rounded-full">Step 1</span>
-          <label for="act-thought" class="text-sm font-semibold text-ink">頭から離れない思考</label>
+          <span class="text-[11px] font-bold text-sage-dark bg-sage-tint border border-sage-light px-2.5 py-0.5 rounded-full">Step 1</span>
+          <label for="act-thought" class="text-sm font-bold text-charcoal">頭から離れない考え（フュージョンしている思考）</label>
         </div>
-        <input id="act-thought" type="text" placeholder="例：もっと完璧にできないと意味がない"
-          class="w-full rounded-xl border border-stone-200 bg-paper px-4 py-3 text-sm text-ink placeholder:text-stone-400 focus:border-slatecalm-500 focus:ring-2 focus:ring-slatecalm-100 outline-none transition" />
+        <textarea id="act-thought" rows="2" placeholder="例：もっと完璧にできないと、自分には価値がない"
+          class="w-full rounded-xl border border-borderline bg-card px-3.5 py-2.5 text-sm text-charcoal placeholder:text-slate-400 focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <p class="text-xs text-muted">ボタンを押すと、思考と自分の間に少しスペースができます。</p>
+          <p class="text-xs text-subtext">頭に浮かんだ言葉を、少し離れた場所から眺めてみましょう。</p>
           <button type="button" onclick="triggerDefusion()"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slatecalm-500 hover:bg-slatecalm-600 active:scale-[0.98] text-white shadow-sm transition flex items-center gap-1.5">
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sage hover:bg-sage-hover active:scale-[0.98] text-white shadow-xs transition flex items-center gap-1.5">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
             </svg>
@@ -320,35 +344,45 @@
         </div>
       </div>
 
-      <!-- 脱フュージョン視覚体験ステージ -->
-      <div id="defusion-stage" class="hidden rounded-2xl bg-gradient-to-b from-slatecalm-50 to-sage-50/80 border border-slatecalm-100 p-6 sm:p-8 text-center">
-        <p class="text-xs font-medium text-slatecalm-600 mb-5">思考の雲を、少し離れた場所から眺めてみる</p>
-        <div id="defusion-cloud" class="inline-block max-w-xl bg-paper/95 border border-white shadow-md rounded-3xl px-6 py-4">
-          <p id="defusion-text" class="text-sm sm:text-base font-medium text-ink leading-relaxed"></p>
+      <!-- 脱フュージョン視覚化カード -->
+      <div id="defusion-stage" class="hidden rounded-2xl bg-gradient-to-b from-sage-tint to-canvas border border-sage-light p-6 sm:p-8 text-center space-y-4">
+        <div id="defusion-cloud" class="inline-block max-w-xl bg-card border border-sage-light shadow-md rounded-3xl px-6 py-4">
+          <p id="defusion-text" class="text-sm sm:text-base font-bold text-charcoal leading-relaxed"></p>
+        </div>
+        <p class="text-xs text-sage-dark font-medium">
+          考えそのものではなく、「そう考えている自分」に気づけています。
+        </p>
+      </div>
+
+      <!-- Step 2 & Step 3 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-canvas/70 rounded-2xl border border-borderline p-4 sm:p-5 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold text-sage-dark bg-sage-tint border border-sage-light px-2.5 py-0.5 rounded-full">Step 2</span>
+            <label for="act-value" class="text-sm font-bold text-charcoal">本当はどうありたい？（大切にしたい価値）</label>
+          </div>
+          <textarea id="act-value" rows="3" placeholder="例：不完全でも誠実に学び続けたい、自分の心と体も大切に扱いたい"
+            class="w-full rounded-xl border border-borderline bg-card px-3.5 py-2.5 text-sm text-charcoal placeholder:text-slate-400 focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
+        </div>
+
+        <div class="bg-canvas/70 rounded-2xl border border-borderline p-4 sm:p-5 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold text-sand-dark bg-sand-tint border border-sand-border px-2.5 py-0.5 rounded-full">Step 3</span>
+            <label for="act-step" class="text-sm font-bold text-charcoal">今日できる1ミリの行動（コミットメント）</label>
+          </div>
+          <textarea id="act-step" rows="3" placeholder="例：資料の見出しだけ3行書いて保存する／温かい飲み物を飲んで5分休む"
+            class="w-full rounded-xl border border-borderline bg-card px-3.5 py-2.5 text-sm text-charcoal placeholder:text-slate-400 focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
         </div>
       </div>
 
-      <div class="bg-cream rounded-2xl border border-stone-200/70 p-4 sm:p-5 space-y-4">
-        <div class="flex items-center gap-2">
-          <span class="text-[11px] font-bold text-sage-700 bg-sage-50 border border-sage-200/70 px-2.5 py-0.5 rounded-full">Step 2</span>
-          <span class="text-sm font-semibold text-ink">大切にしたい方向＆今日できる1ミリの行動</span>
-        </div>
-        <div id="value-tags" class="flex flex-wrap gap-2"></div>
-        <div>
-          <label for="act-step" class="block text-xs font-semibold text-ink mb-1.5">今日できる1ミリの行動（価値に沿った小さな一歩）</label>
-          <textarea id="act-step" rows="2" placeholder="例：資料の見出しだけ3行書いて保存する／温かいお茶を飲んで5分休む"
-            class="w-full rounded-xl border border-stone-200 bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-stone-400 focus:border-sage-500 focus:ring-2 focus:ring-sage-100 outline-none transition resize-none"></textarea>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-end gap-2.5 pt-1">
+      <div class="flex items-center justify-end gap-2.5 pt-2">
         <button type="button" onclick="resetActForm()"
-          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink hover:bg-stone-100 transition">
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-subtext hover:text-charcoal hover:bg-slate-100 transition">
           クリア
         </button>
         <button type="button" onclick="saveActRecord()"
-          class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sage-600 hover:bg-sage-700 active:scale-[0.98] text-white shadow-sm transition flex items-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sage hover:bg-sage-hover active:scale-[0.98] text-white shadow-xs transition flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
           </svg>
           ノートに保存する
@@ -356,22 +390,17 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         タブ3：今の自分マップ（ACT マトリックス）
-    =========================================== -->
-    <section id="panel-matrix" class="hidden bg-paper rounded-3xl border border-stone-200/80 p-5 sm:p-7 shadow-sm space-y-5">
-      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-stone-100 pb-4">
-        <div class="space-y-1.5 max-w-xl">
-          <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-warm-700 bg-warm-50 px-2.5 py-0.5 rounded-full">
-            <span>このワークについて</span>
-          </div>
-          <h2 class="text-base sm:text-lg font-bold text-ink">今の自分マップ（ACT マトリックス）</h2>
-          <p class="text-xs text-muted leading-relaxed">
-            「つらさを紛らわす行動（遠ざかる動き）」と「大切にしたい価値に近づく行動」を1枚の地図に並べます。今の自分がどちらに向いているかを、真ん中の視点からやさしく俯瞰できます。
-          </p>
+    <!-- =========================================================================
+         タブ3：今の自分マップ（ACTマトリックス）
+    ========================================================================== -->
+    <section id="panel-matrix" class="hidden bg-card rounded-3xl border border-borderline p-5 sm:p-7 shadow-xs space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-charcoal">今の自分マップ</h2>
+          <p class="text-xs text-subtext mt-0.5">ACTマトリックス（4象限の俯瞰ワーク）</p>
         </div>
-        <button type="button" onclick="applyExampleDirect('matrix')"
-          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-warm-50 hover:bg-warm-100 text-warm-700 border border-warm-200 transition flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="fillMatrixExample()"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage-tint hover:bg-sage-light/80 text-sage-dark border border-sage-light transition flex items-center gap-1.5 shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
           </svg>
@@ -379,92 +408,91 @@
         </button>
       </div>
 
-      <!-- 軸のガイド（PC表示） -->
-      <div class="hidden md:flex items-center justify-between text-[11px] font-bold text-muted px-4">
-        <span>◀ 遠ざかる（つらさを避ける方向）</span>
-        <span>▲ 心の中の体験（思考・感情・価値）</span>
-        <span>近づく（大切な方向） ▶</span>
+      <!-- 3行ミニ解説ボックス -->
+      <div class="bg-sage-tint/70 border border-sage-light rounded-2xl p-4 text-xs sm:text-sm text-charcoal leading-relaxed">
+        自分の行動を「大切にしたい価値に近づく動き」と「不快感を避けるための動き」にマッピングします。真ん中にいる「観察する自分」の目線で、今のバランスを俯瞰してみましょう。
       </div>
 
-      <!-- 4象限コンテナ（PC: 2x2グリッド＋中央バッジ / スマホ: 縦並び） -->
+      <!-- 軸のラベル（デスクトップ表示） -->
+      <div class="hidden md:flex items-center justify-center text-[11px] font-bold text-subtext tracking-wider">
+        ▲ 外側（他人からも見える行動）
+      </div>
+
+      <!-- 2x2 マトリックス -->
       <div class="relative">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-          <!-- 左上：避けたい嫌な感情・思考（内側・遠ざかる） -->
-          <div class="bg-slatecalm-50/75 rounded-2xl border border-slatecalm-100 p-4 sm:p-5 md:pr-10">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold text-slatecalm-700 bg-slatecalm-100 px-2.5 py-0.5 rounded-full">左上・内側 × 遠ざかる</span>
-              <span class="text-[11px] text-muted">心の中の体験</span>
+          <!-- 左上：外側 × 遠ざかる行動 -->
+          <div class="bg-sand-tint/70 rounded-2xl border border-sand-border p-4 sm:p-5 md:pr-10">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold text-sand-dark bg-white/90 border border-sand-border px-2.5 py-0.5 rounded-full">左上：外側 × 遠ざかる行動</span>
             </div>
-            <label for="mx-unwanted" class="block text-sm font-bold text-ink mb-1.5">避けたい嫌な感情・思考</label>
-            <textarea id="mx-unwanted" rows="3" placeholder="例：失敗したらどうしようという焦り、人に嫌われる怖さ、無力感"
-              class="w-full rounded-xl border border-slatecalm-100 bg-paper px-3 py-2 text-sm text-ink placeholder:text-stone-400 focus:border-slatecalm-500 focus:ring-2 focus:ring-slatecalm-100 outline-none transition resize-none"></textarea>
+            <label for="mx-away" class="block text-sm font-bold text-charcoal mb-1.5">つらさを紛らわす・避けるためにしている行動</label>
+            <textarea id="mx-away" rows="3" placeholder="例：不安をごまかすためにSNSをダラダラ見続ける、課題を後回しにする"
+              class="w-full rounded-xl border border-sand-border bg-card px-3 py-2 text-sm text-charcoal placeholder:text-slate-400 focus:border-sand focus:ring-2 focus:ring-sand-tint outline-none transition resize-none"></textarea>
           </div>
 
-          <!-- 右上：大切にしたい価値・あり方（内側・近づく） -->
-          <div class="bg-cream rounded-2xl border border-stone-200 p-4 sm:p-5 md:pl-10">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold text-sage-700 bg-sage-50 border border-sage-200 px-2.5 py-0.5 rounded-full">右上・内側 × 近づく</span>
-              <span class="text-[11px] text-muted">心の中の体験</span>
+          <!-- 右上：外側 × 近づく行動 -->
+          <div class="bg-sage-tint/70 rounded-2xl border border-sage-light p-4 sm:p-5 md:pl-10">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold text-sage-dark bg-white/90 border border-sage-light px-2.5 py-0.5 rounded-full">右上：外側 × 近づく行動</span>
             </div>
-            <label for="mx-values" class="block text-sm font-bold text-ink mb-1.5">大切にしたい価値・あり方</label>
-            <textarea id="mx-values" rows="3" placeholder="例：自分のペースを大事にしたい、誠実に向き合いたい、学びを楽しみたい"
-              class="w-full rounded-xl border border-stone-200 bg-paper px-3 py-2 text-sm text-ink placeholder:text-stone-400 focus:border-sage-500 focus:ring-2 focus:ring-sage-100 outline-none transition resize-none"></textarea>
+            <label for="mx-toward" class="block text-sm font-bold text-charcoal mb-1.5">大切なものに近づくためにできる具体的な行動</label>
+            <textarea id="mx-toward" rows="3" placeholder="例：5分だけタイマーをかけて机に向かう、信頼できる人に「今しんどい」と話す"
+              class="w-full rounded-xl border border-sage-light bg-card px-3 py-2 text-sm text-charcoal placeholder:text-slate-400 focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
           </div>
 
-          <!-- スマホ用：中央の観察する私バッジ -->
+          <!-- モバイル用：中央バッジ -->
           <div class="md:hidden flex items-center justify-center py-1">
-            <div class="bg-sage-700 text-white text-xs font-bold px-4 py-2 rounded-full shadow-sm flex items-center gap-1.5">
-              <span>●</span>
-              <span>真ん中：今の自分を観察する私（気づきの視点）</span>
+            <div class="bg-charcoal text-white text-xs font-bold px-4 py-2 rounded-full shadow-xs flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-sage-light"></span>
+              <span>真ん中：今の自分を観察する私</span>
             </div>
           </div>
 
-          <!-- 左下：つらさを紛らわす行動（外側・遠ざかる） -->
-          <div class="bg-warm-50/70 rounded-2xl border border-warm-200/80 p-4 sm:p-5 md:pr-10">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold text-warm-700 bg-warm-100 px-2.5 py-0.5 rounded-full">左下・外側 × 遠ざかる</span>
-              <span class="text-[11px] text-muted">外から見える行動</span>
+          <!-- 左下：内側 × 避けたいもの -->
+          <div class="bg-canvas rounded-2xl border border-borderline p-4 sm:p-5 md:pr-10">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold text-subtext bg-white border border-borderline px-2.5 py-0.5 rounded-full">左下：内側 × 避けたいもの</span>
             </div>
-            <label for="mx-away" class="block text-sm font-bold text-ink mb-1.5">つらさを紛らわす行動</label>
-            <textarea id="mx-away" rows="3" placeholder="例：不安をごまかすためにSNSをダラダラ見る、課題を後回しにする"
-              class="w-full rounded-xl border border-warm-200/80 bg-paper px-3 py-2 text-sm text-ink placeholder:text-stone-400 focus:border-warm-600 focus:ring-2 focus:ring-warm-100 outline-none transition resize-none"></textarea>
+            <label for="mx-unwanted" class="block text-sm font-bold text-charcoal mb-1.5">頭や心の中に浮かぶ、つらい感情・思考</label>
+            <textarea id="mx-unwanted" rows="3" placeholder="例：失敗したらどうしようという焦り、人に嫌われる怖さ、無力感"
+              class="w-full rounded-xl border border-borderline bg-card px-3 py-2 text-sm text-charcoal placeholder:text-slate-400 focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
           </div>
 
-          <!-- 右下：価値に近づく小さな行動（外側・近づく） -->
-          <div class="bg-sage-50/80 rounded-2xl border border-sage-200/80 p-4 sm:p-5 md:pl-10">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold text-sage-700 bg-sage-100 px-2.5 py-0.5 rounded-full">右下・外側 × 近づく</span>
-              <span class="text-[11px] text-muted">外から見える行動</span>
+          <!-- 右下：内側 × 大切なもの -->
+          <div class="bg-canvas rounded-2xl border border-borderline p-4 sm:p-5 md:pl-10">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold text-sage-dark bg-sage-tint border border-sage-light px-2.5 py-0.5 rounded-full">右下：内側 × 大切なもの</span>
             </div>
-            <label for="mx-toward" class="block text-sm font-bold text-ink mb-1.5">価値に近づく小さな行動</label>
-            <textarea id="mx-toward" rows="3" placeholder="例：5分だけ机に向かう、信頼できる人に「今しんどい」と伝える"
-              class="w-full rounded-xl border border-sage-200 bg-paper px-3 py-2 text-sm text-ink placeholder:text-stone-400 focus:border-sage-500 focus:ring-2 focus:ring-sage-100 outline-none transition resize-none"></textarea>
+            <label for="mx-values" class="block text-sm font-bold text-charcoal mb-1.5">心の中で大切にしたい価値・ありたい姿</label>
+            <textarea id="mx-values" rows="3" placeholder="例：自分のペースを大事にしたい、誠実に向き合いたい、学びを楽しみたい"
+              class="w-full rounded-xl border border-borderline bg-card px-3 py-2 text-sm text-charcoal placeholder:text-slate-400 focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
           </div>
         </div>
 
-        <!-- PC用：中央の「今の自分を観察する私（気づきの視点）」円形バッジ -->
+        <!-- デスクトップ用：中央フローティングバッジ -->
         <div class="hidden md:flex absolute inset-0 items-center justify-center pointer-events-none">
-          <div class="w-32 h-32 rounded-full bg-sage-700 text-white shadow-lg border-4 border-paper flex flex-col items-center justify-center text-center p-2">
-            <span class="text-[10px] text-sage-100 font-medium">気づきの視点</span>
-            <span class="text-xs font-bold leading-snug mt-0.5">今の自分を<br />観察する私</span>
+          <div class="w-28 h-28 rounded-full bg-charcoal text-white shadow-lg border-4 border-card flex flex-col items-center justify-center text-center p-2">
+            <span class="text-[10px] text-sage-light font-medium">真ん中の視点</span>
+            <span class="text-xs font-bold leading-tight mt-0.5">今の自分を<br />観察する私</span>
           </div>
         </div>
       </div>
 
-      <!-- 軸のガイド（PC表示） -->
-      <div class="hidden md:flex items-center justify-center text-[11px] font-bold text-muted">
-        <span>▼ 外から見える行動（五感でわかる動き）</span>
+      <!-- 軸のラベル（デスクトップ表示） -->
+      <div class="hidden md:flex items-center justify-center text-[11px] font-bold text-subtext tracking-wider">
+        ▼ 内側（心の中の思考・感情・価値観）
       </div>
 
       <div class="flex items-center justify-end gap-2.5 pt-2">
         <button type="button" onclick="resetMatrixForm()"
-          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink hover:bg-stone-100 transition">
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-subtext hover:text-charcoal hover:bg-slate-100 transition">
           クリア
         </button>
         <button type="button" onclick="saveMatrixRecord()"
-          class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sage-600 hover:bg-sage-700 active:scale-[0.98] text-white shadow-sm transition flex items-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sage hover:bg-sage-hover active:scale-[0.98] text-white shadow-xs transition flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
           </svg>
           ノートに保存する
@@ -472,129 +500,125 @@
       </div>
     </section>
 
-    <!-- ==========================================
+    <!-- =========================================================================
          タブ4：マイ記録＆相談
-    =========================================== -->
-    <section id="panel-records" class="hidden space-y-5">
-      <!-- 記入例＆アドバイスの見本カード（サンプル） -->
-      <div id="sample-showcase-wrapper" class="bg-paper rounded-3xl border border-sage-200 shadow-sm overflow-hidden">
-        <div class="bg-sage-50 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-sage-100">
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] font-bold bg-sage-600 text-white px-2.5 py-0.5 rounded-full">見本サンプル</span>
-            <h2 class="text-xs sm:text-sm font-bold text-sage-700">記録の書き方＆専門家の返信イメージ</h2>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" id="toggle-sample-btn" onclick="toggleSampleBody()"
-              class="text-xs font-semibold text-sage-700 hover:underline px-2 py-1">
-              たたむ
-            </button>
+    ========================================================================== -->
+    <section id="panel-records" class="hidden space-y-6">
+
+      <!-- 自分の記録一覧 -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-charcoal">あなたの記録一覧</h2>
+            <p class="text-xs text-subtext">記録はお使いの端末のブラウザ内にのみ保存されます。相談したい記録だけ下のボタンから送れます。</p>
           </div>
         </div>
 
-        <div id="sample-showcase-body" class="p-5 space-y-4">
-          <div class="space-y-2 text-xs sm:text-sm">
+        <div id="records-list" class="space-y-4">
+          <!-- JSで動的に描画 -->
+        </div>
+      </div>
+
+      <!-- 記入例・アドバイスの見本セクション -->
+      <div class="bg-card rounded-3xl border border-sage-light shadow-xs overflow-hidden">
+        <div class="bg-sage-tint px-5 py-3.5 border-b border-sage-light flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold bg-sage text-white px-2.5 py-0.5 rounded-full">見本</span>
+            <h3 class="text-xs sm:text-sm font-bold text-sage-dark">記入例・アドバイスの見本（1往復フィードバックのイメージ）</h3>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4">
+          <!-- サンプル記録 -->
+          <div class="bg-canvas rounded-2xl border border-borderline p-4 space-y-2 text-xs sm:text-sm">
             <div class="flex items-center gap-2">
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sand text-ink">モヤモヤを分解する</span>
-              <span class="text-xs text-muted">記入サンプル</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sage-tint text-sage-dark border border-sage-light">モヤモヤを分解する</span>
+              <span class="text-xs text-subtext">記入例</span>
             </div>
-            <p><span class="font-semibold text-muted">出来事：</span>会議やゼミでうまく意見が言えず、あとから気まずくなった。</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-              <div class="bg-cream rounded-xl p-3 border border-stone-200/60">
-                <span class="text-[11px] font-bold text-sage-700 block">頭に浮かんだ考え</span>
-                「準備不足だと呆れられたに違いない」
-              </div>
-              <div class="bg-cream rounded-xl p-3 border border-stone-200/60">
-                <span class="text-[11px] font-bold text-amber-700 block">感情（75%）</span>
-                焦り、落ち込み
-              </div>
-            </div>
+            <p><strong class="text-charcoal">出来事：</strong>会議で自分の意見がうまくまとまらず、途中で言葉に詰まってしまった。</p>
+            <p><strong class="text-charcoal">頭に浮かんだ考え：</strong>「準備不足のダメな人だと思われたに違いない」</p>
+            <p><strong class="text-charcoal">感情：</strong>焦り、落ち込み（75%）</p>
           </div>
 
-          <div class="bg-sage-50/80 border border-sage-200/80 rounded-2xl p-4 space-y-1.5">
+          <!-- サンプル返信 -->
+          <div class="bg-sage-tint/60 rounded-2xl border border-sage-light p-4 sm:p-5 space-y-2">
             <div class="flex items-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-sage-600 text-white flex items-center justify-center text-[11px] font-bold">心</span>
-              <span class="text-xs font-bold text-sage-700">アドバイスを求めたときに返ってくる返信のイメージ（1往復完結）</span>
+              <span class="w-6 h-6 rounded-full bg-sage text-white flex items-center justify-center text-xs font-bold">心</span>
+              <span class="text-xs sm:text-sm font-bold text-sage-dark">フィードバック返信のイメージ（メール1通）</span>
             </div>
-            <p class="text-xs text-ink leading-relaxed">
-              書き出してくださりありがとうございます。とっさに言葉が出なかった場面を何度も思い返してしまうのは、それだけ真剣に向き合っている証拠でもあります。「呆れられたに違いない」という考えは事実と解釈がくっつきやすいところなので、「相手は単に次の議題を考えていただけかも」と別の可能性を1割だけ置いてみるのもおすすめです。
+            <p class="text-xs sm:text-sm text-charcoal leading-relaxed">
+              大切な記録を共有してくださりありがとうございます。とっさに言葉が出なかった場面を何度も思い返してしまうのは、それだけその場に真剣に向き合おうとしていた証拠でもありますね。<br /><br />
+              書き出していただいた「ダメな人だと思われたに違いない」という考えは、事実と頭の中の予測がぴったりくっついている状態かもしれません。もしよろしければ、「相手は単に次の議題を考えていただけかも」「緊張して言葉に詰まることは誰にでもある」と、別の可能性を1割だけ横に置いてみて、今夜はご自身の肩の力を抜く時間を5分だけとってみてくださいね。
             </p>
           </div>
         </div>
       </div>
-
-      <!-- ユーザー自身の記録一覧 -->
-      <div class="flex items-center justify-between pt-1">
-        <div>
-          <h3 class="text-base sm:text-lg font-bold text-ink">あなたの保存記録</h3>
-          <p class="text-xs text-muted">記録はこの端末内にのみ保存されます。必要な記録だけ「アドバイスを求める」から相談できます。</p>
-        </div>
-      </div>
-
-      <div id="records-list" class="space-y-4">
-        <!-- JSで描画 -->
-      </div>
     </section>
 
-    <!-- ==========================================
-         運営者について（ミニプロフィール）
-    =========================================== -->
-    <!-- ▼ 後から名前や肩書き・アイコンを自由に編集したい場合はこのセクションを書き換えてください -->
-    <section aria-labelledby="operator-heading" class="bg-sand/80 rounded-3xl border border-stone-200/80 p-5 sm:p-6">
-      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-paper border border-sage-200 flex items-center justify-center text-sage-600 shrink-0 shadow-2xs">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-          </svg>
+    <!-- =========================================================================
+         運営者について（ミニプロフィールカード）
+    ========================================================================== -->
+    <section class="bg-card rounded-3xl border border-borderline p-5 sm:p-7 shadow-xs space-y-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-sage-tint border border-sage-light flex items-center justify-center text-sage-dark font-bold text-xs shrink-0">
+          運営
         </div>
-        <div class="space-y-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <h2 id="operator-heading" class="text-sm font-bold text-ink">運営者について</h2>
-            <!-- 必要に応じてここに名前・肩書きバッジを追加できます -->
-            <span class="text-[11px] font-medium text-sage-700 bg-paper border border-sage-200/80 px-2.5 py-0.5 rounded-full">
-              1往復完結・秘密厳守
-            </span>
-          </div>
-          <p class="text-xs text-muted leading-relaxed">
-            心理学の大学院で認知行動療法（CBT）やACT（アクセプタンス＆コミットメント・セラピー）を学びながら、日々の思考整理をサポートしています。ジャッジせず、あなたのペースで一緒に頭の中を整理する伴走者として丁寧にお返事します（1往復完結・秘密厳守）。
-          </p>
-        </div>
+        <h2 class="text-sm sm:text-base font-bold text-charcoal">運営者について</h2>
+      </div>
+      <div class="text-xs sm:text-sm text-subtext leading-relaxed space-y-2.5">
+        <p>
+          臨床心理学の大学院で、認知行動療法（CBT）やACT（アクセプタンス＆コミットメント・セラピー）などの考え方を学んでいます。
+        </p>
+        <p>
+          私自身、考えすぎてしまったり完璧を求めすぎたりして頭がいっぱいになることがあるからこそ、専門的な知識を「日常で使えるやさしい言葉」に噛み砕いて届けたいと思い、このノートを作りました。
+        </p>
+        <p>
+          「正解を教える先生」ではなく、あなたのモヤモヤをジャッジせずに一緒に整理する伴走者でありたいと思っています。（※医療行為や診断ではなく、日々の思考整理のサポートを目的としています）
+        </p>
       </div>
     </section>
 
   </main>
 
-  <!-- ==========================================
-       フッター（免責事項・公的相談窓口）
-  =========================================== -->
-  <footer class="bg-paper border-t border-stone-200/80 mt-8">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-3 text-[11px] sm:text-xs text-muted leading-relaxed">
-      <p>
-        <strong class="text-ink">【ご利用にあたっての大切なご案内】</strong><br />
-        本サービスは日々の思考整理やセルフケアを目的としたものであり、医療機関による診察・治療、心理検査、または医学的診断を行うものではありません。現在通院中の方は、主治医の先生とご相談のうえご活用ください。
-      </p>
-      <p class="bg-cream rounded-2xl border border-stone-200/70 p-3.5">
-        <strong class="text-ink">つらい気持ちが強いとき・緊急のときへ：</strong><br />
-        当サイトではリアルタイムの緊急対応は行っておりません。気持ちが追い詰められているときは、24時間無料の公的相談窓口をご利用ください。<br />
-        ・<strong class="text-ink">よりそいホットライン</strong>（24時間対応・通話無料）：<a href="tel:0120279338" class="text-sage-700 font-bold underline">0120-279-338</a><br />
-        ・<strong class="text-ink">こころの健康相談統一ダイヤル</strong>：<a href="tel:0570064556" class="text-sage-700 font-bold underline">0570-064-556</a>
-      </p>
-      <p class="text-center text-[11px] text-stone-400 pt-1">
+  <!-- =========================================================================
+       フッター（注意事項・公的相談窓口）
+  ========================================================================== -->
+  <footer class="bg-card border-t border-borderline mt-8">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6 text-xs text-subtext leading-relaxed">
+      <div class="space-y-2">
+        <h3 class="font-bold text-charcoal">ご利用にあたっての注意事項</h3>
+        <ul class="list-disc list-inside space-y-1">
+          <li>本サービスは医療行為・心理検査・診断を行うものではなく、日々の思考整理やセルフケアのサポートを目的としています。</li>
+          <li>現在精神科・心療内科等に通院中の方は、主治医の先生にご相談のうえご利用ください。</li>
+          <li>緊急の危機対応（リアルタイムのチャットや電話対応）は行っておりません。</li>
+          <li>ワークシートに入力した記録データはサーバーには送信されず、お使いの端末のブラウザ内（localStorage）にのみ保存されます。</li>
+        </ul>
+      </div>
+
+      <div class="bg-canvas rounded-2xl border border-borderline p-4 space-y-1.5">
+        <h3 class="font-bold text-charcoal">つらいとき・緊急時の公的相談窓口</h3>
+        <p>強い不安や希死念慮があるとき、ひとりで抱えきれないときは、専門の相談窓口をご利用ください。</p>
+        <ul class="space-y-1 pt-1 text-charcoal font-medium">
+          <li>・よりそいホットライン（24時間無料）：<a href="tel:0120279338" class="text-sage-dark underline">0120-279-338</a></li>
+          <li>・いのちの電話（ナビダイヤル）：<a href="tel:0570783556" class="text-sage-dark underline">0570-783-556</a></li>
+          <li>・厚生労働省「まもろうよ こころ」相談窓口一覧：<a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener noreferrer" class="text-sage-dark underline">https://www.mhlw.go.jp/mamorouyokokoro/</a></li>
+        </ul>
+      </div>
+
+      <p class="text-[11px] text-center text-slate-400 pt-2">
         &copy; こころの整理ノート
       </p>
     </div>
   </footer>
 
-  <!-- ==========================================
-       モーダル：Googleフォーム相談モーダル
-  =========================================== -->
-  <div id="form-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-xs p-4">
-    <div class="modal-enter bg-paper w-full max-w-lg rounded-3xl shadow-2xl border border-stone-200 overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-sage-600"></span>
-          <h3 class="text-base font-bold text-ink">この記録のアドバイスを求める</h3>
-        </div>
-        <button type="button" onclick="closeFormModal()" class="p-2 rounded-xl text-muted hover:text-ink hover:bg-stone-100 transition" aria-label="閉じる">
+  <!-- =========================================================================
+       アドバイス依頼モーダル（Googleフォーム連携）
+  ========================================================================== -->
+  <div id="consult-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/50 backdrop-blur-xs p-4">
+    <div class="modal-anim bg-card w-full max-w-lg rounded-3xl shadow-2xl border border-borderline overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-borderline flex items-center justify-between gap-2">
+        <h3 class="text-base font-bold text-charcoal">アドバイスを依頼する</h3>
+        <button type="button" onclick="closeConsultModal()" class="p-2 rounded-xl text-subtext hover:text-charcoal hover:bg-slate-100 transition" aria-label="閉じる">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -602,27 +626,43 @@
       </div>
 
       <div class="p-6 space-y-4 overflow-y-auto">
-        <div class="bg-sage-50 border border-sage-200/80 rounded-2xl p-3.5 text-xs text-sage-700 leading-relaxed">
-          <strong class="block mb-1">1往復完結の安心スタイル</strong>
-          下のボタンを押すと記録テキストが自動コピーされ、Googleフォームが開きます。フォームの相談欄に貼り付けて送信してください（通常48時間以内にメールで1通お返事します）。
+        <!-- コピー完了バッジ -->
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-sage-dark bg-sage-tint border border-sage-light px-3 py-1.5 rounded-full">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sage" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>記録テキストをコピーしました！</span>
         </div>
 
-        <div>
-          <label for="form-preview-text" class="block text-xs font-semibold text-ink mb-1.5">送信する整形済みテキスト</label>
-          <textarea id="form-preview-text" rows="7" readonly
-            class="w-full rounded-xl border border-stone-200 bg-cream px-3.5 py-2.5 text-xs text-ink leading-relaxed focus:outline-none resize-none"></textarea>
+        <!-- プレビュー＆編集可能テキストエリア -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="consult-textarea" class="text-xs font-bold text-charcoal">送信する記録テキスト（ここで追記・編集もできます）</label>
+            <button type="button" onclick="recopyConsultText()"
+              class="text-xs font-semibold text-sage-dark hover:underline flex items-center gap-1">
+              もう一度コピーする
+            </button>
+          </div>
+          <textarea id="consult-textarea" rows="6"
+            class="w-full rounded-xl border border-borderline bg-canvas px-3.5 py-2.5 text-xs text-charcoal leading-relaxed focus:bg-card focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
         </div>
 
+        <!-- 3ステップ手順 -->
+        <ol class="space-y-1.5 text-xs text-subtext leading-relaxed list-decimal list-inside bg-canvas rounded-2xl p-4 border border-borderline">
+          <li>記録内容はすでにコピーされています。</li>
+          <li>下のボタンから専用Googleフォームを開き、回答欄にそのまま貼り付けて送信してください（特に聞いてほしいことがあれば書き足せます）。</li>
+          <li>通常48時間以内に、運営専用アドレスよりCBT・ACTの視点から1通のフィードバックをお返しします。</li>
+        </ol>
+
+        <!-- Googleフォームを開くボタン -->
         <div class="space-y-2 pt-1">
-          <button type="button" onclick="copyAndOpenGoogleForm()"
-            class="w-full py-3 px-4 rounded-xl text-sm font-bold bg-sage-600 hover:bg-sage-700 active:scale-[0.98] text-white shadow-sm transition flex items-center justify-center gap-2">
-            テキストをコピーしてGoogleフォームを開く
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </button>
-          <button type="button" onclick="closeFormModal()"
-            class="w-full py-2.5 rounded-xl text-xs font-medium text-muted hover:text-ink hover:bg-stone-100 transition">
+          <a id="google-form-anchor" href="https://docs.google.com/forms/d/e/1FAIpQLSe4vJbfVf0suhahxpOl865fdm5dhZhoAjxl8DdVawn9FuQ2Sg/viewform?usp=header"
+            target="_blank" rel="noopener noreferrer" onclick="recopyConsultText()"
+            class="w-full py-3.5 px-4 rounded-xl text-sm font-bold bg-sage hover:bg-sage-hover active:scale-[0.98] text-white shadow-sm transition flex items-center justify-center gap-1.5">
+            <span>Googleフォームを開いて貼り付ける ↗</span>
+          </a>
+          <button type="button" onclick="closeConsultModal()"
+            class="w-full py-2.5 rounded-xl text-xs font-medium text-subtext hover:text-charcoal hover:bg-slate-100 transition">
             閉じる
           </button>
         </div>
@@ -630,65 +670,57 @@
     </div>
   </div>
 
-  <!-- トースト通知 -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
-    <div class="toast-enter bg-ink text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-xl">
-      <span id="toast-msg"></span>
+  <!-- =========================================================================
+       トースト通知（マイ記録を見るアクション付き）
+  ========================================================================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw]">
+    <div class="toast-anim bg-charcoal text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-full shadow-xl flex items-center gap-3">
+      <span id="toast-msg" class="truncate"></span>
+      <button id="toast-action-btn" type="button" onclick="handleToastAction()"
+        class="hidden shrink-0 text-xs font-bold text-sage-light hover:text-white underline">
+        マイ記録を見る
+      </button>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // GoogleフォームURL（組み込み済み）
+    // 定数設定（専用GoogleフォームURL & localStorageキー）
     // =========================================================================
-    const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScHH1Iw_zr_H1R2bbZlHxqIa7TIKRYFz2OK2Fjmp5XSIhszug/viewform';
+    const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSe4vJbfVf0suhahxpOl865fdm5dhZhoAjxl8DdVawn9FuQ2Sg/viewform?usp=header';
+    const STORAGE_KEY = 'kokoro_note_records_v1';
 
-    const STORAGE_KEY = 'kokoro_note_prod_v1';
-    const VALUE_DOMAINS = ['仕事・学業', '人間関係', '健康・休息', '学び・成長', '自分の時間', '家族・パートナー'];
-
-    let selectedValueDomain = '仕事・学業';
     let pendingDeleteId = null;
-    let currentConsultText = '';
-
-    // 各ワークの記入例データ
-    const EXAMPLES = {
-      cbt: {
-        event: '発表やミーティングでうまく説明できず、途中で言葉に詰まってしまった。',
-        cognition: '「準備が足りないダメな人だと思われたに違いない」',
-        emotion: '焦り、恥ずかしさ、落ち込み',
-        intensity: '75',
-        body: '顔が熱くなり、肩に力が入って呼吸が浅くなった',
-        behavior: '終わったあと誰とも目を合わせず、帰り道もずっと反省会をしてしまった',
-      },
-      act: {
-        thought: 'もっと完璧に準備できてからじゃないと、動き出してはいけない',
-        valueDomain: '学び・成長',
-        smallStep: '今日は完璧を目指さず、資料の見出しだけ3行書いて保存する',
-      },
-      matrix: {
-        unwanted: '失敗する怖さ、周りの目が気になる焦り、やる気が出ない無力感',
-        values: '自分のペースを大切にしながら、少しずつ前に進みたい',
-        away: '不安をごまかすためにSNSを長時間見続ける、課題を後回しにする',
-        toward: '5分だけタイマーをかけて机に向かう、温かい飲み物を飲んで深呼吸する',
-      },
-    };
+    let toastTimer = null;
 
     // 初期化
     document.addEventListener('DOMContentLoaded', () => {
-      renderValueTags();
+      const formAnchor = document.getElementById('google-form-anchor');
+      if (formAnchor) formAnchor.href = GOOGLE_FORM_URL;
       renderRecords();
     });
 
-    // ==========================================
+    // =========================================================================
     // ユーティリティ関数
-    // ==========================================
-    let toastTimer = null;
-    function showToast(message) {
+    // =========================================================================
+    function showToast(message, showViewRecordsButton = false) {
       const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = message;
+      const msgEl = document.getElementById('toast-msg');
+      const actionBtn = document.getElementById('toast-action-btn');
+
+      msgEl.textContent = message;
+      actionBtn.classList.toggle('hidden', !showViewRecordsButton);
       toast.classList.remove('hidden');
+
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3600);
+    }
+
+    function handleToastAction() {
+      document.getElementById('toast').classList.add('hidden');
+      switchTab('records');
     }
 
     function escapeHtml(str) {
@@ -703,28 +735,38 @@
 
     function formatDate(isoString) {
       const d = new Date(isoString);
+      const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, '0');
       const day = String(d.getDate()).padStart(2, '0');
       const hh = String(d.getHours()).padStart(2, '0');
       const mm = String(d.getMinutes()).padStart(2, '0');
-      return `${d.getFullYear()}/${m}/${day} ${hh}:${mm}`;
+      return `${y}/${m}/${day} ${hh}:${mm}`;
     }
 
-    function copyTextToClipboard(text) {
+    async function copyToClipboard(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {
+        // フォールバックへ進む
+      }
       const textarea = document.createElement('textarea');
       textarea.value = text;
       textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
       textarea.style.opacity = '0';
       document.body.appendChild(textarea);
       textarea.select();
-      let ok = false;
+      let success = false;
       try {
-        ok = document.execCommand('copy');
+        success = document.execCommand('copy');
       } catch (e) {
-        ok = false;
+        success = false;
       }
       document.body.removeChild(textarea);
-      return ok;
+      return success;
     }
 
     function getRecords() {
@@ -740,64 +782,63 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
       } catch (e) {
-        showToast('保存に失敗しました（ブラウザの保存容量をご確認ください）');
+        showToast('保存に失敗しました（ブラウザの空き容量をご確認ください）');
       }
     }
 
-    // ==========================================
+    // =========================================================================
     // タブ切り替え
-    // ==========================================
-    function switchMainTab(tabName) {
+    // =========================================================================
+    function switchTab(tabName) {
       const tabs = ['cbt', 'act', 'matrix', 'records'];
-      tabs.forEach((t) => {
-        const panel = document.getElementById(`panel-${t}`);
-        const btn = document.getElementById(`tab-btn-${t}`);
-        const isActive = t === tabName;
-        panel.classList.toggle('hidden', !isActive);
-        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        btn.className = isActive
-          ? 'px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-paper text-sage-700 shadow-sm text-center'
-          : 'px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-muted hover:text-ink text-center';
+      tabs.forEach((name) => {
+        const panel = document.getElementById(`panel-${name}`);
+        const btn = document.getElementById(`tab-btn-${name}`);
+        const active = name === tabName;
+        panel.classList.toggle('hidden', !active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-card text-sage-dark shadow-xs text-center'
+          : 'px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-subtext hover:text-charcoal text-center';
       });
       if (tabName === 'records') {
         renderRecords();
       }
     }
 
-    // ==========================================
-    // 記入例を直接セットする
-    // ==========================================
-    function applyExampleDirect(type) {
-      const d = EXAMPLES[type];
-      if (!d) return;
-
-      if (type === 'cbt') {
-        document.getElementById('cbt-event').value = d.event;
-        document.getElementById('cbt-cognition').value = d.cognition;
-        document.getElementById('cbt-emotion').value = d.emotion;
-        document.getElementById('cbt-intensity').value = d.intensity;
-        document.getElementById('cbt-intensity-val').textContent = d.intensity + '%';
-        document.getElementById('cbt-body').value = d.body;
-        document.getElementById('cbt-behavior').value = d.behavior;
-      } else if (type === 'act') {
-        document.getElementById('act-thought').value = d.thought;
-        selectedValueDomain = d.valueDomain;
-        renderValueTags();
-        document.getElementById('act-step').value = d.smallStep;
-        triggerDefusion();
-      } else if (type === 'matrix') {
-        document.getElementById('mx-unwanted').value = d.unwanted;
-        document.getElementById('mx-values').value = d.values;
-        document.getElementById('mx-away').value = d.away;
-        document.getElementById('mx-toward').value = d.toward;
+    // =========================================================================
+    // タブ1：モヤモヤを分解する（CBT）
+    // =========================================================================
+    function toggleEmotionChip(label) {
+      const input = document.getElementById('cbt-emotion');
+      const current = input.value.trim();
+      if (!current) {
+        input.value = label;
+      } else if (!current.includes(label)) {
+        input.value = `${current}、${label}`;
       }
-
-      showToast('記入例をセットしました。自由に書き換えてみてください');
+      input.focus();
     }
 
-    // ==========================================
-    // タブ1：CBT 保存・リセット
-    // ==========================================
+    function fillCbtExample() {
+      document.getElementById('cbt-event').value = 'ミーティング（またはゼミ）で質問されたとき、うまく答えられず言葉に詰まってしまった。';
+      document.getElementById('cbt-cognition').value = '「勉強不足のダメな人だと思われたに違いない」「もう周りから信頼されない」';
+      document.getElementById('cbt-emotion').value = '焦り、落ち込み、恥ずかしさ';
+      document.getElementById('cbt-intensity').value = 75;
+      document.getElementById('cbt-intensity-val').textContent = '75%';
+      document.getElementById('cbt-body').value = '顔が熱くなり、肩に力が入って呼吸が浅くなった';
+      document.getElementById('cbt-behavior').value = '終わったあと誰とも目を合わせず帰り、夜まで何度も失敗場面を頭の中で再生してしまった';
+      showToast('記入例をセットしました。自由に書き換えて使えます');
+    }
+
+    function resetCbtForm() {
+      ['cbt-event', 'cbt-cognition', 'cbt-emotion', 'cbt-body', 'cbt-behavior'].forEach((id) => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('cbt-intensity').value = 65;
+      document.getElementById('cbt-intensity-val').textContent = '65%';
+    }
+
     function saveCbtRecord() {
       const data = {
         event: document.getElementById('cbt-event').value.trim(),
@@ -821,61 +862,52 @@
       setRecords(records);
       resetCbtForm();
       renderRecords();
-      showToast('「モヤモヤを分解する」の記録を保存しました');
+      showToast('ノートに保存しました', true);
     }
 
-    function resetCbtForm() {
-      ['cbt-event', 'cbt-cognition', 'cbt-emotion', 'cbt-body', 'cbt-behavior'].forEach((id) => {
-        document.getElementById(id).value = '';
-      });
-      document.getElementById('cbt-intensity').value = 60;
-      document.getElementById('cbt-intensity-val').textContent = '60%';
-    }
-
-    // ==========================================
-    // タブ2：ACT 脱フュージョン
-    // ==========================================
-    function renderValueTags() {
-      const container = document.getElementById('value-tags');
-      container.innerHTML = '';
-      VALUE_DOMAINS.forEach((domain) => {
-        const isSelected = domain === selectedValueDomain;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = domain;
-        btn.className = isSelected
-          ? 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sage-600 text-white shadow-sm transition'
-          : 'px-3.5 py-1.5 rounded-xl text-xs font-medium bg-paper border border-stone-200 text-muted hover:border-sage-300 hover:text-sage-700 transition';
-        btn.onclick = () => {
-          selectedValueDomain = domain;
-          renderValueTags();
-        };
-        container.appendChild(btn);
-      });
+    // =========================================================================
+    // タブ2：考えすぎと距離をとる（ACT 脱フュージョン）
+    // =========================================================================
+    function fillActExample() {
+      document.getElementById('act-thought').value = 'もっと完璧に準備できてからじゃないと、動き出してはいけない';
+      document.getElementById('act-value').value = '不完全なままでも、誠実に学びながら少しずつ前に進みたい';
+      document.getElementById('act-step').value = '今日は完璧を目指さず、資料の見出しだけ3行書いて保存する';
+      triggerDefusion();
+      showToast('記入例をセットしました');
     }
 
     function triggerDefusion() {
       const thought = document.getElementById('act-thought').value.trim();
       if (!thought) {
-        showToast('まずはStep 1に思考を1つ書いてみてください');
+        showToast('まずはStep 1に思考を入力してみてください');
         document.getElementById('act-thought').focus();
         return;
       }
       const stage = document.getElementById('defusion-stage');
       const cloud = document.getElementById('defusion-cloud');
-      document.getElementById('defusion-text').textContent = `「${thought}」という思考が、今ここに浮かんでいるな`;
+      document.getElementById('defusion-text').textContent = `「${thought}」という思考が、今ここに浮かんでいるな。`;
       stage.classList.remove('hidden');
 
-      cloud.classList.remove('defusion-animate');
+      cloud.classList.remove('defusion-card-anim');
       void cloud.offsetWidth;
-      cloud.classList.add('defusion-animate');
+      cloud.classList.add('defusion-card-anim');
+    }
+
+    function resetActForm() {
+      document.getElementById('act-thought').value = '';
+      document.getElementById('act-value').value = '';
+      document.getElementById('act-step').value = '';
+      document.getElementById('defusion-stage').classList.add('hidden');
     }
 
     function saveActRecord() {
-      const thought = document.getElementById('act-thought').value.trim();
-      const smallStep = document.getElementById('act-step').value.trim();
-      if (!thought && !smallStep) {
-        showToast('思考か、今日できる1ミリの行動を入力してください');
+      const data = {
+        thought: document.getElementById('act-thought').value.trim(),
+        value: document.getElementById('act-value').value.trim(),
+        step: document.getElementById('act-step').value.trim(),
+      };
+      if (!data.thought && !data.value && !data.step) {
+        showToast('いずれかの項目を入力してから保存してください');
         return;
       }
       const records = getRecords();
@@ -883,33 +915,39 @@
         id: 'act_' + Date.now(),
         type: 'ACT',
         createdAt: new Date().toISOString(),
-        data: { thought, valueDomain: selectedValueDomain, smallStep },
+        data,
       });
       setRecords(records);
       resetActForm();
       renderRecords();
-      showToast('「考えすぎと距離をとる」の記録を保存しました');
+      showToast('ノートに保存しました', true);
     }
 
-    function resetActForm() {
-      document.getElementById('act-thought').value = '';
-      document.getElementById('act-step').value = '';
-      document.getElementById('defusion-stage').classList.add('hidden');
-      selectedValueDomain = '仕事・学業';
-      renderValueTags();
+    // =========================================================================
+    // タブ3：今の自分マップ（ACTマトリックス）
+    // =========================================================================
+    function fillMatrixExample() {
+      document.getElementById('mx-away').value = '不安をごまかすためにSNSを長時間見続ける、やるべき課題を後回しにする';
+      document.getElementById('mx-toward').value = '5分だけタイマーをかけて机に向かう、温かい飲み物を飲んで深呼吸する';
+      document.getElementById('mx-unwanted').value = '失敗したらどうしようという焦り、周りの目が気になる怖さ、無力感';
+      document.getElementById('mx-values').value = '自分のペースを大切にしながら、誠実に一歩ずつ学びを楽しみたい';
+      showToast('記入例をセットしました');
     }
 
-    // ==========================================
-    // タブ3：今の自分マップ（ACT マトリックス）
-    // ==========================================
+    function resetMatrixForm() {
+      ['mx-away', 'mx-toward', 'mx-unwanted', 'mx-values'].forEach((id) => {
+        document.getElementById(id).value = '';
+      });
+    }
+
     function saveMatrixRecord() {
       const data = {
-        unwanted: document.getElementById('mx-unwanted').value.trim(),
-        values: document.getElementById('mx-values').value.trim(),
         away: document.getElementById('mx-away').value.trim(),
         toward: document.getElementById('mx-toward').value.trim(),
+        unwanted: document.getElementById('mx-unwanted').value.trim(),
+        values: document.getElementById('mx-values').value.trim(),
       };
-      if (!data.unwanted && !data.values && !data.away && !data.toward) {
+      if (!data.away && !data.toward && !data.unwanted && !data.values) {
         showToast('いずれかの象限を入力してから保存してください');
         return;
       }
@@ -923,200 +961,193 @@
       setRecords(records);
       resetMatrixForm();
       renderRecords();
-      showToast('「今の自分マップ」を保存しました');
+      showToast('ノートに保存しました', true);
     }
 
-    function resetMatrixForm() {
-      ['mx-unwanted', 'mx-values', 'mx-away', 'mx-toward'].forEach((id) => {
-        document.getElementById(id).value = '';
-      });
-    }
+    // =========================================================================
+    // タブ4：マイ記録一覧＆Googleフォーム相談モーダル
+    // =========================================================================
+    function formatRecordAsPlainText(rec) {
+      const lines = [
+        '【こころの整理ノート｜記録共有】',
+        `記録日時：${formatDate(rec.createdAt)}`,
+      ];
 
-    // ==========================================
-    // 見本カードの開閉
-    // ==========================================
-    function toggleSampleBody() {
-      const body = document.getElementById('sample-showcase-body');
-      const btn = document.getElementById('toggle-sample-btn');
-      const willHide = !body.classList.contains('hidden');
-      body.classList.toggle('hidden', willHide);
-      btn.textContent = willHide ? 'ひらく' : 'たたむ';
-    }
-
-    // ==========================================
-    // タブ4：マイ記録の描画・コピー・Googleフォーム相談
-    // ==========================================
-    function formatRecordAsText(rec) {
-      const lines = ['【こころの整理ノート：記録共有】', `日時：${formatDate(rec.createdAt)}`];
       if (rec.type === 'CBT') {
         const d = rec.data;
-        lines.push('ワーク種類：モヤモヤを分解する（CBT 4要素整理）');
-        if (d.event) lines.push(`・出来事：${d.event}`);
-        if (d.cognition) lines.push(`・頭に浮かんだ考え：${d.cognition}`);
-        if (d.emotion) lines.push(`・感情：${d.emotion}（${d.intensity}%）`);
-        if (d.body) lines.push(`・体の反応：${d.body}`);
-        if (d.behavior) lines.push(`・とった行動：${d.behavior}`);
+        lines.push('ワーク：モヤモヤを分解する（認知行動療法ベース）');
+        if (d.event) lines.push(`■ 出来事：${d.event}`);
+        if (d.cognition) lines.push(`■ 頭に浮かんだ考え：${d.cognition}`);
+        if (d.emotion) lines.push(`■ 感情と強さ：${d.emotion}（${d.intensity}%）`);
+        if (d.body) lines.push(`■ 体の反応：${d.body}`);
+        if (d.behavior) lines.push(`■ とった行動・結果：${d.behavior}`);
       } else if (rec.type === 'ACT') {
         const d = rec.data;
-        lines.push('ワーク種類：考えすぎと距離をとる（ACT 脱フュージョン）');
-        if (d.thought) lines.push(`・浮かんだ思考：${d.thought}`);
-        if (d.valueDomain) lines.push(`・大切にしたい方向：${d.valueDomain}`);
-        if (d.smallStep) lines.push(`・今日できる1ミリの行動：${d.smallStep}`);
+        lines.push('ワーク：考えすぎと距離をとる（ACT 脱フュージョン）');
+        if (d.thought) lines.push(`■ 頭から離れない考え：${d.thought}`);
+        if (d.value) lines.push(`■ 大切にしたい価値：${d.value}`);
+        if (d.step) lines.push(`■ 今日できる1ミリの行動：${d.step}`);
       } else {
         const d = rec.data;
-        lines.push('ワーク種類：今の自分マップ（ACT マトリックス）');
-        if (d.unwanted) lines.push(`・避けたい嫌な感情・思考（左上）：${d.unwanted}`);
-        if (d.values) lines.push(`・大切にしたい価値・あり方（右上）：${d.values}`);
-        if (d.away) lines.push(`・つらさを紛らわす行動（左下）：${d.away}`);
-        if (d.toward) lines.push(`・価値に近づく小さな行動（右下）：${d.toward}`);
+        lines.push('ワーク：今の自分マップ（ACTマトリックス）');
+        if (d.away) lines.push(`■ 左上（つらさを避ける行動）：${d.away}`);
+        if (d.toward) lines.push(`■ 右上（大切なものに近づく行動）：${d.toward}`);
+        if (d.unwanted) lines.push(`■ 左下（避けたい感情・思考）：${d.unwanted}`);
+        if (d.values) lines.push(`■ 右下（大切にしたい価値）：${d.values}`);
       }
       return lines.join('\n');
     }
 
-    function copyRecordOnly(id) {
+    async function copySingleRecord(id) {
       const rec = getRecords().find((r) => r.id === id);
       if (!rec) return;
-      const ok = copyTextToClipboard(formatRecordAsText(rec));
+      const ok = await copyToClipboard(formatRecordAsPlainText(rec));
       showToast(ok ? '記録テキストをコピーしました' : 'コピーに失敗しました');
     }
 
-    function openFormConsultModal(id) {
+    async function openConsultModal(id) {
       const rec = getRecords().find((r) => r.id === id);
       if (!rec) return;
-      currentConsultText = formatRecordAsText(rec);
-      document.getElementById('form-preview-text').value = currentConsultText;
-      const modal = document.getElementById('form-modal');
+
+      const text = formatRecordAsPlainText(rec);
+      document.getElementById('consult-textarea').value = text;
+      await copyToClipboard(text);
+
+      const modal = document.getElementById('consult-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
-    function closeFormModal() {
-      const modal = document.getElementById('form-modal');
+    function closeConsultModal() {
+      const modal = document.getElementById('consult-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    function copyAndOpenGoogleForm() {
-      const copied = copyTextToClipboard(currentConsultText);
-      if (copied) {
-        showToast('テキストをコピーしました。Googleフォームを開きます');
+    async function recopyConsultText() {
+      const text = document.getElementById('consult-textarea').value;
+      const ok = await copyToClipboard(text);
+      if (ok) {
+        showToast('記録テキストをコピーしました');
       }
-      window.open(GOOGLE_FORM_URL, '_blank', 'noopener,noreferrer');
-    }
-
-    function renderRecords() {
-      const records = getRecords();
-      document.getElementById('header-record-count').textContent = records.length;
-      const container = document.getElementById('records-list');
-
-      if (records.length === 0) {
-        container.innerHTML = `
-          <div class="bg-paper rounded-2xl border border-stone-200/80 p-10 text-center space-y-2">
-            <p class="text-sm font-semibold text-ink">まだあなたの記録はありません</p>
-            <p class="text-xs text-muted">上のワークシートから、今の気持ちを軽く書き出してみましょう。</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = records.map((rec) => {
-        let badgeLabel = '';
-        let badgeClass = '';
-        let bodyHtml = '';
-
-        if (rec.type === 'CBT') {
-          badgeLabel = 'モヤモヤを分解する';
-          badgeClass = 'bg-sage-50 text-sage-700 border-sage-200';
-          const d = rec.data;
-          bodyHtml = `
-            <div class="space-y-2.5 text-sm">
-              ${d.event ? `<div><span class="text-[11px] font-semibold text-muted block">出来事</span><p class="text-ink whitespace-pre-wrap">${escapeHtml(d.event)}</p></div>` : ''}
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                ${d.cognition ? `<div class="bg-cream rounded-xl p-3 border border-stone-200/60"><span class="text-[11px] font-bold text-sage-700 block">頭に浮かんだ考え</span><p class="text-xs sm:text-sm text-ink whitespace-pre-wrap">${escapeHtml(d.cognition)}</p></div>` : ''}
-                ${d.emotion ? `<div class="bg-cream rounded-xl p-3 border border-stone-200/60"><span class="text-[11px] font-bold text-amber-700 block">感情（${escapeHtml(d.intensity)}%）</span><p class="text-xs sm:text-sm text-ink">${escapeHtml(d.emotion)}</p></div>` : ''}
-                ${d.body ? `<div class="bg-cream rounded-xl p-3 border border-stone-200/60"><span class="text-[11px] font-bold text-rose-700 block">体の反応</span><p class="text-xs sm:text-sm text-ink whitespace-pre-wrap">${escapeHtml(d.body)}</p></div>` : ''}
-                ${d.behavior ? `<div class="bg-cream rounded-xl p-3 border border-stone-200/60"><span class="text-[11px] font-bold text-slatecalm-600 block">とった行動</span><p class="text-xs sm:text-sm text-ink whitespace-pre-wrap">${escapeHtml(d.behavior)}</p></div>` : ''}
-              </div>
-            </div>
-          `;
-        } else if (rec.type === 'ACT') {
-          badgeLabel = '考えすぎと距離をとる';
-          badgeClass = 'bg-slatecalm-50 text-slatecalm-600 border-slatecalm-100';
-          const d = rec.data;
-          bodyHtml = `
-            <div class="space-y-2.5 text-sm">
-              ${d.thought ? `<div class="bg-slatecalm-50/80 rounded-xl p-3.5"><span class="text-[11px] font-bold text-slatecalm-600 block">距離をとった思考</span><p class="text-xs sm:text-sm text-ink">「${escapeHtml(d.thought)}」という思考が、今ここに浮かんでいるな</p></div>` : ''}
-              <div class="bg-sage-50/80 border border-sage-100 rounded-xl p-3.5">
-                <span class="text-[11px] font-bold text-sage-700 block">大切にしたい方向：${escapeHtml(d.valueDomain)}</span>
-                ${d.smallStep ? `<p class="text-xs sm:text-sm text-ink whitespace-pre-wrap mt-0.5"><span class="text-muted text-xs">1ミリの行動：</span>${escapeHtml(d.smallStep)}</p>` : ''}
-              </div>
-            </div>
-          `;
-        } else {
-          badgeLabel = '今の自分マップ';
-          badgeClass = 'bg-warm-50 text-warm-700 border-warm-200';
-          const d = rec.data;
-          bodyHtml = `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
-              ${d.unwanted ? `<div class="bg-slatecalm-50/70 rounded-xl p-3"><span class="text-[11px] font-bold text-slatecalm-700 block">左上：避けたい感情・思考</span><p class="text-ink whitespace-pre-wrap">${escapeHtml(d.unwanted)}</p></div>` : ''}
-              ${d.values ? `<div class="bg-cream rounded-xl p-3 border border-stone-200/70"><span class="text-[11px] font-bold text-sage-700 block">右上：大切にしたい価値</span><p class="text-ink whitespace-pre-wrap">${escapeHtml(d.values)}</p></div>` : ''}
-              ${d.away ? `<div class="bg-warm-50/70 rounded-xl p-3"><span class="text-[11px] font-bold text-warm-700 block">左下：紛らわす行動</span><p class="text-ink whitespace-pre-wrap">${escapeHtml(d.away)}</p></div>` : ''}
-              ${d.toward ? `<div class="bg-sage-50/70 rounded-xl p-3"><span class="text-[11px] font-bold text-sage-700 block">右下：価値に近づく行動</span><p class="text-ink whitespace-pre-wrap">${escapeHtml(d.toward)}</p></div>` : ''}
-            </div>
-          `;
-        }
-
-        const isConfirming = pendingDeleteId === rec.id;
-        const deleteHtml = isConfirming
-          ? `<div class="flex items-center gap-1">
-               <button type="button" onclick="confirmDelete('${rec.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 text-white">削除する</button>
-               <button type="button" onclick="cancelDelete()" class="px-2 py-1 rounded-lg text-xs text-muted hover:bg-stone-100">やめる</button>
-             </div>`
-          : `<button type="button" onclick="requestDelete('${rec.id}')" class="px-2 py-1 rounded-lg text-xs text-muted hover:text-rose-600 hover:bg-rose-50 transition">削除</button>`;
-
-        return `
-          <article class="bg-paper rounded-2xl border border-stone-200/80 p-5 shadow-sm space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-stone-100">
-              <div class="flex items-center gap-2">
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeClass}">${badgeLabel}</span>
-                <time class="text-xs text-muted">${formatDate(rec.createdAt)}</time>
-              </div>
-              ${deleteHtml}
-            </div>
-
-            ${bodyHtml}
-
-            <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-end gap-2">
-              <button type="button" onclick="copyRecordOnly('${rec.id}')"
-                class="px-3.5 py-2 rounded-xl text-xs font-medium bg-sand hover:bg-stone-200/70 text-ink transition">
-                テキストをコピー
-              </button>
-              <button type="button" onclick="openFormConsultModal('${rec.id}')"
-                class="px-4 py-2 rounded-xl text-xs font-semibold bg-sage-600 hover:bg-sage-700 text-white shadow-sm transition flex items-center gap-1.5">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-                この記録のアドバイスを求める
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
     }
 
     function requestDelete(id) {
       pendingDeleteId = id;
       renderRecords();
     }
+
     function cancelDelete() {
       pendingDeleteId = null;
       renderRecords();
     }
+
     function confirmDelete(id) {
       setRecords(getRecords().filter((r) => r.id !== id));
       pendingDeleteId = null;
       renderRecords();
       showToast('記録を削除しました');
+    }
+
+    function renderRecords() {
+      const records = getRecords();
+      document.getElementById('header-badge-count').textContent = records.length;
+      document.getElementById('tab-badge-count').textContent = records.length;
+
+      const container = document.getElementById('records-list');
+      if (records.length === 0) {
+        container.innerHTML = `
+          <div class="bg-card rounded-3xl border border-borderline p-8 sm:p-10 text-center space-y-2">
+            <p class="text-sm font-bold text-charcoal">まだ保存された記録はありません</p>
+            <p class="text-xs text-subtext">上のワークシートから今の気持ちを書き出して保存すると、ここに一覧で表示されます。</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = records.map((rec) => {
+        let badgeText = '';
+        let badgeStyle = '';
+        let contentHtml = '';
+
+        if (rec.type === 'CBT') {
+          badgeText = 'モヤモヤを分解する';
+          badgeStyle = 'bg-sage-tint text-sage-dark border-sage-light';
+          const d = rec.data;
+          contentHtml = `
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              ${d.event ? `<div><span class="text-[11px] font-bold text-subtext block">出来事</span><p class="text-charcoal whitespace-pre-wrap">${escapeHtml(d.event)}</p></div>` : ''}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                ${d.cognition ? `<div class="bg-canvas rounded-xl p-3 border border-borderline"><span class="text-[11px] font-bold text-sage-dark block">頭に浮かんだ考え</span><p class="text-charcoal whitespace-pre-wrap mt-0.5">${escapeHtml(d.cognition)}</p></div>` : ''}
+                ${d.emotion ? `<div class="bg-canvas rounded-xl p-3 border border-borderline"><span class="text-[11px] font-bold text-sand-dark block">感情（${escapeHtml(d.intensity)}%）</span><p class="text-charcoal mt-0.5">${escapeHtml(d.emotion)}</p></div>` : ''}
+                ${d.body ? `<div class="bg-canvas rounded-xl p-3 border border-borderline"><span class="text-[11px] font-bold text-rose-700 block">体の反応</span><p class="text-charcoal whitespace-pre-wrap mt-0.5">${escapeHtml(d.body)}</p></div>` : ''}
+                ${d.behavior ? `<div class="bg-canvas rounded-xl p-3 border border-borderline"><span class="text-[11px] font-bold text-subtext block">とった行動・結果</span><p class="text-charcoal whitespace-pre-wrap mt-0.5">${escapeHtml(d.behavior)}</p></div>` : ''}
+              </div>
+            </div>
+          `;
+        } else if (rec.type === 'ACT') {
+          badgeText = '考えすぎと距離をとる';
+          badgeStyle = 'bg-sage-tint text-sage-dark border-sage-light';
+          const d = rec.data;
+          contentHtml = `
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              ${d.thought ? `<div class="bg-sage-tint/60 rounded-xl p-3.5 border border-sage-light"><span class="text-[11px] font-bold text-sage-dark block">距離をとった思考</span><p class="text-charcoal mt-0.5">「${escapeHtml(d.thought)}」という思考が、今ここに浮かんでいるな。</p></div>` : ''}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${d.value ? `<div class="bg-canvas rounded-xl p-3 border border-borderline"><span class="text-[11px] font-bold text-sage-dark block">大切にしたい価値</span><p class="text-charcoal whitespace-pre-wrap mt-0.5">${escapeHtml(d.value)}</p></div>` : ''}
+                ${d.step ? `<div class="bg-sand-tint/70 rounded-xl p-3 border border-sand-border"><span class="text-[11px] font-bold text-sand-dark block">今日できる1ミリの行動</span><p class="text-charcoal whitespace-pre-wrap mt-0.5">${escapeHtml(d.step)}</p></div>` : ''}
+              </div>
+            </div>
+          `;
+        } else {
+          badgeText = '今の自分マップ';
+          badgeStyle = 'bg-sand-tint text-sand-dark border-sand-border';
+          const d = rec.data;
+          contentHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              ${d.away ? `<div class="bg-sand-tint/60 rounded-xl p-3 border border-sand-border"><span class="text-[11px] font-bold text-sand-dark block">左上：避けるための行動</span><p class="text-charcoal whitespace-pre-wrap mt-0.5">${escapeHtml(d.away)}</p></div>` : ''}
+              ${d.toward ? `<div class="bg-sage-tint/60 rounded-xl p-3 border border-sage-light"><span class="text-[11px] font-bold text-sage-dark block">右上：近づく具体的な行動</span><p class="text-charcoal whitespace-pre-wrap mt-0.5">${escapeHtml(d.toward)}</p></div>` : ''}
+              ${d.unwanted ? `<div class="bg-canvas rounded-xl p-3 border border-borderline"><span class="text-[11px] font-bold text-subtext block">左下：避けたい感情・思考</span><p class="text-charcoal whitespace-pre-wrap mt-0.5">${escapeHtml(d.unwanted)}</p></div>` : ''}
+              ${d.values ? `<div class="bg-canvas rounded-xl p-3 border border-borderline"><span class="text-[11px] font-bold text-sage-dark block">右下：大切にしたい価値</span><p class="text-charcoal whitespace-pre-wrap mt-0.5">${escapeHtml(d.values)}</p></div>` : ''}
+            </div>
+          `;
+        }
+
+        const isDeleting = pendingDeleteId === rec.id;
+        const deleteControl = isDeleting
+          ? `<div class="flex items-center gap-1.5">
+               <button type="button" onclick="confirmDelete('${rec.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white">削除する</button>
+               <button type="button" onclick="cancelDelete()" class="px-2 py-1 rounded-lg text-xs text-subtext hover:bg-slate-100">やめる</button>
+             </div>`
+          : `<button type="button" onclick="requestDelete('${rec.id}')" class="px-2.5 py-1 rounded-lg text-xs text-subtext hover:text-rose-600 hover:bg-rose-50 transition">削除</button>`;
+
+        return `
+          <article class="bg-card rounded-3xl border border-borderline p-5 sm:p-6 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-borderline">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeStyle}">${badgeText}</span>
+                <time class="text-xs text-subtext">${formatDate(rec.createdAt)}</time>
+              </div>
+              ${deleteControl}
+            </div>
+
+            ${contentHtml}
+
+            <div class="pt-3 border-t border-borderline flex flex-wrap items-center justify-end gap-2">
+              <button type="button" onclick="copySingleRecord('${rec.id}')"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-canvas hover:bg-slate-100 border border-borderline text-charcoal transition">
+                テキストをコピー
+              </button>
+              <button type="button" onclick="openConsultModal('${rec.id}')"
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-sage hover:bg-sage-hover active:scale-[0.98] text-white shadow-xs transition flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                アドバイスを依頼する
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
   </script>
 </body>
