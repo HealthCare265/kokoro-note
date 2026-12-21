@@ -1,0 +1,3159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>こころの整理ノート｜モヤモヤを整える無料セルフケアツール</title>
+  <meta name="description" content="頭の中のモヤモヤを書き出して客観的に見つめる無料セルフケアツール。認知行動療法（CBT）の複数感情整理、奥行きのある川を流れる葉っぱのACTワーク、2×2の今の自分マップ、やさしいこころ天気観測をブラウザ完結で使えます。" />
+
+  <!-- OGP / SNSシェア設定 -->
+  <meta property="og:title" content="こころの整理ノート｜モヤモヤを整える無料セルフケアツール" />
+  <meta property="og:description" content="頭の中のモヤモヤを書き出して客観的に見つめる無料セルフケアツール。CBTの複数感情整理・奥行きのある葉っぱワーク・ACTマトリックス・こころ天気をブラウザ完結で使えます。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kokoro-note-two.vercel.app" />
+  <meta property="og:site_name" content="こころの整理ノート" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="こころの整理ノート｜モヤモヤを整える無料セルフケアツール" />
+  <meta name="twitter:description" content="頭の中のモヤモヤを書き出して客観的に見つめる無料セルフケアツール。認知行動療法・ACTベース。" />
+
+  <!-- やさしい葉っぱモチーフのSVGファビコン -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%234F7B66'/%3E%3Cpath d='M32 50c-10.5-5.5-16.5-14.5-16.5-25.5C15.5 18 22.5 12.5 32 10c9.5 2.5 16.5 8 16.5 14.5C48.5 35.5 42.5 44.5 32 50z' fill='%23EBF3EE'/%3E%3Cpath d='M32 50V21' stroke='%234F7B66' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M32 34l7-6M32 40l-7-5' stroke='%234F7B66' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts & Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            washi: '#F9F8F4',
+            card: '#FFFFFF',
+            borderline: '#E6E4DC',
+            sage: {
+              DEFAULT: '#4F7B66',
+              hover: '#3E6352',
+              tint: '#EBF3EE',
+              light: '#CFE1D7',
+              dark: '#2E4C3E',
+            },
+            amberwarm: {
+              DEFAULT: '#D98A54',
+              tint: '#FDF6EE',
+              border: '#F2D6BE',
+              dark: '#9E5827',
+            },
+            mist: {
+              DEFAULT: '#7B93A4',
+              tint: '#EEF3F6',
+              border: '#D2DFE8',
+              dark: '#4A6274',
+            },
+            ink: '#2D3732',
+            subink: '#5E6B64',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F9F8F4;
+      color: #2D3732;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* レンジスライダーのカスタムスタイル */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: #DCE7E1;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #4F7B66;
+      cursor: pointer;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(46, 76, 62, 0.28);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* 奥行き川キャンバスのタッチ干渉防止 */
+    #leaf-river-canvas {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* ボトムシート＆トーストアニメーション */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up-anim {
+      animation: fadeSlideUp 0.26s ease-out forwards;
+    }
+
+    @keyframes sheetSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sheet-up-anim {
+      animation: sheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatHint {
+      0%, 100% { transform: translate(-50%, 0px); opacity: 0.72; }
+      50% { transform: translate(-50%, -6px); opacity: 1; }
+    }
+    .float-hint-anim {
+      animation: floatHint 2.2s ease-in-out infinite;
+    }
+
+    /* 2x2マトリックスの強制2列維持 */
+    .matrix-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-sage-tint selection:text-sage-dark">
+
+  <!-- =========================================================================
+       ヘッダー
+  ========================================================================== -->
+  <header class="bg-card/90 backdrop-blur-md border-b border-borderline sticky top-0 z-30">
+    <div class="max-w-[760px] mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-sage-tint border border-sage-light flex items-center justify-center text-sage shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5-2.5-7-6.5-7-11.5C5 6.5 8 4 12 3c4 1 7 3.5 7 6.5 0 5-2.5 9-7 11.5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-bold text-sm sm:text-base tracking-tight text-ink truncate">こころの整理ノート</h1>
+          <p class="text-[10px] sm:text-[11px] text-subink truncate">Kigi room｜心理学とやさしいツールづくり</p>
+        </div>
+      </div>
+
+      <button type="button" onclick="switchTab('records')"
+        class="text-xs font-semibold text-sage-dark bg-sage-tint hover:bg-sage-light/80 border border-sage-light px-3 py-2 rounded-xl transition flex items-center gap-1.5 shrink-0">
+        <span>マイ記録</span>
+        <span id="header-badge-count" class="bg-sage text-white text-[11px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[760px] w-full mx-auto px-3.5 sm:px-5 py-5 sm:py-7 space-y-5">
+
+    <!-- =========================================================================
+         4タブ・ナビゲーション
+    ========================================================================== -->
+    <nav class="bg-[#ECEAE2] p-1.5 rounded-2xl grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="tablist">
+      <button id="tab-btn-cbt" type="button" role="tab" aria-selected="true" onclick="switchTab('cbt')"
+        class="px-2.5 py-2.5 rounded-xl text-xs font-bold transition-all bg-card text-sage-dark shadow-xs text-center">
+        モヤモヤ分解
+        <span class="block text-[10px] font-normal text-subink mt-0.5">CBT 5領域</span>
+      </button>
+
+      <button id="tab-btn-leaf" type="button" role="tab" aria-selected="false" onclick="switchTab('leaf')"
+        class="px-2.5 py-2.5 rounded-xl text-xs font-bold transition-all text-subink hover:text-ink text-center">
+        葉っぱワーク
+        <span class="block text-[10px] font-normal text-subink mt-0.5">ACT 脱フュージョン</span>
+      </button>
+
+      <button id="tab-btn-matrix" type="button" role="tab" aria-selected="false" onclick="switchTab('matrix')"
+        class="px-2.5 py-2.5 rounded-xl text-xs font-bold transition-all text-subink hover:text-ink text-center">
+        今の自分マップ
+        <span class="block text-[10px] font-normal text-subink mt-0.5">ACTマトリックス</span>
+      </button>
+
+      <button id="tab-btn-records" type="button" role="tab" aria-selected="false" onclick="switchTab('records')"
+        class="px-2.5 py-2.5 rounded-xl text-xs font-bold transition-all text-subink hover:text-ink text-center">
+        <span class="inline-flex items-center justify-center gap-1">
+          <span>マイ記録＆天気</span>
+          <span id="tab-badge-count" class="bg-sage text-white text-[10px] font-bold px-1.5 rounded-full">0</span>
+        </span>
+        <span class="block text-[10px] font-normal text-subink mt-0.5">こころ天気・行動・相談</span>
+      </button>
+    </nav>
+
+    <!-- =========================================================================
+         タブ1：モヤモヤ分解（CBT 5領域ワーク）
+    ========================================================================== -->
+    <section id="panel-cbt" class="bg-card rounded-3xl border border-borderline p-4 sm:p-6 shadow-xs space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-2.5">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-ink">モヤモヤ分解</h2>
+          <p class="text-[11px] sm:text-xs text-subink mt-0.5">認知行動療法（CBT）の5領域ワーク</p>
+        </div>
+        <button type="button" onclick="fillCbtExample()"
+          class="px-3 py-2 rounded-xl text-xs font-semibold bg-sage-tint hover:bg-sage-light/80 text-sage-dark border border-sage-light transition flex items-center gap-1.5 shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          記入例をセットする
+        </button>
+      </div>
+
+      <!-- 3行以内のやさしいミニ解説 -->
+      <div class="bg-sage-tint/75 border border-sage-light rounded-2xl p-3.5 text-xs sm:text-sm text-ink leading-relaxed">
+        つらい出来事があったとき、頭の中は「事実・感情・思考・体・行動」がごちゃ混ぜになりがちです。5つの箱に分けて書き出すだけで、心の重さが少し軽くなります。
+      </div>
+
+      <!-- 順番の誤解を解く安心ガイド＋ミニ図解バッジ -->
+      <div class="bg-washi border border-borderline rounded-2xl p-3.5 space-y-2.5">
+        <p class="text-xs text-subink leading-relaxed">
+          <strong class="text-ink">決まった順番はありません。</strong>出来事をきっかけに「感情・思考・体の反応・行動」は同時に起きて影響し合います。思いついたところから、単語や箇条書きのままでOKです。
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-1.5 pt-0.5 text-[11px] font-semibold">
+          <span class="px-2.5 py-1 rounded-full bg-ink text-white">出来事</span>
+          <span class="text-subink">→</span>
+          <span class="px-2.5 py-1 rounded-full bg-amberwarm-tint text-amberwarm-dark border border-amberwarm-border">感情</span>
+          <span class="text-subink">⇄</span>
+          <span class="px-2.5 py-1 rounded-full bg-sage-tint text-sage-dark border border-sage-light">思考</span>
+          <span class="text-subink">⇄</span>
+          <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">体の反応</span>
+          <span class="text-subink">⇄</span>
+          <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">行動</span>
+        </div>
+      </div>
+
+      <!-- 1. 出来事 -->
+      <div class="space-y-1.5">
+        <label for="cbt-event" class="block text-sm font-bold text-ink">1. 出来事（なにがあった？）</label>
+        <textarea id="cbt-event" rows="2" placeholder="例：返信が遅い、会議でうまく言えなかった、SNSを見て落ち込んだ"
+          class="w-full rounded-xl border border-borderline bg-washi/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:bg-card focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
+      </div>
+
+      <!-- 2. 感情（複数追加OK・それぞれ0〜100%スライダー） -->
+      <div class="bg-washi/80 rounded-2xl border border-borderline p-4 space-y-3">
+        <div>
+          <span class="text-sm font-bold text-ink block">2. 感情（複数追加OK・それぞれ0〜100%）</span>
+          <p class="text-[11px] text-subink mt-0.5">モヤモヤは複数の感情が混ざっていることが普通です。当てはまるものをタップして追加できます。</p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="cbt-emotion-chips"></div>
+
+        <div class="flex gap-2">
+          <input id="cbt-custom-emotion-input" type="text" placeholder="自由な感情を入力（例：寂しさ、悔しさ）"
+            class="flex-1 min-w-0 rounded-xl border border-borderline bg-card px-3 py-2 text-xs sm:text-sm text-ink placeholder:text-slate-400 focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition" />
+          <button type="button" onclick="addCustomEmotion()"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sage text-white hover:bg-sage-hover transition shrink-0">
+            ＋追加
+          </button>
+        </div>
+
+        <div id="cbt-emotions-container" class="space-y-2.5 pt-1"></div>
+      </div>
+
+      <!-- 3. 思考 -->
+      <div class="space-y-1.5">
+        <label for="cbt-thought" class="block text-sm font-bold text-ink">3. 思考（頭に浮かんだ言葉）</label>
+        <textarea id="cbt-thought" rows="3" placeholder="「〜すべき」「きっと嫌われた」など、頭の中で流れたセリフをそのまま"
+          class="w-full rounded-xl border border-borderline bg-washi/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:bg-card focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
+      </div>
+
+      <!-- 4. 体の反応 -->
+      <div class="bg-washi/80 rounded-2xl border border-borderline p-4 space-y-2.5">
+        <label for="cbt-body" class="block text-sm font-bold text-ink">4. 体の反応</label>
+        <div class="flex flex-wrap gap-1.5" id="cbt-body-chips"></div>
+        <textarea id="cbt-body" rows="2" placeholder="タップで追加、または自由に記入（単語だけでOK）"
+          class="w-full rounded-xl border border-borderline bg-card px-3 py-2 text-sm text-ink placeholder:text-slate-400 focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
+      </div>
+
+      <!-- 5. 取った行動 -->
+      <div class="bg-washi/80 rounded-2xl border border-borderline p-4 space-y-2.5">
+        <label for="cbt-behavior" class="block text-sm font-bold text-ink">5. 取った行動（やりたくなった行動）</label>
+        <div class="flex flex-wrap gap-1.5" id="cbt-behavior-chips"></div>
+        <textarea id="cbt-behavior" rows="2" placeholder="タップで追加、または自由に記入"
+          class="w-full rounded-xl border border-borderline bg-card px-3 py-2 text-sm text-ink placeholder:text-slate-400 focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
+      </div>
+
+      <!-- 6. 別の視点 -->
+      <div class="space-y-1.5">
+        <label for="cbt-perspective" class="block text-sm font-bold text-ink">6. 別の視点（もし大切な友達が同じ状況だったら？）</label>
+        <textarea id="cbt-perspective" rows="2" placeholder="例：「たまたま忙しいだけかもよ」「それだけ真剣に向き合ってた証拠だね」"
+          class="w-full rounded-xl border border-borderline bg-washi/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:bg-card focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
+      </div>
+
+      <!-- 7. 今日の「1ミリの行動」 -->
+      <div class="bg-amberwarm-tint rounded-2xl border border-amberwarm-border p-4 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amberwarm text-white">おすすめ</span>
+          <label for="cbt-onemm" class="text-sm font-bold text-amberwarm-dark">7. 今日の「1ミリの行動」</label>
+        </div>
+        <p class="text-[11px] text-subink">問題を完璧に解決しなくて大丈夫。今の自分をほんの少し楽にする小さな一歩を選びましょう（保存すると「マイ記録」で振り返りやサイズ調整もできます）。</p>
+        <div class="flex flex-wrap gap-1.5" id="cbt-onemm-chips"></div>
+        <input id="cbt-onemm" type="text" placeholder="例：温かい飲み物を飲む、5分だけ目を閉じる"
+          class="w-full rounded-xl border border-amberwarm-border bg-card px-3 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-amberwarm focus:ring-2 focus:ring-amberwarm-tint outline-none transition" />
+      </div>
+
+      <!-- アクションボタン -->
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button type="button" onclick="resetCbtForm()"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-subink hover:text-ink hover:bg-slate-100 transition">
+          クリア
+        </button>
+        <button type="button" onclick="saveCbtRecord()"
+          class="px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-sage hover:bg-sage-hover active:scale-[0.98] text-white shadow-xs transition flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          記録を保存する
+        </button>
+      </div>
+
+      <!-- 保存時の自動フィードバックカード -->
+      <div id="cbt-feedback" class="hidden fade-up-anim bg-sage-tint border border-sage-light rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-sage-dark">整理おつかれさまでした</span>
+          <button type="button" onclick="switchTab('records')" class="text-xs font-bold text-sage-dark underline">マイ記録＆天気を見る →</button>
+        </div>
+        <p id="cbt-feedback-text" class="text-xs sm:text-sm text-ink leading-relaxed"></p>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         タブ2：奥行き版・葉っぱワーク（ACT 脱フュージョン体験）
+    ========================================================================== -->
+    <section id="panel-leaf" class="hidden bg-card rounded-3xl border border-borderline p-4 sm:p-6 shadow-xs space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2.5">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-ink">葉っぱワーク</h2>
+          <p class="text-[11px] sm:text-xs text-subink mt-0.5">ACT 脱フュージョン体験（岸から川を見送る）</p>
+        </div>
+        <button type="button" onclick="fillLeafExample()"
+          class="px-3 py-2 rounded-xl text-xs font-semibold bg-sage-tint hover:bg-sage-light/80 text-sage-dark border border-sage-light transition flex items-center gap-1.5 shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          動きをためす
+        </button>
+      </div>
+
+      <!-- 短いミニ解説 -->
+      <div class="bg-sage-tint/75 border border-sage-light rounded-2xl p-3.5 text-xs sm:text-sm text-ink leading-relaxed">
+        モヤモヤを消そうとするのではなく、手前の水面にそっと置いて奥へ見送ります。遠くへ流れて小さくなり、言葉が風景に溶けていくのをただ眺めてみてください。
+      </div>
+
+      <!-- 奥行きのある川ステージ（スマホ縦画面でも広く見える設計） -->
+      <div id="river-stage-wrap" class="relative rounded-3xl overflow-hidden border border-borderline shadow-inner h-[390px] sm:h-[430px] bg-[#E8F2ED]">
+        <canvas id="leaf-river-canvas" class="w-full h-full block"></canvas>
+
+        <!-- 上部オーバーレイ：今日の枚数＆景色切替（昼・夕・夜） -->
+        <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-2 pointer-events-none">
+          <span id="leaf-today-badge" class="pointer-events-auto text-[11px] font-semibold px-3 py-1.5 rounded-full backdrop-blur-md border transition">
+            今日見送った葉：<strong id="leaf-count">0</strong>枚
+          </span>
+
+          <div id="leaf-theme-switcher" class="pointer-events-auto inline-flex items-center p-0.5 rounded-full backdrop-blur-md border text-[11px] font-semibold transition">
+            <button type="button" id="theme-btn-day" onclick="setLeafTheme('day')" class="px-2.5 py-1 rounded-full transition">昼</button>
+            <button type="button" id="theme-btn-dusk" onclick="setLeafTheme('dusk')" class="px-2.5 py-1 rounded-full transition">夕</button>
+            <button type="button" id="theme-btn-night" onclick="setLeafTheme('night')" class="px-2.5 py-1 rounded-full transition">夜</button>
+          </div>
+        </div>
+
+        <!-- 初期のやさしいガイド（葉が0枚のとき） -->
+        <div id="river-empty-guide" class="absolute inset-0 flex items-center justify-center px-6 pointer-events-none transition-opacity duration-300">
+          <div id="river-empty-pill" class="text-center text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl backdrop-blur-md border max-w-[270px] leading-relaxed">
+            下の「＋ 葉っぱに書く」から<br />浮かんだ言葉をそっと水面に置けます
+          </div>
+        </div>
+
+        <!-- 待機中の葉があるときのスワイプ／タップヒント -->
+        <div id="river-swipe-hint" class="hidden absolute left-1/2 bottom-[132px] pointer-events-none float-hint-anim z-10">
+          <div id="river-swipe-hint-pill" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-bold backdrop-blur-md border shadow-sm whitespace-nowrap">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+            </svg>
+            <span>上へスワイプ、またはタップで奥へ流す</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 川の下：キーボードで潰れないメイン操作バー＆当日再投入チップ -->
+      <div class="space-y-3">
+        <button type="button" onclick="openLeafInputSheet()"
+          class="w-full py-3.5 px-4 rounded-2xl text-sm font-bold bg-sage hover:bg-sage-hover active:scale-[0.99] text-white shadow-xs transition flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>葉っぱに書く</span>
+        </button>
+
+        <!-- 当日の押し出し式チップ（最大6件・タップで再投入・日付リセット） -->
+        <div id="leaf-recent-chips-wrap" class="hidden bg-washi rounded-2xl border border-borderline p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-subink">また浮かんだら、タップでもう一度流せます</span>
+            <span class="text-[10px] text-subink/80">最大6件・翌日リセット</span>
+          </div>
+          <div id="leaf-recent-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <p class="text-[11px] text-subink leading-relaxed text-center px-2">
+          同じ考えが何度戻ってきても大丈夫。そのたびに、ただ次の葉っぱに乗せるだけです。<br />
+          <span class="text-subink/75">※ 流した言葉自体は長期保存せず、こころ天気の傾向（時間帯・向き先）だけを端末内で静かに記録します。</span>
+        </p>
+      </div>
+
+      <!-- 折りたたみ：文字で距離をとるコツ -->
+      <details class="bg-washi rounded-2xl border border-borderline px-4 py-3 text-xs text-subink">
+        <summary class="font-bold text-ink cursor-pointer select-none">距離をとるコツ（「〜という考えが浮かんでいる」と眺める）</summary>
+        <p class="mt-2 leading-relaxed">
+          「自分はダメだ」と思うと事実のように感じますが、<strong class="text-sage-dark">「『自分はダメだ』という考えが今浮かんでいるな」</strong>と語尾につけるだけで、思考と自分のあいだに少し隙間ができます。川へ見送るのも同じ練習です。
+        </p>
+      </details>
+
+      <!-- 折りたたみ：見送ったあとの感覚・1ミリの行動メモ（任意） -->
+      <details id="leaf-memo-details" class="bg-washi/80 rounded-2xl border border-borderline px-4 py-3">
+        <summary class="text-xs font-bold text-ink cursor-pointer select-none">見送ったあとの感覚・1ミリの行動を残す（任意）</summary>
+        <div class="mt-3 space-y-3">
+          <div class="space-y-1.5">
+            <label for="leaf-reflection" class="block text-xs font-bold text-ink">今の感覚や小さな気づき</label>
+            <textarea id="leaf-reflection" rows="2" placeholder="例：まだ少し不安はあるけど、さっきより頭の中の音が静かになった気がする"
+              class="w-full rounded-xl border border-borderline bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
+          </div>
+
+          <div class="bg-amberwarm-tint rounded-2xl border border-amberwarm-border p-3.5 space-y-1.5">
+            <label for="leaf-onemm" class="block text-xs font-bold text-amberwarm-dark">今日の「1ミリの行動」</label>
+            <input id="leaf-onemm" type="text" placeholder="例：深呼吸を3回して、温かいお茶を淹れる"
+              class="w-full rounded-xl border border-amberwarm-border bg-card px-3 py-2 text-sm text-ink placeholder:text-slate-400 focus:border-amberwarm focus:ring-2 focus:ring-amberwarm-tint outline-none transition" />
+          </div>
+
+          <div class="flex items-center justify-end gap-2">
+            <button type="button" onclick="resetLeafMemoForm()"
+              class="px-3.5 py-2 rounded-xl text-xs font-medium text-subink hover:text-ink hover:bg-slate-100 transition">
+              クリア
+            </button>
+            <button type="button" onclick="saveLeafRecord()"
+              class="px-5 py-2.5 rounded-xl text-xs font-bold bg-sage hover:bg-sage-hover text-white shadow-xs transition">
+              感覚メモを保存する
+            </button>
+          </div>
+
+          <div id="leaf-feedback" class="hidden fade-up-anim bg-sage-tint border border-sage-light rounded-2xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-sage-dark">思考を見送る時間をつくれました</span>
+              <button type="button" onclick="switchTab('records')" class="text-xs font-bold text-sage-dark underline">マイ記録を見る →</button>
+            </div>
+            <p id="leaf-feedback-text" class="text-xs text-ink leading-relaxed"></p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- =========================================================================
+         タブ3：今の自分マップ（ACTマトリックス：スマホでも2×2固定＋連動エディタ）
+    ========================================================================== -->
+    <section id="panel-matrix" class="hidden bg-card rounded-3xl border border-borderline p-4 sm:p-6 shadow-xs space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-2.5">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-ink">今の自分マップ</h2>
+          <p class="text-[11px] sm:text-xs text-subink mt-0.5">ACTマトリックス（2×2 俯瞰マップ）</p>
+        </div>
+        <button type="button" onclick="fillMatrixExample()"
+          class="px-3 py-2 rounded-xl text-xs font-semibold bg-sage-tint hover:bg-sage-light/80 text-sage-dark border border-sage-light transition flex items-center gap-1.5 shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          記入例をセットする
+        </button>
+      </div>
+
+      <div class="bg-sage-tint/75 border border-sage-light rounded-2xl p-3.5 text-xs sm:text-sm text-ink leading-relaxed">
+        自分の行動を「大切にしたい価値に近づく動き」と「つらさを避ける動き」にマッピングします。上のマップをタップして、下の入力欄で書いてみてください。
+      </div>
+
+      <!-- 2×2 俯瞰マトリックス -->
+      <div class="space-y-1.5">
+        <div class="text-center text-[11px] font-bold text-subink">
+          ▲ 外側（目に見える行動）
+        </div>
+        <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-bold px-1">
+          <span class="text-amberwarm-dark">◀ 避ける・遠ざかる</span>
+          <span class="text-sage-dark">大切にする・近づく ▶</span>
+        </div>
+
+        <div class="relative">
+          <div class="matrix-grid-2x2">
+            <button type="button" id="mx-card-away" onclick="selectMatrixQuadrant('away')"
+              class="text-left rounded-2xl border-2 p-3 min-h-[112px] sm:min-h-[126px] transition flex flex-col justify-between bg-amberwarm-tint/60 border-amberwarm-border hover:border-amberwarm">
+              <div>
+                <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/90 text-amberwarm-dark border border-amberwarm-border">Step 3</span>
+                <p class="text-xs font-bold text-ink mt-1 leading-tight">避けるための行動</p>
+              </div>
+              <p id="mx-preview-away" class="text-[11px] text-subink line-clamp-3 mt-1.5 leading-snug">タップして書く</p>
+            </button>
+
+            <button type="button" id="mx-card-toward" onclick="selectMatrixQuadrant('toward')"
+              class="text-left rounded-2xl border-2 p-3 min-h-[112px] sm:min-h-[126px] transition flex flex-col justify-between bg-sage-tint/70 border-sage-light hover:border-sage">
+              <div>
+                <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/90 text-sage-dark border border-sage-light">Step 4</span>
+                <p class="text-xs font-bold text-ink mt-1 leading-tight">近づく1ミリの行動</p>
+              </div>
+              <p id="mx-preview-toward" class="text-[11px] text-subink line-clamp-3 mt-1.5 leading-snug">タップして書く</p>
+            </button>
+
+            <button type="button" id="mx-card-unwanted" onclick="selectMatrixQuadrant('unwanted')"
+              class="text-left rounded-2xl border-2 p-3 min-h-[112px] sm:min-h-[126px] transition flex flex-col justify-between bg-washi border-borderline hover:border-amberwarm">
+              <div>
+                <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-white text-subink border border-borderline">Step 2</span>
+                <p class="text-xs font-bold text-ink mt-1 leading-tight">つらい感情・思考</p>
+              </div>
+              <p id="mx-preview-unwanted" class="text-[11px] text-subink line-clamp-3 mt-1.5 leading-snug">タップして書く</p>
+            </button>
+
+            <button type="button" id="mx-card-values" onclick="selectMatrixQuadrant('values')"
+              class="text-left rounded-2xl border-2 p-3 min-h-[112px] sm:min-h-[126px] transition flex flex-col justify-between bg-washi border-sage ring-2 ring-sage-tint">
+              <div>
+                <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-sage-tint text-sage-dark border border-sage-light">Step 1</span>
+                <p class="text-xs font-bold text-ink mt-1 leading-tight">大切にしたい価値・人</p>
+              </div>
+              <p id="mx-preview-values" class="text-[11px] text-subink line-clamp-3 mt-1.5 leading-snug">タップして書く</p>
+            </button>
+          </div>
+
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-ink text-white shadow-md border-[3px] border-card flex items-center justify-center text-center p-1">
+              <span class="text-[10px] sm:text-[11px] font-bold leading-tight">観察する<br />私</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center text-[11px] font-bold text-subink">
+          ▼ 内側（心の中の体験）
+        </div>
+      </div>
+
+      <!-- 連動エディタパネル -->
+      <div class="bg-washi rounded-2xl border-2 border-sage-light p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="mx-editor-step" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sage text-white">Step 1</span>
+            <h3 id="mx-editor-title" class="text-sm font-bold text-ink">大切にしたい価値・人（右下）</h3>
+          </div>
+        </div>
+
+        <p id="mx-editor-hint" class="text-xs text-subink leading-relaxed"></p>
+        <div id="mx-editor-chips" class="flex flex-wrap gap-1.5"></div>
+
+        <textarea id="mx-editor-textarea" rows="3" oninput="handleMatrixInput(this.value)"
+          class="w-full rounded-xl border border-borderline bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="mx-prev-btn" type="button" onclick="stepMatrix(-1)"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-card border border-borderline text-subink hover:text-ink transition disabled:opacity-40">
+            ← 前の項目
+          </button>
+          <button id="mx-next-btn" type="button" onclick="stepMatrix(1)"
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-sage-tint text-sage-dark border border-sage-light hover:bg-sage-light/80 transition disabled:opacity-40">
+            次の項目へ →
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button type="button" onclick="resetMatrixForm()"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-subink hover:text-ink hover:bg-slate-100 transition">
+          クリア
+        </button>
+        <button type="button" onclick="saveMatrixRecord()"
+          class="px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-sage hover:bg-sage-hover active:scale-[0.98] text-white shadow-xs transition flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          記録を保存する
+        </button>
+      </div>
+
+      <div id="matrix-feedback" class="hidden fade-up-anim bg-sage-tint border border-sage-light rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-sage-dark">今の自分のマップが完成しました</span>
+          <button type="button" onclick="switchTab('records')" class="text-xs font-bold text-sage-dark underline">マイ記録＆天気を見る →</button>
+        </div>
+        <p id="matrix-feedback-text" class="text-xs sm:text-sm text-ink leading-relaxed"></p>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         タブ4：マイ記録＆こころ天気＆相談
+    ========================================================================== -->
+    <section id="panel-records" class="hidden space-y-5">
+
+      <!-- ① こころ天気カード（自動観測＋1タップ体感調整） -->
+      <div class="bg-card rounded-3xl border border-borderline p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div id="weather-icon-wrap" class="w-14 h-14 rounded-2xl bg-washi border border-borderline flex items-center justify-center shrink-0">
+              <!-- SVGアイコンをJSで描画 -->
+            </div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="weather-mode-label" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sage-tint text-sage-dark border border-sage-light">最近のこころ天気</span>
+                <span id="weather-sub-tag" class="text-[10px] text-subink">直近7日間のながれ</span>
+              </div>
+              <h2 id="weather-title" class="text-lg sm:text-xl font-bold text-ink mt-1 truncate">朝もや</h2>
+            </div>
+          </div>
+
+          <button type="button" onclick="toggleWeatherPicker()" id="weather-picker-toggle-btn"
+            class="px-3 py-2 rounded-xl text-[11px] font-semibold bg-washi hover:bg-sage-tint text-subink hover:text-sage-dark border border-borderline transition shrink-0">
+            いまの体感に合わせる
+          </button>
+        </div>
+
+        <!-- 1タップ体感調整ピッカー（折りたたみ） -->
+        <div id="weather-picker-panel" class="hidden fade-up-anim bg-washi rounded-2xl border border-borderline p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-ink">今の感覚に近い空模様を1タップで選べます</span>
+            <button type="button" id="weather-reset-auto-btn" onclick="clearManualWeather()"
+              class="hidden text-[11px] font-semibold text-sage-dark underline">自動観測に戻す</button>
+          </div>
+          <div id="weather-picker-grid" class="grid grid-cols-5 gap-1.5"></div>
+          <p class="text-[10px] text-subink">※ 選んだ体感はその日いっぱい保持され、翌日に自動で観測へ戻ります。文字を打てない日のチェックインにも使えます。</p>
+        </div>
+
+        <!-- 前半：淡々としたメモ風の観測リスト -->
+        <div class="bg-washi/90 rounded-2xl border border-borderline p-4 space-y-3">
+          <ul id="weather-memo-bullets" class="space-y-1.5 text-xs sm:text-sm text-ink leading-relaxed">
+            <!-- JSで描画 -->
+          </ul>
+
+          <!-- 向き先の淡い帯グラフ -->
+          <div id="weather-direction-wrap" class="hidden pt-2 border-t border-borderline/80 space-y-2">
+            <div class="flex items-center justify-between text-[11px] text-subink">
+              <span class="font-semibold">ここ7日のモヤモヤの向き先</span>
+              <span id="weather-direction-total"></span>
+            </div>
+            <div id="weather-direction-bar" class="h-2.5 w-full rounded-full overflow-hidden flex bg-[#ECEAE2]"></div>
+            <div id="weather-direction-legend" class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-subink"></div>
+          </div>
+        </div>
+
+        <!-- 後半：やさしい「です・ます」の結び -->
+        <div class="bg-sage-tint/55 rounded-2xl border border-sage-light/80 px-4 py-3.5">
+          <p id="weather-closing-text" class="text-xs sm:text-sm text-ink leading-relaxed"></p>
+        </div>
+
+        <p class="text-[10px] text-subink/85 text-center">
+          ※ 記録は外部に送らず、この端末の中だけで静かに観測しています。
+        </p>
+      </div>
+
+      <!-- ② 1ミリの行動：振り返り＆サイズ調整ループ -->
+      <div class="bg-card rounded-3xl border border-borderline p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-ink">1ミリの行動・サイズ調整</h2>
+            <p class="text-xs text-subink mt-0.5">タップして「少し動けた」「重かったから小さく刻む」をゆるく記録できます。</p>
+          </div>
+          <button type="button" onclick="openAddActionSheet()"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amberwarm-tint hover:bg-amberwarm/20 text-amberwarm-dark border border-amberwarm-border transition shrink-0">
+            ＋ 行動を置く
+          </button>
+        </div>
+
+        <div id="actions-list" class="space-y-2.5">
+          <!-- JSで描画 -->
+        </div>
+
+        <div id="actions-more-wrap" class="hidden text-center pt-1">
+          <button type="button" id="actions-more-btn" onclick="toggleShowAllActions()"
+            class="text-xs font-semibold text-subink hover:text-ink underline"></button>
+        </div>
+      </div>
+
+      <!-- ③ テキスト相談セクション -->
+      <div class="bg-card rounded-3xl border border-sage-light p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="space-y-1.5">
+          <span class="inline-block text-[11px] font-bold bg-sage-tint text-sage-dark border border-sage-light px-2.5 py-0.5 rounded-full">テキスト相談（1往復フィードバック）</span>
+          <h2 class="text-base sm:text-lg font-bold text-ink">ひとりで抱えきれないときは、記録を送れます</h2>
+        </div>
+
+        <div class="bg-washi rounded-2xl border border-borderline p-4 text-xs sm:text-sm text-ink leading-relaxed">
+          電話や顔出しは不要です。単語や箇条書きのまま、うまくまとまっていなくても大丈夫。まずは「こういうことですか？」と整理のお手伝いから始めます。
+        </div>
+
+        <div id="selected-consult-info" class="text-xs text-subink">
+          ※ 下の記録一覧から相談したい記録を選ぶこともできます（未選択の場合は最新の記録をコピーします）。
+        </div>
+
+        <button type="button" onclick="copyAndOpenConsultForm()"
+          class="w-full py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-sage hover:bg-sage-hover active:scale-[0.99] text-white shadow-xs transition flex items-center justify-center gap-2">
+          <span>記録をコピーして相談フォームを開く ↗</span>
+        </button>
+      </div>
+
+      <!-- ④ 保存された記録一覧（直近優先＋折りたたみ） -->
+      <div class="space-y-3">
+        <div class="flex items-end justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-ink">保存された記録一覧</h2>
+            <p class="text-xs text-subink">データはお使いの端末のブラウザ内にのみ保存されます。</p>
+          </div>
+          <span id="records-range-note" class="text-[11px] text-subink"></span>
+        </div>
+
+        <div id="records-list" class="space-y-3.5"></div>
+
+        <div id="records-more-wrap" class="hidden text-center pt-1">
+          <button type="button" id="records-more-btn" onclick="toggleShowAllRecords()"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-card border border-borderline text-subink hover:text-ink hover:border-sage transition"></button>
+        </div>
+      </div>
+
+      <!-- ⑤ 友達にそっとシェアするカード -->
+      <div class="bg-card rounded-3xl border border-borderline p-5 shadow-xs space-y-3">
+        <h3 class="text-sm font-bold text-ink">身近な人にそっと教える</h3>
+        <p class="text-xs text-subink leading-relaxed">
+          考えすぎて疲れている身近な人がいたら、このノートのURLをそっと教えてあげてください。
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="copyShareUrl()"
+            class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs font-bold bg-washi hover:bg-slate-100 border border-borderline text-ink transition">
+            URLをコピーする
+          </button>
+          <a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fkokoro-note-two.vercel.app"
+            target="_blank" rel="noopener noreferrer"
+            class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs font-bold bg-[#06C755] hover:opacity-90 text-white text-center transition">
+            LINEで送る
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         全ページ共通：運営者について（ミニプロフィールカード）
+    ========================================================================== -->
+    <section class="bg-card rounded-3xl border border-borderline p-5 sm:p-6 shadow-xs space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-full bg-sage-tint border border-sage-light flex items-center justify-center text-sage-dark font-bold text-[11px]">木</span>
+          <h2 class="text-sm sm:text-base font-bold text-ink">運営者について</h2>
+        </div>
+        <span class="text-[11px] font-bold text-sage-dark bg-sage-tint border border-sage-light px-2.5 py-0.5 rounded-full">運営：Kigi room</span>
+      </div>
+
+      <p class="text-xs sm:text-sm text-subink leading-relaxed">
+        公認心理師を目指して心理学を学びながら、認知行動療法（CBT）やACTの考え方をもとに「うまく言葉にできない日も、そっと開ける小さな道具」を育てています。私自身も考えすぎてしまうことがあるからこそ、専門用語をやさしい言葉と体感できるワークに噛み砕いて届けたいと思っています。「正解を教える場所」ではなく、あなたのモヤモヤをジャッジせずに一緒に整理する伴走者でありたいです。
+      </p>
+
+      <div class="pt-1">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink bg-washi border border-borderline px-3 py-1.5 rounded-xl">
+          <span>note：Kigi room｜心理学とやさしいツールづくり</span>
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       フッター（免責事項＆公的相談窓口）
+  ========================================================================== -->
+  <footer class="bg-card border-t border-borderline mt-6">
+    <div class="max-w-[760px] mx-auto px-4 py-7 space-y-4 text-xs text-subink leading-relaxed">
+      <p>
+        本ツールは医療行為・診断・治療を目的としたものではなく、日々の思考整理・セルフケアのサポートを目的としています。入力した記録はお使いの端末内（ブラウザ）にのみ保存され、送信しない限り外部へ送られることはありません。
+      </p>
+      <div class="bg-washi rounded-2xl border border-borderline p-4 space-y-1.5">
+        <p class="font-bold text-ink">つらい気持ちが強く緊急性がある場合や、専門的な医療・相談が必要な場合</p>
+        <p>医療機関や公的窓口をご利用ください。</p>
+        <ul class="space-y-1 pt-1 text-ink font-medium">
+          <li>・よりそいホットライン（24時間無料）：<a href="tel:0120279338" class="text-sage-dark underline">0120-279-338</a></li>
+          <li>・厚生労働省「まもろうよ こころ」：<a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener noreferrer" class="text-sage-dark underline">https://www.mhlw.go.jp/mamorouyokokoro/</a></li>
+        </ul>
+      </div>
+      <p class="text-[11px] text-center text-slate-400 pt-1">&copy; こころの整理ノート / Kigi room｜心理学とやさしいツールづくり</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       ボトムシート1：葉っぱに書く（キーボードで川が潰れない設計）
+  ========================================================================== -->
+  <div id="leaf-input-sheet" class="fixed inset-0 z-40 hidden flex items-end sm:items-center justify-center bg-ink/35 backdrop-blur-[2px] p-0 sm:p-4" onclick="handleBackdropClick(event, 'leaf-input-sheet', closeLeafInputSheet)">
+    <div class="sheet-up-anim bg-card w-full max-w-[520px] rounded-t-3xl sm:rounded-3xl border border-borderline p-5 pb-7 sm:pb-5 shadow-2xl space-y-4">
+      <div class="w-10 h-1 rounded-full bg-borderline mx-auto sm:hidden"></div>
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm sm:text-base font-bold text-ink">いま浮かんでいる言葉を1行だけ</h3>
+        <button type="button" onclick="closeLeafInputSheet()" aria-label="閉じる"
+          class="w-8 h-8 rounded-full text-subink hover:bg-washi flex items-center justify-center text-lg">×</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <input id="leaf-sheet-input" type="text" maxlength="60" placeholder="例：また失敗するかも、休むのはダメだ"
+          class="w-full rounded-xl border border-borderline bg-washi px-3.5 py-3 text-sm text-ink placeholder:text-slate-400 focus:bg-card focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition" />
+
+        <div class="space-y-1.5">
+          <span class="text-[11px] text-subink">うまく打てないときは、近いものをタップしてもOK</span>
+          <div id="leaf-quick-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closeLeafInputSheet()"
+          class="px-4 py-2.5 rounded-xl text-xs font-medium text-subink hover:bg-washi transition">やめる</button>
+        <button type="button" onclick="submitLeafFromSheet()"
+          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sage hover:bg-sage-hover text-white shadow-xs transition">
+          水面にそっと浮かべる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ボトムシート2：1ミリの行動 振り返り＆サイズ調整
+  ========================================================================== -->
+  <div id="action-review-sheet" class="fixed inset-0 z-40 hidden flex items-end sm:items-center justify-center bg-ink/35 backdrop-blur-[2px] p-0 sm:p-4" onclick="handleBackdropClick(event, 'action-review-sheet', closeActionReviewSheet)">
+    <div class="sheet-up-anim bg-card w-full max-w-[520px] max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-borderline p-5 pb-7 sm:pb-5 shadow-2xl space-y-4">
+      <div class="w-10 h-1 rounded-full bg-borderline mx-auto sm:hidden"></div>
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <span class="text-[10px] font-bold text-amberwarm-dark bg-amberwarm-tint border border-amberwarm-border px-2 py-0.5 rounded-full">1ミリの行動・ふりかえり</span>
+          <h3 id="review-action-title" class="text-sm sm:text-base font-bold text-ink mt-1.5 break-words"></h3>
+        </div>
+        <button type="button" onclick="closeActionReviewSheet()" aria-label="閉じる"
+          class="w-8 h-8 rounded-full text-subink hover:bg-washi flex items-center justify-center text-lg shrink-0">×</button>
+      </div>
+
+      <!-- ステップ1：3択 -->
+      <div class="space-y-2">
+        <p class="text-xs font-bold text-subink">やってみて（または今みて）どうでしたか？</p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" id="rev-choice-moved" onclick="selectReviewOutcome('moved')"
+            class="text-left px-3.5 py-3 rounded-2xl border border-borderline bg-washi hover:border-sage transition">
+            <span class="text-xs sm:text-sm font-bold text-ink block">少し動けた</span>
+            <span class="text-[11px] text-subink">完璧じゃなくても、1ミリでも触れられたらこれ</span>
+          </button>
+
+          <button type="button" id="rev-choice-heavy" onclick="selectReviewOutcome('heavy')"
+            class="text-left px-3.5 py-3 rounded-2xl border border-borderline bg-washi hover:border-amberwarm transition">
+            <span class="text-xs sm:text-sm font-bold text-ink block">やってみたけど重かった</span>
+            <span class="text-[11px] text-subink">今の自分に合わせて、もっと小さく刻み直せる</span>
+          </button>
+
+          <button type="button" id="rev-choice-rest" onclick="selectReviewOutcome('rest')"
+            class="text-left px-3.5 py-3 rounded-2xl border border-borderline bg-washi hover:border-mist transition">
+            <span class="text-xs sm:text-sm font-bold text-ink block">まだ・いまはお休み</span>
+            <span class="text-[11px] text-subink">いまのバッテリー量には大きかっただけ。棚に置いてもOK</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ステップ2：任意の体感チップ＋次の操作 -->
+      <div id="review-step2-wrap" class="hidden fade-up-anim space-y-4 pt-2 border-t border-borderline">
+        <div class="space-y-1.5">
+          <span class="text-[11px] font-bold text-subink">やってみた感触（えらばなくてもOK）</span>
+          <div id="review-feeling-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- 選択肢ごとの詳細UI -->
+        <div id="review-detail-moved" class="hidden space-y-3">
+          <div class="space-y-1.5">
+            <label for="review-next-step-input" class="block text-xs font-bold text-ink">余力があれば「次の一ミリ」を置く（任意）</label>
+            <input id="review-next-step-input" type="text" placeholder="例：次は5分だけ資料を見返す"
+              class="w-full rounded-xl border border-borderline bg-washi px-3 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:bg-card focus:border-sage outline-none" />
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="confirmActionMoved(false)"
+              class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs font-bold bg-sage-tint text-sage-dark border border-sage-light hover:bg-sage-light/70 transition">
+              今日はこれで十分
+            </button>
+            <button type="button" onclick="confirmActionMoved(true)"
+              class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs font-bold bg-sage hover:bg-sage-hover text-white transition">
+              次の一ミリを置いて保存
+            </button>
+          </div>
+        </div>
+
+        <div id="review-detail-heavy" class="hidden space-y-3">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" id="adjust-mode-smaller" onclick="setAdjustMode('smaller')"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amberwarm-tint text-amberwarm-dark border border-amberwarm-border">
+              もっと小さく刻む（0.5ミリ）
+            </button>
+            <button type="button" id="adjust-mode-timing" onclick="setAdjustMode('timing')"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-washi text-subink border border-borderline">
+              タイミング・やり方を変える
+            </button>
+          </div>
+          <div class="space-y-1.5">
+            <label id="review-adjust-label" for="review-adjust-input" class="block text-xs font-bold text-ink">今の自分に合わせて小さく書き直す</label>
+            <input id="review-adjust-input" type="text" placeholder="例：ファイルを開くだけにする、1分だけにする"
+              class="w-full rounded-xl border border-amberwarm-border bg-washi px-3 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:bg-card focus:border-amberwarm outline-none" />
+          </div>
+          <button type="button" onclick="confirmActionAdjusted()"
+            class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-sage hover:bg-sage-hover text-white transition">
+            自分サイズに調整して残す
+          </button>
+        </div>
+
+        <div id="review-detail-rest" class="hidden space-y-3">
+          <div class="space-y-1.5">
+            <label for="review-rest-smaller-input" class="block text-xs font-bold text-ink">サイズを下げて残すなら（任意）</label>
+            <input id="review-rest-smaller-input" type="text" placeholder="例：今日は深呼吸1回だけにする"
+              class="w-full rounded-xl border border-borderline bg-washi px-3 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:bg-card focus:border-sage outline-none" />
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="confirmActionShelved()"
+              class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs font-bold bg-mist-tint text-mist-dark border border-mist-border hover:bg-mist-border/60 transition">
+              いったん棚に置く（保留）
+            </button>
+            <button type="button" onclick="confirmActionRestAdjusted()"
+              class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs font-bold bg-sage hover:bg-sage-hover text-white transition">
+              小さくして残す
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ボトムシート3：1ミリの行動を直接追加
+  ========================================================================== -->
+  <div id="add-action-sheet" class="fixed inset-0 z-40 hidden flex items-end sm:items-center justify-center bg-ink/35 backdrop-blur-[2px] p-0 sm:p-4" onclick="handleBackdropClick(event, 'add-action-sheet', closeAddActionSheet)">
+    <div class="sheet-up-anim bg-card w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl border border-borderline p-5 pb-7 sm:pb-5 shadow-2xl space-y-4">
+      <div class="w-10 h-1 rounded-full bg-borderline mx-auto sm:hidden"></div>
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm sm:text-base font-bold text-ink">今日の「1ミリの行動」を置く</h3>
+        <button type="button" onclick="closeAddActionSheet()" aria-label="閉じる"
+          class="w-8 h-8 rounded-full text-subink hover:bg-washi flex items-center justify-center text-lg">×</button>
+      </div>
+      <input id="direct-action-input" type="text" placeholder="例：温かい飲み物を飲む、PCを開くだけ"
+        class="w-full rounded-xl border border-amberwarm-border bg-washi px-3.5 py-3 text-sm text-ink placeholder:text-slate-400 focus:bg-card focus:border-amberwarm outline-none" />
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeAddActionSheet()"
+          class="px-4 py-2 rounded-xl text-xs text-subink hover:bg-washi transition">やめる</button>
+        <button type="button" onclick="submitDirectAction()"
+          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sage hover:bg-sage-hover text-white transition">置いておく</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       トースト通知
+  ========================================================================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw]">
+    <div class="fade-up-anim bg-ink text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap">
+      <span id="toast-msg"></span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 定数・ストレージキー（既存キーは後方互換を維持）
+    // =========================================================================
+    const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSe4vJbfVf0suhahxpOl865fdm5dhZhoAjxl8DdVawn9FuQ2Sg/viewform';
+    const SHARE_URL = 'https://kokoro-note-two.vercel.app';
+
+    const STORAGE_KEY = 'kokoro_note_records_v2'; // 既存ユーザーの記録をそのまま維持
+    const LEAF_SESSION_KEY = 'kokoro_note_leaf_session_v1';
+    const WEATHER_LOGS_KEY = 'kokoro_note_weather_logs_v1';
+    const MANUAL_WEATHER_KEY = 'kokoro_note_manual_weather_v1';
+    const ACTIONS_KEY = 'kokoro_note_actions_v1';
+
+    // タブ1：CBT用チップ定義
+    const CBT_EMOTION_PRESETS = ['不安', '焦り', 'イライラ', '悲しみ', '罪悪感', '無力感', '恥ずかしさ', 'モヤモヤ', '疲れ'];
+    const CBT_BODY_PRESETS = ['胸がザワザワ', '肩や首に力', '頭が重い・痛い', '胃がキリキリ', '呼吸が浅い', 'だるい・眠い', '動悸がする', '眠れない'];
+    const CBT_BEHAVIOR_PRESETS = ['スマホを見続ける', '先延ばしにする', '考え込んで動けない', '黙り込む・距離をとる', '自分を責め続ける', '食べすぎる・食べない'];
+    const CBT_ONEMM_PRESETS = ['深呼吸を3回する', '温かい飲み物を飲む', '5分だけ目を閉じる', 'タイマーを3分だけかけてみる'];
+
+    // タブ2：葉っぱワーク用クイックチップ
+    const LEAF_QUICK_THOUGHTS = ['また失敗するかも', 'ちゃんとしなきゃ', '嫌われたかもしれない', '休むのはダメだ', '全部うまくいかない'];
+
+    // タブ3：ACTマトリックス定義
+    const MATRIX_ORDER = ['values', 'unwanted', 'away', 'toward'];
+    const MATRIX_META = {
+      values: {
+        step: 'Step 1',
+        title: '大切にしたい価値・人（右下：内側×大切）',
+        hint: '本当はどうありたいですか？大切にしたい人や、大事にしたい生き方・価値観を書いてみましょう。',
+        placeholder: '例：自分のペースを大事にしたい、誠実に向き合いたい、家族や友達との時間を大切にしたい',
+        chips: ['自分の心と体を大切にしたい', '誠実に学び続けたい', '大切な人と穏やかに過ごしたい', '不完全でも一歩進みたい'],
+      },
+      unwanted: {
+        step: 'Step 2',
+        title: 'つらい感情・思考（左下：内側×避けたい）',
+        hint: '大切なことに向かおうとするとき、心の中に浮かんでくる不安や思考はありますか？',
+        placeholder: '例：失敗したらどうしようという焦り、嫌われる怖さ、完璧にできない無力感',
+        chips: ['失敗する怖さ', '人にどう見られるかの不安', 'どうせ無理だという思考', '焦り・イライラ'],
+      },
+      away: {
+        step: 'Step 3',
+        title: '避けるための行動（左上：外側×遠ざかる）',
+        hint: 'そのつらい感情や思考から目をそらすために、ついやってしまう行動はありますか？',
+        placeholder: '例：不安をごまかすためにスマホを見続ける、やるべきことを先延ばしにする',
+        chips: ['スマホをダラダラ見る', '課題を先延ばしにする', 'ひとりで抱え込んで黙る', '夜ふかししてしまう'],
+      },
+      toward: {
+        step: 'Step 4',
+        title: '近づく1ミリの行動（右上：外側×近づく）',
+        hint: '不安があっても大丈夫。Step 1の「大切なもの」に1ミリだけ近づく具体的な行動を1つ書いてみましょう。',
+        placeholder: '例：5分だけタイマーをかけて机に向かう、温かい飲み物を飲んで深呼吸する',
+        chips: ['5分だけ手をつけてみる', '信頼できる人に少し話す', '深呼吸して肩の力を抜く', '今日は早めに布団に入る'],
+      },
+    };
+
+    // 簡易キーワード辞書（ブラウザ内のみでゆるく向き先を分類）
+    const CATEGORY_KEYWORDS = {
+      others: ['相手', '友達', '友人', '家族', '親', '母', '父', '恋人', '彼氏', '彼女', '上司', '同僚', '先輩', '後輩', '先生', '人', 'みんな', '周り', '他人', '嫌われ', '怒られ', '返信', 'LINE', '連絡', '比較', '気まず', '会話', '言われた'],
+      society: ['仕事', '会社', '職場', '学校', '大学', '院', '授業', '課題', 'テスト', '試験', '卒論', '修論', '発表', '締切', 'バイト', 'お金', '給料', '将来', '就活', '進路', '世の中', '社会', 'ニュース', 'SNS', '天気', '満員', '電車'],
+      self: ['自分', 'わたし', '私', '俺', '僕', 'ダメ', 'できない', '無理', '不安', '疲れ', 'しんどい', '眠れ', '焦り', '失敗', '体調', '休む', 'ちゃんと', '完璧', '嫌い', '自信', '情けない', '弱い', '頭', '心', '体'],
+    };
+
+    const CATEGORY_META = {
+      self: { label: '自分のこと', color: '#7CA38E' },
+      others: { label: '人とのこと', color: '#D7A37B' },
+      society: { label: '環境・社会', color: '#8CA3B5' },
+      vague: { label: 'なんとなく', color: '#C6C2B8' },
+    };
+
+    // 5つの「こころ天気」定義（細い線画＋くすみ色SVGアイコン）
+    const WEATHER_LIST = ['asamoya', 'komorebi', 'usugumori', 'kaze', 'ame'];
+    const WEATHER_META = {
+      asamoya: {
+        name: '朝もや',
+        short: '朝もや',
+        svg: `<svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" stroke="#6F8A7C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="20" r="6" fill="#EBF3EE"/><path d="M11 29h26M14 34h20M18 39h12" stroke="#8FA59A"/></svg>`,
+        smallSvg: `<svg viewBox="0 0 48 48" class="w-6 h-6" fill="none" stroke="#6F8A7C" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="20" r="6" fill="#EBF3EE"/><path d="M11 29h26M15 35h18"/></svg>`,
+        closings: [
+          'これからゆっくり観測していくタイミングです。書けない日は、こうして画面を開くだけでも十分ですよ。',
+          '今はまだ霧のなかを眺めているような静かな状態です。気が向いたときに、1行だけ置いていってくださいね。',
+          '無理に言葉を探さなくても大丈夫です。今の感覚に近い空模様をタップするだけでも、立派な自分の記録になります。',
+        ],
+      },
+      komorebi: {
+        name: '木漏れ日',
+        short: '木漏れ日',
+        svg: `<svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" stroke="#4F7B66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="7" fill="#FDF6EE" stroke="#C88B59"/><path d="M24 10v3M24 35v3M10 24h3M35 24h3M14.2 14.2l2.1 2.1M31.7 31.7l2.1 2.1M33.8 14.2l-2.1 2.1M16.3 31.7l-2.1 2.1" stroke="#D9A06C"/><path d="M29 34c4-1 7-4 7-8-4 0-7 3-7 8z" fill="#EBF3EE" stroke="#4F7B66"/></svg>`,
+        smallSvg: `<svg viewBox="0 0 48 48" class="w-6 h-6" fill="none" stroke="#C88B59" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="24" r="7" fill="#FDF6EE"/><path d="M24 11v3M24 34v3M11 24h3M34 24h3M15 15l2 2M31 31l2 2M33 15l-2 2M17 31l-2 2"/></svg>`,
+        closings: [
+          '少しずつ呼吸がしやすい風が通っているみたいです。この穏やかなペースのまま、肩の力を抜いて過ごせますように。',
+          '小さな一歩や気づきが、静かに積み重なっていますね。大きな変化を狙わなくても、今の呼吸を大事にできたら十分です。',
+          '心が少し落ち着いて景色を見渡せている時期のようです。今日はご自身のペースをそのまま味わってみてくださいね。',
+        ],
+      },
+      usugumori: {
+        name: 'うす曇り',
+        short: 'うす曇り',
+        svg: `<svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" stroke="#6E8279" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="5" fill="#FDF6EE" stroke="#D5A073"/><path d="M17 33h15a6 6 0 001.2-11.9A7.5 7.5 0 0018.8 19a5.5 5.5 0 00-1.8 14z" fill="#F2F4F2"/></svg>`,
+        smallSvg: `<svg viewBox="0 0 48 48" class="w-6 h-6" fill="none" stroke="#6E8279" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 33h16a6 6 0 001.2-11.9A7.5 7.5 0 0018.8 19a5.5 5.5 0 00-2.8 14z" fill="#F2F4F2"/></svg>`,
+        closings: [
+          '晴れすぎず重すぎず、よくある日常の揺らぎのなかにいるみたいです。無理に晴らそうとせず、そのまま置いておいても大丈夫ですよ。',
+          'いくつかモヤモヤが顔を出しても、こうして外に出せているのが静かな強さです。今日はゆっくり過ごせますように。',
+          '曇りの日にも曇りの日のペースがあります。やることを少しだけ減らして、自分に余白を渡してあげてくださいね。',
+        ],
+      },
+      kaze: {
+        name: '風がつよめ',
+        short: '風つよめ',
+        svg: `<svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" stroke="#5A7E75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 19h19a4 4 0 10-3.5-6"/><path d="M8 26h26a4.5 4.5 0 11-4 6.5"/><path d="M14 33h11"/><path d="M35 16c2.5-1.5 5-1.5 6 0-1.5 2-4 2.5-6 0z" fill="#CFE1D7"/></svg>`,
+        smallSvg: `<svg viewBox="0 0 48 48" class="w-6 h-6" fill="none" stroke="#5A7E75" stroke-width="2" stroke-linecap="round"><path d="M10 19h19a4 4 0 10-3.5-6M8 26h26a4.5 4.5 0 11-4 6.5M14 33h11"/></svg>`,
+        closings: [
+          '頭の中で考えがせわしく回りやすい時期みたいです。答えを出そうとするより、浮かんだら何度でも川へ見送って大丈夫ですよ。',
+          '同じ言葉が何度も戻ってくるのは、それだけ脳が一生懸命に守ろうとしているサインでもあります。今夜は考えを一度横に置いて休めますように。',
+          '風がつよい日に無理して進むと疲れてしまいます。今日は「考えが来たら葉っぱに乗せるだけ」くらいで十分です。',
+        ],
+      },
+      ame: {
+        name: 'しずかな雨',
+        short: 'しずかな雨',
+        svg: `<svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" stroke="#647F91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 28h17a5.5 5.5 0 001-10.9A7 7 0 0019.4 15a5 5 0 00-4.4 13z" fill="#EEF3F6"/><path d="M18 33l-1.5 4M24 33l-1.5 4M30 33l-1.5 4" stroke="#7B93A4"/></svg>`,
+        smallSvg: `<svg viewBox="0 0 48 48" class="w-6 h-6" fill="none" stroke="#647F91" stroke-width="2" stroke-linecap="round"><path d="M15 27h17a5.5 5.5 0 001-10.9A7 7 0 0019.4 15a5 5 0 00-4.4 13z" fill="#EEF3F6"/><path d="M18 32l-1.5 4M24 32l-1.5 4M30 32l-1.5 4"/></svg>`,
+        closings: [
+          '今は無理に動いて前に進む日ではなく、傘をさして静かにやり過ごす時間かもしれません。現状維持できたらそれで100点ですよ。',
+          'しんどさや夜の疲れが少し重なりやすいタイミングのようです。温かい飲み物や深い呼吸など、体をゆるめることだけ優先してくださいね。',
+          '雨の日に外で走ろうとしなくて大丈夫です。今日は「ひとまずやり過ごせた」だけで十分な一日になりますように。',
+        ],
+      },
+    };
+
+    const FEELING_CHIPS = ['思ったより軽かった', 'ちょうどよかった', 'まだしんどかった'];
+
+    // =========================================================================
+    // アプリ内状態
+    // =========================================================================
+    let cbtEmotions = [];
+    let matrixValues = { values: '', unwanted: '', away: '', toward: '' };
+    let activeMatrixKey = 'values';
+    let selectedConsultRecordId = null;
+    let pendingDeleteId = null;
+    let showAllRecords = false;
+    let showAllActions = false;
+    let toastTimer = null;
+
+    // 行動振り返りシートの状態
+    let reviewingActionId = null;
+    let reviewOutcome = null; // 'moved' | 'heavy' | 'rest'
+    let reviewFeeling = '';
+    let adjustMode = 'smaller'; // 'smaller' | 'timing'
+
+    // 奥行き川キャンバスの状態
+    let leafSession = { date: '', theme: 'day', recentChips: [] };
+    let riverCanvas = null;
+    let riverCtx = null;
+    let riverWidth = 360;
+    let riverHeight = 400;
+    let riverDpr = 1;
+    let riverLeaves = []; // [{ id, text, state: 'waiting'|'flowing', t, swayPhase, swayAmp, duration, dragOffsetY, rippleProgress, leafColor }]
+    let riverShimmers = [];
+    let riverFireflies = [];
+    let riverAnimFrameId = null;
+    let lastFrameTime = 0;
+    let pointerState = { active: false, startY: 0, startTime: 0, targetLeafId: null };
+
+    // =========================================================================
+    // 初期化
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initCbtChips();
+      renderCbtEmotions();
+      initLeafSession();
+      initLeafQuickChips();
+      initRiverCanvas();
+      selectMatrixQuadrant('values');
+      bootstrapWeatherAndActionsFromLegacy();
+      renderRecordsTabAll();
+
+      // Enterキー送信の快適化
+      document.getElementById('leaf-sheet-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.isComposing) {
+          e.preventDefault();
+          submitLeafFromSheet();
+        }
+      });
+      document.getElementById('direct-action-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.isComposing) {
+          e.preventDefault();
+          submitDirectAction();
+        }
+      });
+    });
+
+    // =========================================================================
+    // 共通ユーティリティ
+    // =========================================================================
+    function getLocalDateKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function handleBackdropClick(e, sheetId, closeFn) {
+      if (e.target && e.target.id === sheetId) closeFn();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${y}/${m}/${day} ${hh}:${mm}`;
+    }
+
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    function classifyCategory(text) {
+      const t = (text || '').trim();
+      if (!t) return 'vague';
+      const scores = { others: 0, society: 0, self: 0 };
+      Object.keys(CATEGORY_KEYWORDS).forEach((cat) => {
+        CATEGORY_KEYWORDS[cat].forEach((kw) => {
+          if (t.includes(kw)) scores[cat] += 1;
+        });
+      });
+      if (scores.others === 0 && scores.society === 0 && scores.self === 0) return 'vague';
+      if (scores.others >= scores.society && scores.others >= scores.self) return 'others';
+      if (scores.society >= scores.self) return 'society';
+      return 'self';
+    }
+
+    function getRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function setRecords(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        showToast('保存に失敗しました（ブラウザ容量をご確認ください）');
+      }
+    }
+
+    function getWeatherLogs() {
+      try {
+        const raw = localStorage.getItem(WEATHER_LOGS_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+        const pruned = list.filter((item) => new Date(item.timestamp).getTime() >= cutoff);
+        if (pruned.length !== list.length) {
+          localStorage.setItem(WEATHER_LOGS_KEY, JSON.stringify(pruned));
+        }
+        return pruned;
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function pushWeatherLog(entry) {
+      try {
+        const logs = getWeatherLogs();
+        logs.push({
+          timestamp: entry.timestamp || new Date().toISOString(),
+          type: entry.type || 'leaf',
+          category: entry.category || 'vague',
+          maxIntensity: typeof entry.maxIntensity === 'number' ? entry.maxIntensity : null,
+          emotions: Array.isArray(entry.emotions) ? entry.emotions : [],
+          repeated: Boolean(entry.repeated),
+        });
+        localStorage.setItem(WEATHER_LOGS_KEY, JSON.stringify(logs));
+      } catch (e) {
+        // 容量不足時もワーク自体は止めない
+      }
+    }
+
+    function getManualWeather() {
+      try {
+        const raw = localStorage.getItem(MANUAL_WEATHER_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed.date !== getLocalDateKey()) {
+          localStorage.removeItem(MANUAL_WEATHER_KEY);
+          return null;
+        }
+        return parsed.weatherKey || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setManualWeather(weatherKey) {
+      const today = getLocalDateKey();
+      localStorage.setItem(MANUAL_WEATHER_KEY, JSON.stringify({ date: today, weatherKey }));
+      // 1タップチェックインとして今日の軽量ログを1件だけ残す
+      const logs = getWeatherLogs();
+      const hasCheckinToday = logs.some((l) => l.type === 'checkin' && getLocalDateKey(new Date(l.timestamp)) === today);
+      if (!hasCheckinToday) {
+        pushWeatherLog({ type: 'checkin', category: 'vague' });
+      }
+      renderWeatherCard();
+      showToast(`今日の体感を「${WEATHER_META[weatherKey].name}」に合わせました`);
+    }
+
+    function clearManualWeather() {
+      localStorage.removeItem(MANUAL_WEATHER_KEY);
+      renderWeatherCard();
+      showToast('自動観測に戻しました');
+    }
+
+    function getActions() {
+      try {
+        const raw = localStorage.getItem(ACTIONS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function setActions(list) {
+      try {
+        localStorage.setItem(ACTIONS_KEY, JSON.stringify(list));
+      } catch (e) {
+        showToast('保存に失敗しました');
+      }
+    }
+
+    function registerOneMmAction(text, sourceType = 'MANUAL') {
+      const cleaned = (text || '').trim();
+      if (!cleaned) return;
+      const list = getActions();
+      // 直近で同じアクティブ行動があれば重複登録を避ける
+      const dup = list.find((a) => a.status === 'active' && a.text === cleaned);
+      if (dup) return;
+      const now = new Date().toISOString();
+      list.unshift({
+        id: 'act_' + Date.now() + Math.random().toString(16).slice(2, 6),
+        text: cleaned,
+        originalText: cleaned,
+        status: 'active',
+        feeling: '',
+        adjustLabel: '',
+        sourceType,
+        createdAt: now,
+        updatedAt: now,
+      });
+      setActions(list);
+    }
+
+    // 既存ユーザーの過去データ（kokoro_note_records_v2）から初回のみ軽量ログと行動を同期
+    function bootstrapWeatherAndActionsFromLegacy() {
+      const records = getRecords();
+      if (records.length === 0) return;
+
+      if (!localStorage.getItem(WEATHER_LOGS_KEY)) {
+        const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+        const seeded = [];
+        records.forEach((rec) => {
+          const ts = new Date(rec.createdAt).getTime();
+          if (isNaN(ts) || ts < cutoff) return;
+          if (rec.type === 'CBT') {
+            const d = rec.data || {};
+            const maxInt = (d.emotions && d.emotions.length > 0)
+              ? Math.max(...d.emotions.map((e) => Number(e.intensity) || 0))
+              : null;
+            seeded.push({
+              timestamp: rec.createdAt,
+              type: 'cbt',
+              category: classifyCategory(`${d.event || ''} ${d.thought || ''} ${d.behavior || ''}`),
+              maxIntensity: maxInt,
+              emotions: (d.emotions || []).map((e) => e.name),
+            });
+          } else if (rec.type === 'LEAF') {
+            const d = rec.data || {};
+            const thoughts = Array.isArray(d.thoughts) ? d.thoughts : [];
+            if (thoughts.length > 0) {
+              thoughts.forEach((t) => {
+                seeded.push({ timestamp: rec.createdAt, type: 'leaf', category: classifyCategory(t), maxIntensity: null, emotions: [] });
+              });
+            } else {
+              seeded.push({ timestamp: rec.createdAt, type: 'leaf', category: classifyCategory(d.reflection || ''), maxIntensity: null, emotions: [] });
+            }
+          } else {
+            const d = rec.data || {};
+            seeded.push({
+              timestamp: rec.createdAt,
+              type: 'matrix',
+              category: classifyCategory(`${d.unwanted || ''} ${d.away || ''}`),
+              maxIntensity: null,
+              emotions: [],
+            });
+          }
+        });
+        localStorage.setItem(WEATHER_LOGS_KEY, JSON.stringify(seeded));
+      }
+
+      if (!localStorage.getItem(ACTIONS_KEY)) {
+        const seededActions = [];
+        records.slice(0, 8).forEach((rec, i) => {
+          const d = rec.data || {};
+          const stepText = rec.type === 'MATRIX' ? (d.toward || '') : (d.oneMm || '');
+          if (stepText.trim()) {
+            seededActions.push({
+              id: `act_seed_${i}_${Date.now()}`,
+              text: stepText.trim(),
+              originalText: stepText.trim(),
+              status: 'active',
+              feeling: '',
+              adjustLabel: '',
+              sourceType: rec.type,
+              createdAt: rec.createdAt,
+              updatedAt: rec.createdAt,
+            });
+          }
+        });
+        localStorage.setItem(ACTIONS_KEY, JSON.stringify(seededActions));
+      }
+    }
+
+    function toggleAppendText(textareaId, text) {
+      const el = document.getElementById(textareaId);
+      const current = el.value.trim();
+      if (!current) {
+        el.value = text;
+      } else if (current.includes(text)) {
+        const parts = current.split('、').filter((p) => p.trim() && p.trim() !== text);
+        el.value = parts.join('、');
+      } else {
+        el.value = `${current}、${text}`;
+      }
+    }
+
+    // =========================================================================
+    // タブ切替
+    // =========================================================================
+    function switchTab(tab) {
+      const tabs = ['cbt', 'leaf', 'matrix', 'records'];
+      tabs.forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const active = t === tab;
+        panel.classList.toggle('hidden', !active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'px-2.5 py-2.5 rounded-xl text-xs font-bold transition-all bg-card text-sage-dark shadow-xs text-center'
+          : 'px-2.5 py-2.5 rounded-xl text-xs font-bold transition-all text-subink hover:text-ink text-center';
+      });
+      if (tab === 'leaf') {
+        checkLeafSessionDateReset();
+        requestAnimationFrame(() => {
+          resizeRiverCanvas();
+          startRiverAnimation();
+        });
+      } else {
+        stopRiverAnimation();
+      }
+      if (tab === 'records') {
+        renderRecordsTabAll();
+      }
+    }
+
+    // =========================================================================
+    // タブ1：モヤモヤ分解（CBT 5領域）
+    // =========================================================================
+    function initCbtChips() {
+      document.getElementById('cbt-emotion-chips').innerHTML = CBT_EMOTION_PRESETS.map((name) => `
+        <button type="button" onclick="addEmotionItem('${name}')"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-card border border-borderline text-ink hover:border-sage hover:text-sage-dark transition">
+          ＋${name}
+        </button>
+      `).join('');
+
+      document.getElementById('cbt-body-chips').innerHTML = CBT_BODY_PRESETS.map((label) => `
+        <button type="button" onclick="toggleAppendText('cbt-body', '${label}')"
+          class="px-2.5 py-1 rounded-lg text-xs font-medium bg-card border border-borderline text-subink hover:border-sage hover:text-sage-dark transition">
+          ${label}
+        </button>
+      `).join('');
+
+      document.getElementById('cbt-behavior-chips').innerHTML = CBT_BEHAVIOR_PRESETS.map((label) => `
+        <button type="button" onclick="toggleAppendText('cbt-behavior', '${label}')"
+          class="px-2.5 py-1 rounded-lg text-xs font-medium bg-card border border-borderline text-subink hover:border-sage hover:text-sage-dark transition">
+          ${label}
+        </button>
+      `).join('');
+
+      document.getElementById('cbt-onemm-chips').innerHTML = CBT_ONEMM_PRESETS.map((label) => `
+        <button type="button" onclick="document.getElementById('cbt-onemm').value='${label}'"
+          class="px-2.5 py-1 rounded-lg text-xs font-medium bg-card border border-amberwarm-border text-amberwarm-dark hover:bg-amberwarm hover:text-white transition">
+          ${label}
+        </button>
+      `).join('');
+    }
+
+    function addEmotionItem(name, intensity = 60) {
+      const trimmed = name.trim();
+      if (!trimmed) return;
+      if (cbtEmotions.some((e) => e.name === trimmed)) {
+        showToast(`「${trimmed}」はすでに追加されています`);
+        return;
+      }
+      cbtEmotions.push({ id: 'em_' + Date.now() + Math.random().toString(16).slice(2, 6), name: trimmed, intensity });
+      renderCbtEmotions();
+    }
+
+    function addCustomEmotion() {
+      const input = document.getElementById('cbt-custom-emotion-input');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('感情の名前を入力してください');
+        return;
+      }
+      addEmotionItem(val, 60);
+      input.value = '';
+    }
+
+    function updateEmotionIntensity(id, val) {
+      const target = cbtEmotions.find((e) => e.id === id);
+      if (target) {
+        target.intensity = Number(val);
+        const label = document.getElementById(`em-val-${id}`);
+        if (label) label.textContent = `${val}%`;
+      }
+    }
+
+    function removeEmotionItem(id) {
+      cbtEmotions = cbtEmotions.filter((e) => e.id !== id);
+      renderCbtEmotions();
+    }
+
+    function renderCbtEmotions() {
+      const container = document.getElementById('cbt-emotions-container');
+      if (cbtEmotions.length === 0) {
+        container.innerHTML = `<p class="text-xs text-subink bg-card/70 rounded-xl border border-dashed border-borderline p-3 text-center">上のチップをタップすると、感情ごとの強さスライダーが追加されます</p>`;
+        return;
+      }
+      container.innerHTML = cbtEmotions.map((em) => `
+        <div class="bg-card rounded-xl border border-borderline p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-bold text-ink">${escapeHtml(em.name)}</span>
+            <div class="flex items-center gap-2">
+              <span id="em-val-${em.id}" class="text-xs font-bold text-sage-dark bg-sage-tint px-2 py-0.5 rounded-md">${em.intensity}%</span>
+              <button type="button" onclick="removeEmotionItem('${em.id}')" aria-label="削除"
+                class="w-6 h-6 rounded-lg text-subink hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center text-sm font-bold transition">×</button>
+            </div>
+          </div>
+          <input type="range" min="0" max="100" value="${em.intensity}" class="w-full"
+            oninput="updateEmotionIntensity('${em.id}', this.value)" />
+        </div>
+      `).join('');
+    }
+
+    function fillCbtExample() {
+      document.getElementById('cbt-event').value = '友達に送ったLINEの返信が丸一日返ってこない。';
+      cbtEmotions = [
+        { id: 'ex1', name: '不安', intensity: 75 },
+        { id: 'ex2', name: '焦り', intensity: 50 },
+        { id: 'ex3', name: 'モヤモヤ', intensity: 65 },
+      ];
+      renderCbtEmotions();
+      document.getElementById('cbt-thought').value = '「変なことを送って嫌われたかもしれない」「怒らせてしまったのでは」';
+      document.getElementById('cbt-body').value = '胸がザワザワ、呼吸が浅い';
+      document.getElementById('cbt-behavior').value = 'スマホを見続ける、考え込んで動けない';
+      document.getElementById('cbt-perspective').value = '「仕事や予定が立て込んでいて、あとで丁寧に返そうとしているだけかもよ」';
+      document.getElementById('cbt-onemm').value = 'スマホを別の部屋に置いて、温かい飲み物を飲む';
+      showToast('記入例をセットしました');
+    }
+
+    function resetCbtForm() {
+      ['cbt-event', 'cbt-thought', 'cbt-body', 'cbt-behavior', 'cbt-perspective', 'cbt-onemm', 'cbt-custom-emotion-input'].forEach((id) => {
+        document.getElementById(id).value = '';
+      });
+      cbtEmotions = [];
+      renderCbtEmotions();
+      document.getElementById('cbt-feedback').classList.add('hidden');
+    }
+
+    function saveCbtRecord() {
+      const data = {
+        event: document.getElementById('cbt-event').value.trim(),
+        emotions: cbtEmotions.map((e) => ({ name: e.name, intensity: e.intensity })),
+        thought: document.getElementById('cbt-thought').value.trim(),
+        body: document.getElementById('cbt-body').value.trim(),
+        behavior: document.getElementById('cbt-behavior').value.trim(),
+        perspective: document.getElementById('cbt-perspective').value.trim(),
+        oneMm: document.getElementById('cbt-onemm').value.trim(),
+      };
+      if (!data.event && data.emotions.length === 0 && !data.thought && !data.body && !data.behavior) {
+        showToast('いずれかの項目を入力してから保存してください');
+        return;
+      }
+      const nowIso = new Date().toISOString();
+      const records = getRecords();
+      records.unshift({
+        id: 'cbt_' + Date.now(),
+        type: 'CBT',
+        createdAt: nowIso,
+        data,
+      });
+      setRecords(records);
+
+      // こころ天気用の軽量ログ＆1ミリ行動登録
+      const maxIntensity = data.emotions.length > 0 ? Math.max(...data.emotions.map((e) => Number(e.intensity) || 0)) : null;
+      pushWeatherLog({
+        timestamp: nowIso,
+        type: 'cbt',
+        category: classifyCategory(`${data.event} ${data.thought} ${data.behavior}`),
+        maxIntensity,
+        emotions: data.emotions.map((e) => e.name),
+      });
+      if (data.oneMm) registerOneMmAction(data.oneMm, 'CBT');
+
+      renderRecordsTabAll();
+
+      const emCount = data.emotions.length;
+      const emMsg = emCount > 0 ? `${emCount}個の感情を言葉にして整理できました。` : '頭の中のモヤモヤを外に書き出して整理できました。';
+      const stepMsg = data.oneMm ? `まずは「${data.oneMm}」だけ試せたら十分です。` : '今は深呼吸をひとつして、自分を労わってあげてくださいね。';
+      document.getElementById('cbt-feedback-text').textContent = `${emMsg} ${stepMsg}`;
+      document.getElementById('cbt-feedback').classList.remove('hidden');
+      showToast('記録を保存しました');
+    }
+
+    // =========================================================================
+    // タブ2：奥行き版・葉っぱワーク（Canvas＋スワイプ/タップ＋当日チップ＆リセット）
+    // =========================================================================
+    function initLeafSession() {
+      const today = getLocalDateKey();
+      try {
+        const raw = localStorage.getItem(LEAF_SESSION_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.date === today) {
+            leafSession = {
+              date: today,
+              theme: parsed.theme || 'day',
+              recentChips: Array.isArray(parsed.recentChips) ? parsed.recentChips.slice(0, 6) : [],
+              todayCount: Number(parsed.todayCount) || 0,
+            };
+          } else {
+            // 日付が変わったら言葉をリセット（景色テーマだけ引き継ぐ）
+            leafSession = { date: today, theme: parsed.theme || 'day', recentChips: [], todayCount: 0 };
+            saveLeafSession();
+          }
+        } else {
+          leafSession = { date: today, theme: 'day', recentChips: [], todayCount: 0 };
+          saveLeafSession();
+        }
+      } catch (e) {
+        leafSession = { date: today, theme: 'day', recentChips: [], todayCount: 0 };
+      }
+      applyLeafThemeUi();
+      renderLeafSessionUi();
+    }
+
+    function checkLeafSessionDateReset() {
+      const today = getLocalDateKey();
+      if (leafSession.date !== today) {
+        leafSession.date = today;
+        leafSession.recentChips = [];
+        leafSession.todayCount = 0;
+        saveLeafSession();
+        renderLeafSessionUi();
+      }
+    }
+
+    function saveLeafSession() {
+      try {
+        localStorage.setItem(LEAF_SESSION_KEY, JSON.stringify(leafSession));
+      } catch (e) {}
+    }
+
+    function initLeafQuickChips() {
+      document.getElementById('leaf-quick-chips').innerHTML = LEAF_QUICK_THOUGHTS.map((text) => `
+        <button type="button" onclick="selectLeafQuickThought('${text}')"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-washi border border-borderline text-subink hover:border-sage hover:text-sage-dark transition">
+          ${text}
+        </button>
+      `).join('');
+    }
+
+    function selectLeafQuickThought(text) {
+      const input = document.getElementById('leaf-sheet-input');
+      input.value = text;
+      input.focus();
+    }
+
+    function openLeafInputSheet() {
+      checkLeafSessionDateReset();
+      const sheet = document.getElementById('leaf-input-sheet');
+      sheet.classList.remove('hidden');
+      const input = document.getElementById('leaf-sheet-input');
+      input.value = '';
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closeLeafInputSheet() {
+      document.getElementById('leaf-input-sheet').classList.add('hidden');
+    }
+
+    function submitLeafFromSheet() {
+      const input = document.getElementById('leaf-sheet-input');
+      const text = input.value.trim();
+      if (!text) {
+        showToast('浮かんだ言葉を少しだけ書いてみてください');
+        input.focus();
+        return;
+      }
+      closeLeafInputSheet();
+      placeWaitingLeaf(text, false);
+    }
+
+    function setLeafTheme(theme) {
+      leafSession.theme = theme;
+      saveLeafSession();
+      applyLeafThemeUi();
+    }
+
+    function applyLeafThemeUi() {
+      const t = leafSession.theme || 'day';
+      const isNight = t === 'night';
+      const badge = document.getElementById('leaf-today-badge');
+      const switcher = document.getElementById('leaf-theme-switcher');
+      const emptyPill = document.getElementById('river-empty-pill');
+      const swipePill = document.getElementById('river-swipe-hint-pill');
+
+      if (isNight) {
+        badge.className = 'pointer-events-auto text-[11px] font-semibold px-3 py-1.5 rounded-full backdrop-blur-md border transition bg-[#17242D]/75 text-[#DCE7ED] border-[#385060]';
+        switcher.className = 'pointer-events-auto inline-flex items-center p-0.5 rounded-full backdrop-blur-md border text-[11px] font-semibold transition bg-[#17242D]/75 border-[#385060]';
+        emptyPill.className = 'text-center text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl backdrop-blur-md border max-w-[270px] leading-relaxed bg-[#17242D]/75 text-[#DCE7ED] border-[#385060]';
+        swipePill.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-bold backdrop-blur-md border shadow-sm whitespace-nowrap bg-[#1B2C36]/85 text-[#E5EFF4] border-[#4A6778]';
+      } else if (t === 'dusk') {
+        badge.className = 'pointer-events-auto text-[11px] font-semibold px-3 py-1.5 rounded-full backdrop-blur-md border transition bg-white/75 text-[#5A4954] border-[#E0CFC9]';
+        switcher.className = 'pointer-events-auto inline-flex items-center p-0.5 rounded-full backdrop-blur-md border text-[11px] font-semibold transition bg-white/75 border-[#E0CFC9]';
+        emptyPill.className = 'text-center text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl backdrop-blur-md border max-w-[270px] leading-relaxed bg-white/75 text-[#5A4954] border-[#E0CFC9]';
+        swipePill.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-bold backdrop-blur-md border shadow-sm whitespace-nowrap bg-white/88 text-[#694F52] border-[#DEC4BC]';
+      } else {
+        badge.className = 'pointer-events-auto text-[11px] font-semibold px-3 py-1.5 rounded-full backdrop-blur-md border transition bg-white/78 text-sage-dark border-sage-light';
+        switcher.className = 'pointer-events-auto inline-flex items-center p-0.5 rounded-full backdrop-blur-md border text-[11px] font-semibold transition bg-white/78 border-sage-light';
+        emptyPill.className = 'text-center text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl backdrop-blur-md border max-w-[270px] leading-relaxed bg-white/78 text-sage-dark border-sage-light';
+        swipePill.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-bold backdrop-blur-md border shadow-sm whitespace-nowrap bg-white/90 text-sage-dark border-sage-light';
+      }
+
+      ['day', 'dusk', 'night'].forEach((key) => {
+        const btn = document.getElementById(`theme-btn-${key}`);
+        const active = key === t;
+        if (active) {
+          btn.className = isNight
+            ? 'px-2.5 py-1 rounded-full transition bg-[#5E7E90] text-white'
+            : t === 'dusk'
+              ? 'px-2.5 py-1 rounded-full transition bg-[#B97F73] text-white'
+              : 'px-2.5 py-1 rounded-full transition bg-sage text-white';
+        } else {
+          btn.className = isNight
+            ? 'px-2.5 py-1 rounded-full transition text-[#B4C8D4] hover:text-white'
+            : 'px-2.5 py-1 rounded-full transition text-subink hover:text-ink';
+        }
+      });
+    }
+
+    function renderLeafSessionUi() {
+      document.getElementById('leaf-count').textContent = leafSession.todayCount || 0;
+      const wrap = document.getElementById('leaf-recent-chips-wrap');
+      const list = document.getElementById('leaf-recent-chips');
+      const chips = leafSession.recentChips || [];
+
+      if (chips.length === 0) {
+        wrap.classList.add('hidden');
+      } else {
+        wrap.classList.remove('hidden');
+        list.innerHTML = chips.map((c, idx) => `
+          <button type="button" onclick="refloatChipByIndex(${idx})"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium bg-card hover:bg-sage-tint text-ink hover:text-sage-dark border border-borderline hover:border-sage-light transition max-w-full">
+            <span class="truncate max-w-[190px]">${escapeHtml(c.text)}</span>
+            ${c.count > 1 ? `<span class="text-[10px] font-bold text-sage-dark bg-sage-tint px-1.5 py-0.2 rounded-full">×${c.count}</span>` : ''}
+          </button>
+        `).join('');
+      }
+      updateRiverOverlayHints();
+    }
+
+    function updateRiverOverlayHints() {
+      const hasWaiting = riverLeaves.some((l) => l.state === 'waiting');
+      const hasAny = riverLeaves.length > 0;
+      document.getElementById('river-empty-guide').style.opacity = hasAny ? '0' : '1';
+      document.getElementById('river-swipe-hint').classList.toggle('hidden', !hasWaiting);
+    }
+
+    function refloatChipByIndex(idx) {
+      checkLeafSessionDateReset();
+      const chip = (leafSession.recentChips || [])[idx];
+      if (!chip) return;
+      placeWaitingLeaf(chip.text, true);
+    }
+
+    function placeWaitingLeaf(text, isRefloat = false) {
+      // すでに待機中の葉があれば、先にそっと流し始めてから新しい葉を浮かべる
+      riverLeaves.forEach((l) => {
+        if (l.state === 'waiting') releaseLeaf(l);
+      });
+
+      const colors = ['#6FA07F', '#7EAD89', '#619374', '#86B38F'];
+      const leaf = {
+        id: 'lf_' + Date.now() + Math.random().toString(16).slice(2, 6),
+        text,
+        isRefloat,
+        state: 'waiting',
+        t: 0.04,
+        dragOffsetY: 0,
+        ripple: 0.01,
+        swayPhase: Math.random() * Math.PI * 2,
+        swayAmp: 0.03 + Math.random() * 0.025,
+        duration: 13.0,
+        leafColor: colors[Math.floor(Math.random() * colors.length)],
+      };
+      riverLeaves.push(leaf);
+      updateRiverOverlayHints();
+      startRiverAnimation();
+    }
+
+    function releaseLeaf(leaf) {
+      if (!leaf || leaf.state !== 'waiting') return;
+      leaf.state = 'flowing';
+      leaf.dragOffsetY = 0;
+      leaf.ripple = 0.01;
+
+      checkLeafSessionDateReset();
+      leafSession.todayCount = (leafSession.todayCount || 0) + 1;
+
+      // 当日チップ更新（重複は増やさず先頭に移動して回数カウント、最大6件押し出し）
+      const chips = leafSession.recentChips || [];
+      const existingIdx = chips.findIndex((c) => c.text === leaf.text);
+      let repeated = leaf.isRefloat;
+      if (existingIdx >= 0) {
+        const item = chips.splice(existingIdx, 1)[0];
+        item.count = (item.count || 1) + 1;
+        chips.unshift(item);
+        repeated = true;
+      } else {
+        chips.unshift({ text: leaf.text, count: 1 });
+        if (chips.length > 6) chips.pop();
+      }
+      leafSession.recentChips = chips;
+      saveLeafSession();
+
+      // 軽量ログのみ保存（言葉そのものは残さない）
+      pushWeatherLog({
+        type: 'leaf',
+        category: classifyCategory(leaf.text),
+        repeated,
+      });
+
+      renderLeafSessionUi();
+    }
+
+    function fillLeafExample() {
+      checkLeafSessionDateReset();
+      placeWaitingLeaf('ちゃんとしなきゃ', false);
+      showToast('手前の葉っぱを上にスワイプかタップで流してみてください');
+    }
+
+    function resetLeafMemoForm() {
+      document.getElementById('leaf-reflection').value = '';
+      document.getElementById('leaf-onemm').value = '';
+      document.getElementById('leaf-feedback').classList.add('hidden');
+    }
+
+    function saveLeafRecord() {
+      const reflection = document.getElementById('leaf-reflection').value.trim();
+      const oneMm = document.getElementById('leaf-onemm').value.trim();
+      const count = leafSession.todayCount || 0;
+      if (count === 0 && !reflection && !oneMm) {
+        showToast('感覚メモか1ミリの行動を入力してから保存してください');
+        return;
+      }
+      const nowIso = new Date().toISOString();
+      const records = getRecords();
+      // 言葉そのものは溜め込まず、見送った枚数＋感覚メモ＋1ミリ行動だけを軽やかに保存
+      records.unshift({
+        id: 'leaf_' + Date.now(),
+        type: 'LEAF',
+        createdAt: nowIso,
+        data: {
+          leafCount: count,
+          thoughts: [],
+          reflection,
+          oneMm,
+        },
+      });
+      setRecords(records);
+      if (oneMm) registerOneMmAction(oneMm, 'LEAF');
+      renderRecordsTabAll();
+
+      const countMsg = count > 0 ? `今日${count}枚の葉っぱを見送ったあとの記録を残しました。` : '今の感覚を言葉にして記録できました。';
+      const stepMsg = oneMm ? `あとは「${oneMm}」だけ意識して過ごせたら十分です。` : '思考はそのまま置いておいて、今ここに戻ってこられましたね。';
+      document.getElementById('leaf-feedback-text').textContent = `${countMsg} ${stepMsg}`;
+      document.getElementById('leaf-feedback').classList.remove('hidden');
+      showToast('感覚メモを保存しました');
+    }
+
+    // --- Canvas 奥行き川の描画＆インタラクション ---
+    function initRiverCanvas() {
+      riverCanvas = document.getElementById('leaf-river-canvas');
+      riverCtx = riverCanvas.getContext('2d');
+
+      // 水面のさざ波パーティクル初期化
+      riverShimmers = Array.from({ length: 18 }, (_, i) => ({
+        t: i / 18,
+        offset: (Math.random() - 0.5) * 0.62,
+        len: 0.14 + Math.random() * 0.14,
+        speed: 0.045 + Math.random() * 0.025,
+      }));
+
+      // 夜テーマ用の静かな光粒
+      riverFireflies = Array.from({ length: 12 }, () => ({
+        x: Math.random(),
+        y: 0.12 + Math.random() * 0.72,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.6 + Math.random() * 0.8,
+      }));
+
+      // スワイプ＆タップ操作
+      riverCanvas.addEventListener('pointerdown', (e) => {
+        const waiting = riverLeaves.find((l) => l.state === 'waiting');
+        if (!waiting) return;
+        const rect = riverCanvas.getBoundingClientRect();
+        const y = e.clientY - rect.top;
+        // 下側エリア（葉の周辺）またはどこをタップしてもスムーズに反応
+        if (y > rect.height * 0.35) {
+          pointerState = { active: true, startY: e.clientY, startTime: performance.now(), targetLeafId: waiting.id };
+          riverCanvas.setPointerCapture(e.pointerId);
+        }
+      });
+
+      riverCanvas.addEventListener('pointermove', (e) => {
+        if (!pointerState.active) return;
+        const waiting = riverLeaves.find((l) => l.id === pointerState.targetLeafId && l.state === 'waiting');
+        if (!waiting) return;
+        const dy = e.clientY - pointerState.startY;
+        if (dy < 0) {
+          waiting.dragOffsetY = Math.max(-68, dy * 0.55);
+        }
+      });
+
+      const endPointer = (e) => {
+        if (!pointerState.active) return;
+        const waiting = riverLeaves.find((l) => l.id === pointerState.targetLeafId && l.state === 'waiting');
+        const dy = e.clientY - pointerState.startY;
+        const elapsed = performance.now() - pointerState.startTime;
+        pointerState.active = false;
+        if (!waiting) return;
+
+        // 上へスワイプ（22px以上）または軽いタップで流す
+        if (dy < -22 || (Math.abs(dy) < 16 && elapsed < 380)) {
+          releaseLeaf(waiting);
+        } else {
+          waiting.dragOffsetY = 0;
+        }
+      };
+
+      riverCanvas.addEventListener('pointerup', endPointer);
+      riverCanvas.addEventListener('pointercancel', endPointer);
+
+      window.addEventListener('resize', () => {
+        if (!document.getElementById('panel-leaf').classList.contains('hidden')) {
+          resizeRiverCanvas();
+        }
+      });
+    }
+
+    function resizeRiverCanvas() {
+      if (!riverCanvas) return;
+      const wrap = document.getElementById('river-stage-wrap');
+      const rect = wrap.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      riverDpr = Math.min(window.devicePixelRatio || 1, 2);
+      riverWidth = rect.width;
+      riverHeight = rect.height;
+      riverCanvas.width = Math.round(riverWidth * riverDpr);
+      riverCanvas.height = Math.round(riverHeight * riverDpr);
+      riverCtx.setTransform(riverDpr, 0, 0, riverDpr, 0, 0);
+    }
+
+    function startRiverAnimation() {
+      if (riverAnimFrameId !== null) return;
+      lastFrameTime = performance.now();
+      const loop = (now) => {
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+        updateRiverScene(dt);
+        drawRiverScene(now / 1000);
+        riverAnimFrameId = requestAnimationFrame(loop);
+      };
+      riverAnimFrameId = requestAnimationFrame(loop);
+    }
+
+    function stopRiverAnimation() {
+      if (riverAnimFrameId !== null) {
+        cancelAnimationFrame(riverAnimFrameId);
+        riverAnimFrameId = null;
+      }
+    }
+
+    // 遠近感カーブ：t=0(手前・画面下) → t=1(奥・遠くの霧)
+    function getRiverMetrics(t) {
+      const clamped = Math.max(0, Math.min(1, t));
+      // 遠近法イージング（手前は広くゆっくり、奥へすぼまる）
+      const depthY = 1 - Math.pow(1 - clamped, 1.48);
+      const topY = riverHeight * 0.14;
+      const bottomY = riverHeight * 0.96;
+      const y = bottomY - depthY * (bottomY - topY);
+
+      // ゆるやかなS字蛇行
+      const sway = Math.sin(clamped * Math.PI * 1.65 - 0.35) * riverWidth * 0.125 * (1 - clamped * 0.55);
+      const centerX = riverWidth * 0.5 + sway;
+
+      // 川幅（手前84% → 奥11%）
+      const halfWidth = riverWidth * (0.42 * Math.pow(1 - clamped, 1.35) + 0.055);
+      const scale = 1.0 - clamped * 0.72;
+      return { x: centerX, y, halfWidth, scale };
+    }
+
+    function updateRiverScene(dt) {
+      riverShimmers.forEach((s) => {
+        s.t += s.speed * dt;
+        if (s.t > 1) {
+          s.t -= 1;
+          s.offset = (Math.random() - 0.5) * 0.65;
+        }
+      });
+
+      for (let i = riverLeaves.length - 1; i >= 0; i--) {
+        const l = riverLeaves[i];
+        l.swayPhase += dt * 1.4;
+        if (l.ripple > 0 && l.ripple < 1) {
+          l.ripple = Math.min(1, l.ripple + dt * 0.85);
+        }
+        if (l.state === 'flowing') {
+          // 奥に行くほど少しゆっくり遠ざかる速度感
+          const speedFactor = 1.15 - l.t * 0.45;
+          l.t += (dt / l.duration) * speedFactor;
+          if (l.t >= 1.02) {
+            riverLeaves.splice(i, 1);
+            updateRiverOverlayHints();
+          }
+        }
+      }
+    }
+
+    function getRiverPalette() {
+      const t = leafSession.theme || 'day';
+      if (t === 'night') {
+        return {
+          skyTop: '#16242E', skyMid: '#213544', skyBot: '#294050',
+          bankFar: '#1B2D2F', bankNear: '#142322',
+          waterTop: '#3C596B', waterMid: '#2D4859', waterBot: '#203746',
+          mist: 'rgba(22, 36, 46, 0.92)',
+          shimmer: 'rgba(195, 224, 240, 0.22)',
+          grass: '#0F1B1A',
+          pillBg: 'rgba(24, 38, 48, 0.90)', pillBorder: 'rgba(130, 168, 188, 0.45)', pillText: '#E9F2F6',
+        };
+      }
+      if (t === 'dusk') {
+        return {
+          skyTop: '#C5B8CC', skyMid: '#E3C7BE', skyBot: '#F2DAC9',
+          bankFar: '#94A194', bankNear: '#6F8073',
+          waterTop: '#E2C5BE', waterMid: '#A9B6C4', waterBot: '#8CA0B2',
+          mist: 'rgba(242, 218, 201, 0.88)',
+          shimmer: 'rgba(255, 244, 232, 0.38)',
+          grass: '#516256',
+          pillBg: 'rgba(255, 250, 246, 0.93)', pillBorder: 'rgba(218, 186, 174, 0.85)', pillText: '#43383B',
+        };
+      }
+      return {
+        skyTop: '#E6F2EB', skyMid: '#EEF6F1', skyBot: '#F7FAF7',
+        bankFar: '#C7DEC9', bankNear: '#A2C2A8',
+        waterTop: '#D4EAE6', waterMid: '#B5DDD7', waterBot: '#99CBC5',
+        mist: 'rgba(238, 246, 241, 0.90)',
+        shimmer: 'rgba(255, 255, 255, 0.44)',
+        grass: '#698C74',
+        pillBg: 'rgba(255, 255, 255, 0.94)', pillBorder: 'rgba(192, 216, 203, 0.95)', pillText: '#2D3732',
+      };
+    }
+
+    function drawRiverScene(timeSec) {
+      if (!riverCtx || riverWidth === 0) return;
+      const ctx = riverCtx;
+      const pal = getRiverPalette();
+      const w = riverWidth;
+      const h = riverHeight;
+
+      // 1. 空と遠景グラデーション
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+      skyGrad.addColorStop(0, pal.skyTop);
+      skyGrad.addColorStop(0.28, pal.skyMid);
+      skyGrad.addColorStop(1, pal.bankNear);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 夜の月と静かな光粒
+      if (leafSession.theme === 'night') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(242, 246, 230, 0.85)';
+        ctx.beginPath();
+        ctx.arc(w * 0.78, h * 0.16, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(242, 246, 230, 0.12)';
+        ctx.beginPath();
+        ctx.arc(w * 0.78, h * 0.16, 30, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 2. 遠くの丘シルエット
+      ctx.fillStyle = pal.bankFar;
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.22);
+      ctx.quadraticCurveTo(w * 0.26, h * 0.12, w * 0.52, h * 0.18);
+      ctx.quadraticCurveTo(w * 0.78, h * 0.11, w, h * 0.20);
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // 3. 手前の岸辺ベース
+      const bankGrad = ctx.createLinearGradient(0, h * 0.18, 0, h);
+      bankGrad.addColorStop(0, pal.bankFar);
+      bankGrad.addColorStop(1, pal.bankNear);
+      ctx.fillStyle = bankGrad;
+      ctx.fillRect(0, h * 0.20, w, h * 0.80);
+
+      // 4. 蛇行して奥へすぼまる川ポリゴン
+      const steps = 40;
+      const leftPts = [];
+      const rightPts = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const m = getRiverMetrics(t);
+        leftPts.push({ x: m.x - m.halfWidth, y: m.y });
+        rightPts.push({ x: m.x + m.halfWidth, y: m.y });
+      }
+
+      const waterGrad = ctx.createLinearGradient(0, h * 0.14, 0, h);
+      waterGrad.addColorStop(0, pal.waterTop);
+      waterGrad.addColorStop(0.5, pal.waterMid);
+      waterGrad.addColorStop(1, pal.waterBot);
+
+      ctx.fillStyle = waterGrad;
+      ctx.beginPath();
+      ctx.moveTo(leftPts[0].x, h + 10);
+      leftPts.forEach((p) => ctx.lineTo(p.x, p.y));
+      for (let i = rightPts.length - 1; i >= 0; i--) {
+        ctx.lineTo(rightPts[i].x, rightPts[i].y);
+      }
+      ctx.lineTo(rightPts[0].x, h + 10);
+      ctx.closePath();
+      ctx.fill();
+
+      // 5. 水面のさざ波ライン（奥へ流れる動き）
+      ctx.save();
+      ctx.strokeStyle = pal.shimmer;
+      ctx.lineCap = 'round';
+      riverShimmers.forEach((s) => {
+        const m = getRiverMetrics(s.t);
+        const cx = m.x + s.offset * m.halfWidth;
+        const halfLen = m.halfWidth * s.len;
+        const alpha = Math.sin(s.t * Math.PI);
+        ctx.globalAlpha = alpha * 0.8;
+        ctx.lineWidth = Math.max(1, 2.4 * m.scale);
+        ctx.beginPath();
+        ctx.moveTo(cx - halfLen, m.y);
+        ctx.quadraticCurveTo(cx, m.y - 2 * m.scale, cx + halfLen, m.y);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // 6. 遠くの霧フェード（奥の境界をやわらかく溶かす）
+      const mistGrad = ctx.createLinearGradient(0, h * 0.08, 0, h * 0.34);
+      mistGrad.addColorStop(0, pal.mist);
+      mistGrad.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = mistGrad;
+      ctx.fillRect(0, h * 0.08, w, h * 0.26);
+
+      // 7. 葉っぱの描画（奥の葉から手前の葉の順に描く）
+      const sortedLeaves = [...riverLeaves].sort((a, b) => b.t - a.t);
+      sortedLeaves.forEach((leaf) => drawSingleLeaf(ctx, leaf, pal));
+
+      // 夜の小さな光粒
+      if (leafSession.theme === 'night') {
+        ctx.save();
+        riverFireflies.forEach((f) => {
+          const glow = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(timeSec * f.speed + f.phase));
+          ctx.fillStyle = `rgba(225, 240, 200, ${glow.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(f.x * w, f.y * h + Math.sin(timeSec + f.phase) * 4, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      // 8. 最前面：岸辺の草と木陰レイヤー（観察者の視点）
+      drawForegroundBank(ctx, w, h, pal);
+    }
+
+    function drawSingleLeaf(ctx, leaf, pal) {
+      const m = getRiverMetrics(leaf.t);
+      const swayX = Math.sin(leaf.swayPhase) * m.halfWidth * leaf.swayAmp;
+      const x = m.x + swayX;
+      const y = m.y + (leaf.state === 'waiting' ? leaf.dragOffsetY : 0);
+      const scale = m.scale;
+
+      // 葉全体のフェードアウト（遠くの霧へ溶ける）
+      let leafAlpha = 1;
+      if (leaf.t > 0.74) {
+        leafAlpha = Math.max(0, 1 - (leaf.t - 0.74) / 0.26);
+      }
+
+      // 文字だけ先に薄れて「ただの葉っぱ」に戻る（脱フュージョン）
+      let textAlpha = 1;
+      if (leaf.t > 0.30) {
+        textAlpha = Math.max(0, 1 - (leaf.t - 0.30) / 0.30);
+      }
+
+      ctx.save();
+
+      // 着水＆押し出しの波紋
+      if (leaf.ripple > 0 && leaf.ripple < 1) {
+        const rAlpha = (1 - leaf.ripple) * 0.55 * leafAlpha;
+        const rx = (28 + leaf.ripple * 58) * scale;
+        const ry = (10 + leaf.ripple * 20) * scale;
+        ctx.strokeStyle = leafSession.theme === 'night'
+          ? `rgba(210, 232, 245, ${rAlpha})`
+          : `rgba(255, 255, 255, ${rAlpha})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(x, y + 4 * scale, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // 葉っぱ本体
+      ctx.translate(x, y);
+      ctx.rotate(Math.sin(leaf.swayPhase * 0.8) * 0.08);
+      ctx.scale(scale, scale);
+      ctx.globalAlpha = leafAlpha;
+
+      // 水面のやわらかい影
+      ctx.fillStyle = 'rgba(20, 42, 36, 0.14)';
+      ctx.beginPath();
+      ctx.ellipse(0, 9, 34, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 葉のシルエット
+      ctx.fillStyle = leaf.leafColor;
+      ctx.beginPath();
+      ctx.moveTo(-38, 2);
+      ctx.quadraticCurveTo(-8, -20, 38, -2);
+      ctx.quadraticCurveTo(10, 22, -38, 2);
+      ctx.closePath();
+      ctx.fill();
+
+      // 葉脈
+      ctx.strokeStyle = 'rgba(235, 245, 239, 0.8)';
+      ctx.lineWidth = 1.8;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-32, 2);
+      ctx.quadraticCurveTo(0, 0, 32, -2);
+      ctx.moveTo(-8, 1);
+      ctx.lineTo(0, -6);
+      ctx.moveTo(8, 0);
+      ctx.lineTo(15, -6);
+      ctx.moveTo(-2, 1);
+      ctx.lineTo(6, 7);
+      ctx.stroke();
+
+      // 思考テキストピル（奥へ行く途中で先に薄れて消える）
+      if (textAlpha > 0.02) {
+        ctx.globalAlpha = textAlpha * leafAlpha;
+        ctx.font = '600 13px "Noto Sans JP", sans-serif';
+        const displayText = leaf.text.length > 16 ? leaf.text.slice(0, 15) + '…' : leaf.text;
+        const textW = ctx.measureText(displayText).width;
+        const padX = 12;
+        const boxW = textW + padX * 2;
+        const boxH = 30;
+        const boxX = -boxW / 2;
+        const boxY = -44;
+
+        ctx.fillStyle = pal.pillBg;
+        ctx.strokeStyle = pal.pillBorder;
+        ctx.lineWidth = 1.2;
+        roundRectPath(ctx, boxX, boxY, boxW, boxH, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = pal.pillText;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(displayText, 0, boxY + boxH / 2 + 0.5);
+      }
+
+      ctx.restore();
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawForegroundBank(ctx, w, h, pal) {
+      ctx.save();
+      ctx.fillStyle = pal.grass;
+      ctx.globalAlpha = 0.28;
+
+      // 左下の草影
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(0, h - 56);
+      ctx.quadraticCurveTo(26, h - 42, 46, h - 18);
+      ctx.quadraticCurveTo(68, h - 6, 98, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // 右下の草影
+      ctx.beginPath();
+      ctx.moveTo(w, h);
+      ctx.lineTo(w, h - 64);
+      ctx.quadraticCurveTo(w - 28, h - 44, w - 52, h - 18);
+      ctx.quadraticCurveTo(w - 78, h - 6, w - 108, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // 細い草のシルエット数本
+      ctx.strokeStyle = pal.grass;
+      ctx.globalAlpha = 0.42;
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      const blades = [
+        [14, h, 24, h - 38],
+        [28, h, 44, h - 28],
+        [w - 16, h, w - 26, h - 42],
+        [w - 34, h, w - 50, h - 30],
+      ];
+      blades.forEach(([x1, y1, x2, y2]) => {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.quadraticCurveTo((x1 + x2) / 2, y2 + 12, x2, y2);
+        ctx.stroke();
+      });
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // タブ3：今の自分マップ（ACTマトリックス）
+    // =========================================================================
+    function selectMatrixQuadrant(key) {
+      activeMatrixKey = key;
+      const meta = MATRIX_META[key];
+
+      MATRIX_ORDER.forEach((k) => {
+        const card = document.getElementById(`mx-card-${k}`);
+        const isActive = k === key;
+        const baseBg = k === 'away' ? 'bg-amberwarm-tint/60' : k === 'toward' ? 'bg-sage-tint/70' : 'bg-washi';
+        const inactiveBorder = k === 'away' ? 'border-amberwarm-border' : k === 'toward' ? 'border-sage-light' : 'border-borderline';
+        card.className = isActive
+          ? `text-left rounded-2xl border-2 p-3 min-h-[112px] sm:min-h-[126px] transition flex flex-col justify-between ${baseBg} border-sage ring-2 ring-sage-tint shadow-xs`
+          : `text-left rounded-2xl border-2 p-3 min-h-[112px] sm:min-h-[126px] transition flex flex-col justify-between ${baseBg} ${inactiveBorder} hover:border-sage/60`;
+      });
+
+      document.getElementById('mx-editor-step').textContent = meta.step;
+      document.getElementById('mx-editor-title').textContent = meta.title;
+      document.getElementById('mx-editor-hint').textContent = meta.hint;
+
+      const ta = document.getElementById('mx-editor-textarea');
+      ta.placeholder = meta.placeholder;
+      ta.value = matrixValues[key] || '';
+
+      document.getElementById('mx-editor-chips').innerHTML = meta.chips.map((c) => `
+        <button type="button" onclick="appendMatrixChip('${c}')"
+          class="px-2.5 py-1 rounded-lg text-xs font-medium bg-card border border-borderline text-subink hover:border-sage hover:text-sage-dark transition">
+          ＋${c}
+        </button>
+      `).join('');
+
+      const idx = MATRIX_ORDER.indexOf(key);
+      document.getElementById('mx-prev-btn').disabled = idx === 0;
+      document.getElementById('mx-next-btn').disabled = idx === MATRIX_ORDER.length - 1;
+    }
+
+    function appendMatrixChip(text) {
+      const current = (matrixValues[activeMatrixKey] || '').trim();
+      const nextVal = !current ? text : current.includes(text) ? current : `${current}、${text}`;
+      document.getElementById('mx-editor-textarea').value = nextVal;
+      handleMatrixInput(nextVal);
+    }
+
+    function handleMatrixInput(val) {
+      matrixValues[activeMatrixKey] = val;
+      updateMatrixPreviews();
+    }
+
+    function updateMatrixPreviews() {
+      MATRIX_ORDER.forEach((k) => {
+        const el = document.getElementById(`mx-preview-${k}`);
+        const v = (matrixValues[k] || '').trim();
+        el.textContent = v || 'タップして書く';
+        el.className = v
+          ? 'text-[11px] text-ink font-medium line-clamp-3 mt-1.5 leading-snug'
+          : 'text-[11px] text-subink/70 line-clamp-3 mt-1.5 leading-snug';
+      });
+    }
+
+    function stepMatrix(delta) {
+      const idx = MATRIX_ORDER.indexOf(activeMatrixKey);
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < MATRIX_ORDER.length) {
+        selectMatrixQuadrant(MATRIX_ORDER[nextIdx]);
+      }
+    }
+
+    function fillMatrixExample() {
+      matrixValues = {
+        values: '自分のペースを大事にしながら、誠実に学び続けたい',
+        unwanted: '失敗したらどうしようという焦り、人にどう見られるかの不安',
+        away: '不安をごまかすためにスマホをダラダラ見る、課題を先延ばしにする',
+        toward: '5分だけタイマーをかけて机に向かう、温かい飲み物を飲んで深呼吸する',
+      };
+      updateMatrixPreviews();
+      selectMatrixQuadrant(activeMatrixKey);
+      showToast('記入例をセットしました');
+    }
+
+    function resetMatrixForm() {
+      matrixValues = { values: '', unwanted: '', away: '', toward: '' };
+      updateMatrixPreviews();
+      selectMatrixQuadrant('values');
+      document.getElementById('matrix-feedback').classList.add('hidden');
+    }
+
+    function saveMatrixRecord() {
+      const hasAny = MATRIX_ORDER.some((k) => (matrixValues[k] || '').trim());
+      if (!hasAny) {
+        showToast('いずれかの象限を入力してから保存してください');
+        return;
+      }
+      const data = {
+        values: matrixValues.values.trim(),
+        unwanted: matrixValues.unwanted.trim(),
+        away: matrixValues.away.trim(),
+        toward: matrixValues.toward.trim(),
+      };
+      const nowIso = new Date().toISOString();
+      const records = getRecords();
+      records.unshift({
+        id: 'mx_' + Date.now(),
+        type: 'MATRIX',
+        createdAt: nowIso,
+        data,
+      });
+      setRecords(records);
+
+      pushWeatherLog({
+        timestamp: nowIso,
+        type: 'matrix',
+        category: classifyCategory(`${data.unwanted} ${data.away}`),
+      });
+      if (data.toward) registerOneMmAction(data.toward, 'MATRIX');
+
+      renderRecordsTabAll();
+
+      const stepMsg = data.toward ? `まずは「${data.toward}」を1ミリだけ試してみましょう。` : '今の自分のバランスを真ん中から俯瞰できましたね。';
+      document.getElementById('matrix-feedback-text').textContent = `4つの位置関係が見えると、避ける行動に気づきやすくなります。${stepMsg}`;
+      document.getElementById('matrix-feedback').classList.remove('hidden');
+      showToast('記録を保存しました');
+    }
+
+    // =========================================================================
+    // タブ4：こころ天気（自動観測＋1タップ体感調整）
+    // =========================================================================
+    function toggleWeatherPicker() {
+      const panel = document.getElementById('weather-picker-panel');
+      panel.classList.toggle('hidden');
+    }
+
+    function computeWeatherObservation() {
+      const logs = getWeatherLogs();
+      const actions = getActions();
+      const cutoff7 = Date.now() - 7 * 24 * 60 * 60 * 1000;
+      const recentLogs = logs.filter((l) => new Date(l.timestamp).getTime() >= cutoff7);
+      const recentActions = actions.filter((a) => new Date(a.updatedAt || a.createdAt).getTime() >= cutoff7);
+
+      const leafCount7 = recentLogs.filter((l) => l.type === 'leaf').length;
+      const repeatedCount7 = recentLogs.filter((l) => l.repeated).length;
+      const movedActions7 = recentActions.filter((a) => a.status === 'moved' || a.status === 'adjusted').length;
+
+      // 時間帯集計
+      const slots = { morning: 0, day: 0, evening: 0, night: 0 };
+      recentLogs.forEach((l) => {
+        const h = new Date(l.timestamp).getHours();
+        if (h >= 22 || h < 5) slots.night += 1;
+        else if (h < 11) slots.morning += 1;
+        else if (h < 17) slots.day += 1;
+        else slots.evening += 1;
+      });
+
+      // 向き先集計（checkin以外）
+      const catCounts = { self: 0, others: 0, society: 0, vague: 0 };
+      recentLogs.forEach((l) => {
+        if (l.type === 'checkin' || l.type === 'action') return;
+        const c = CATEGORY_META[l.category] ? l.category : 'vague';
+        catCounts[c] += 1;
+      });
+      const catTotal = catCounts.self + catCounts.others + catCounts.society + catCounts.vague;
+
+      // 感情強度の平均・最大 & 上位感情
+      const intensities = recentLogs.filter((l) => typeof l.maxIntensity === 'number').map((l) => l.maxIntensity);
+      const avgIntensity = intensities.length > 0 ? intensities.reduce((a, b) => a + b, 0) / intensities.length : null;
+      const emoFreq = {};
+      recentLogs.forEach((l) => {
+        (l.emotions || []).forEach((em) => { emoFreq[em] = (emoFreq[em] || 0) + 1; });
+      });
+      const topEmotions = Object.entries(emoFreq).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => k);
+
+      // 自動天気判定
+      let autoKey = 'usugumori';
+      if (recentLogs.length <= 1 && movedActions7 === 0) {
+        autoKey = 'asamoya';
+      } else if ((avgIntensity !== null && avgIntensity >= 72) || (slots.night >= 3 && slots.night >= recentLogs.length * 0.45)) {
+        autoKey = 'ame';
+      } else if (leafCount7 >= 5 || repeatedCount7 >= 2) {
+        autoKey = 'kaze';
+      } else if (movedActions7 >= 1 && (avgIntensity === null || avgIntensity <= 55)) {
+        autoKey = 'komorebi';
+      } else {
+        autoKey = 'usugumori';
+      }
+
+      // メモ箇条書きの自動組み立て（淡々としたメモ風）
+      const bullets = [];
+      if (recentLogs.length === 0) {
+        bullets.push('ここ7日間の記録はまだこれから');
+        bullets.push('葉っぱワークやモヤモヤ分解を使うと、時間帯や向き先が静かに見えてきます');
+      } else {
+        // 1. 時間帯リズム
+        const maxSlot = Object.entries(slots).sort((a, b) => b[1] - a[1])[0];
+        if (maxSlot && maxSlot[1] > 0) {
+          const slotTexts = {
+            night: '22時以降〜深夜に考えが浮かびやすいリズム',
+            evening: '夕方〜夜の時間帯にモヤモヤが出やすいリズム',
+            morning: '朝の時間帯に気持ちを整えようとしているリズム',
+            day: '日中のすきま時間に向き合えているリズム',
+          };
+          bullets.push(slotTexts[maxSlot[0]]);
+        }
+
+        // 2. 向き先
+        if (catTotal > 0) {
+          const topCat = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0];
+          if (topCat[0] === 'vague') {
+            bullets.push('言葉にしきれない「なんとなく」のモヤモヤが多め');
+          } else {
+            bullets.push(`「${CATEGORY_META[topCat[0]].label}」にエネルギーを使う場面が多め`);
+          }
+        }
+
+        // 3. 感情や見送り・行動の事実
+        const factParts = [];
+        if (leafCount7 > 0) factParts.push(`葉っぱを${leafCount7}枚見送った記録`);
+        if (movedActions7 > 0) factParts.push(`1ミリの行動・調整が${movedActions7}回`);
+        if (topEmotions.length > 0) factParts.push(`よく顔を出した感情：${topEmotions.join('・')}`);
+        if (factParts.length > 0) {
+          bullets.push(factParts.join(' ／ '));
+        }
+      }
+
+      return { autoKey, bullets, catCounts, catTotal, recentLogsCount: recentLogs.length };
+    }
+
+    function renderWeatherCard() {
+      const obs = computeWeatherObservation();
+      const manualKey = getManualWeather();
+      const activeKey = manualKey || obs.autoKey;
+      const meta = WEATHER_META[activeKey];
+
+      document.getElementById('weather-icon-wrap').innerHTML = meta.svg;
+      document.getElementById('weather-title').textContent = meta.name;
+
+      const modeLabel = document.getElementById('weather-mode-label');
+      const subTag = document.getElementById('weather-sub-tag');
+      const resetBtn = document.getElementById('weather-reset-auto-btn');
+
+      if (manualKey) {
+        modeLabel.textContent = '今日の体感';
+        modeLabel.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amberwarm-tint text-amberwarm-dark border border-amberwarm-border';
+        subTag.textContent = '1タップで調整中（翌日に自動へ戻ります）';
+        resetBtn.classList.remove('hidden');
+      } else {
+        modeLabel.textContent = '最近のこころ天気';
+        modeLabel.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-sage-tint text-sage-dark border border-sage-light';
+        subTag.textContent = '直近7日間のながれから自動観測';
+        resetBtn.classList.add('hidden');
+      }
+
+      // 1タップ選択ピッカー描画
+      document.getElementById('weather-picker-grid').innerHTML = WEATHER_LIST.map((k) => {
+        const w = WEATHER_META[k];
+        const isCurrent = k === activeKey;
+        return `
+          <button type="button" onclick="setManualWeather('${k}')"
+            class="flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl border transition ${isCurrent ? 'bg-card border-sage ring-2 ring-sage-tint' : 'bg-card/70 border-borderline hover:border-sage/60'}">
+            ${w.smallSvg}
+            <span class="text-[10px] font-semibold ${isCurrent ? 'text-sage-dark' : 'text-subink'}">${w.short}</span>
+          </button>
+        `;
+      }).join('');
+
+      // メモ箇条書き
+      document.getElementById('weather-memo-bullets').innerHTML = obs.bullets
+        .map((b) => `<li class="flex items-start gap-2"><span class="text-sage mt-0.5">・</span><span>${escapeHtml(b)}</span></li>`)
+        .join('');
+
+      // 向き先の淡い帯グラフ
+      const dirWrap = document.getElementById('weather-direction-wrap');
+      if (obs.catTotal > 0) {
+        dirWrap.classList.remove('hidden');
+        document.getElementById('weather-direction-total').textContent = `${obs.catTotal}件の記録`;
+        const keys = ['self', 'others', 'society', 'vague'];
+        document.getElementById('weather-direction-bar').innerHTML = keys
+          .filter((k) => obs.catCounts[k] > 0)
+          .map((k) => {
+            const pct = (obs.catCounts[k] / obs.catTotal) * 100;
+            return `<div style="width:${pct.toFixed(1)}%; background:${CATEGORY_META[k].color};" title="${CATEGORY_META[k].label}"></div>`;
+          }).join('');
+        document.getElementById('weather-direction-legend').innerHTML = keys
+          .filter((k) => obs.catCounts[k] > 0)
+          .map((k) => {
+            const pct = Math.round((obs.catCounts[k] / obs.catTotal) * 100);
+            return `<span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:${CATEGORY_META[k].color};"></span>${CATEGORY_META[k].label} ${pct}%</span>`;
+          }).join('');
+      } else {
+        dirWrap.classList.add('hidden');
+      }
+
+      // 日替わりで選ばれるやさしい結びのひとこと
+      const daySeed = new Date().getDate() + obs.recentLogsCount;
+      const closing = meta.closings[daySeed % meta.closings.length];
+      document.getElementById('weather-closing-text').textContent = closing;
+    }
+
+    // =========================================================================
+    // タブ4：1ミリの行動 振り返り＆サイズ調整ループ
+    // =========================================================================
+    function renderActionsList() {
+      const actions = getActions();
+      const container = document.getElementById('actions-list');
+      const moreWrap = document.getElementById('actions-more-wrap');
+      const moreBtn = document.getElementById('actions-more-btn');
+
+      if (actions.length === 0) {
+        container.innerHTML = `
+          <div class="bg-washi rounded-2xl border border-dashed border-borderline p-4 text-center space-y-1">
+            <p class="text-xs font-semibold text-ink">まだ置かれた「1ミリの行動」はありません</p>
+            <p class="text-[11px] text-subink">ワークで書いた小さな一歩がここに並び、タップでサイズ調整や次の一ミリへ繋げられます。</p>
+          </div>
+        `;
+        moreWrap.classList.add('hidden');
+        return;
+      }
+
+      const limit = showAllActions ? actions.length : 5;
+      const visible = actions.slice(0, limit);
+
+      const statusMeta = {
+        active: { label: 'これから', cls: 'bg-amberwarm-tint text-amberwarm-dark border-amberwarm-border' },
+        moved: { label: '動けた', cls: 'bg-sage-tint text-sage-dark border-sage-light' },
+        adjusted: { label: '調整した', cls: 'bg-[#F3EFE6] text-[#7D6547] border-[#E4DAC7]' },
+        shelved: { label: '棚に置いた', cls: 'bg-mist-tint text-mist-dark border-mist-border' },
+      };
+
+      container.innerHTML = visible.map((act) => {
+        const st = statusMeta[act.status] || statusMeta.active;
+        const wasResized = act.originalText && act.originalText !== act.text;
+        return `
+          <button type="button" onclick="openActionReviewSheet('${act.id}')"
+            class="w-full text-left bg-washi/85 hover:bg-sage-tint/40 rounded-2xl border border-borderline hover:border-sage-light p-3.5 transition space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${st.cls}">${st.label}</span>
+                ${act.feeling ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-card text-subink border border-borderline">${escapeHtml(act.feeling)}</span>` : ''}
+              </div>
+              <span class="text-[10px] text-subink shrink-0">ふりかえる ›</span>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-ink leading-snug">${escapeHtml(act.text)}</p>
+            ${wasResized ? `<p class="text-[11px] text-subink">もとの一歩「${escapeHtml(act.originalText)}」から自分サイズに調整</p>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      if (actions.length > 5) {
+        moreWrap.classList.remove('hidden');
+        moreBtn.textContent = showAllActions ? '表示をたたむ' : `過去の行動をすべて見る（あと${actions.length - 5}件）`;
+      } else {
+        moreWrap.classList.add('hidden');
+      }
+    }
+
+    function toggleShowAllActions() {
+      showAllActions = !showAllActions;
+      renderActionsList();
+    }
+
+    function openAddActionSheet() {
+      document.getElementById('add-action-sheet').classList.remove('hidden');
+      const input = document.getElementById('direct-action-input');
+      input.value = '';
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closeAddActionSheet() {
+      document.getElementById('add-action-sheet').classList.add('hidden');
+    }
+
+    function submitDirectAction() {
+      const val = document.getElementById('direct-action-input').value.trim();
+      if (!val) {
+        showToast('小さな一歩を1行書いてみてください');
+        return;
+      }
+      registerOneMmAction(val, 'MANUAL');
+      closeAddActionSheet();
+      renderActionsList();
+      showToast('1ミリの行動を置いておきました');
+    }
+
+    function openActionReviewSheet(actionId) {
+      const act = getActions().find((a) => a.id === actionId);
+      if (!act) return;
+      reviewingActionId = actionId;
+      reviewOutcome = null;
+      reviewFeeling = act.feeling || '';
+      adjustMode = 'smaller';
+
+      document.getElementById('review-action-title').textContent = act.text;
+      document.getElementById('review-step2-wrap').classList.add('hidden');
+      document.getElementById('review-next-step-input').value = '';
+      document.getElementById('review-adjust-input').value = '';
+      document.getElementById('review-rest-smaller-input').value = '';
+
+      ['moved', 'heavy', 'rest'].forEach((k) => {
+        const btn = document.getElementById(`rev-choice-${k}`);
+        btn.className = 'text-left px-3.5 py-3 rounded-2xl border border-borderline bg-washi hover:border-sage transition';
+      });
+
+      renderReviewFeelingChips();
+      document.getElementById('action-review-sheet').classList.remove('hidden');
+    }
+
+    function closeActionReviewSheet() {
+      document.getElementById('action-review-sheet').classList.add('hidden');
+      reviewingActionId = null;
+    }
+
+    function renderReviewFeelingChips() {
+      document.getElementById('review-feeling-chips').innerHTML = FEELING_CHIPS.map((label) => {
+        const active = reviewFeeling === label;
+        return `
+          <button type="button" onclick="toggleReviewFeeling('${label}')"
+            class="px-3 py-1.5 rounded-full text-xs font-medium border transition ${active ? 'bg-sage-tint text-sage-dark border-sage font-bold' : 'bg-washi text-subink border-borderline hover:border-sage/60'}">
+            ${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleReviewFeeling(label) {
+      reviewFeeling = reviewFeeling === label ? '' : label;
+      renderReviewFeelingChips();
+    }
+
+    function selectReviewOutcome(outcome) {
+      reviewOutcome = outcome;
+      ['moved', 'heavy', 'rest'].forEach((k) => {
+        const btn = document.getElementById(`rev-choice-${k}`);
+        const active = k === outcome;
+        btn.className = active
+          ? 'text-left px-3.5 py-3 rounded-2xl border-2 border-sage bg-sage-tint/60 transition'
+          : 'text-left px-3.5 py-3 rounded-2xl border border-borderline bg-washi hover:border-sage/50 transition';
+      });
+
+      document.getElementById('review-step2-wrap').classList.remove('hidden');
+      document.getElementById('review-detail-moved').classList.toggle('hidden', outcome !== 'moved');
+      document.getElementById('review-detail-heavy').classList.toggle('hidden', outcome !== 'heavy');
+      document.getElementById('review-detail-rest').classList.toggle('hidden', outcome !== 'rest');
+      if (outcome === 'heavy') setAdjustMode('smaller');
+    }
+
+    function setAdjustMode(mode) {
+      adjustMode = mode;
+      const sm = document.getElementById('adjust-mode-smaller');
+      const tm = document.getElementById('adjust-mode-timing');
+      const lbl = document.getElementById('review-adjust-label');
+      const inp = document.getElementById('review-adjust-input');
+      if (mode === 'smaller') {
+        sm.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amberwarm-tint text-amberwarm-dark border border-amberwarm-border';
+        tm.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-washi text-subink border border-borderline';
+        lbl.textContent = '今の自分に合わせて小さく書き直す（0.5ミリ）';
+        inp.placeholder = '例：資料を開くだけにする、1分だけにする';
+      } else {
+        tm.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amberwarm-tint text-amberwarm-dark border border-amberwarm-border';
+        sm.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-washi text-subink border border-borderline';
+        lbl.textContent = 'やりやすい時間帯や方法に変えてみる';
+        inp.placeholder = '例：朝ではなく夜に5分だけ、飲み物を用意してからやる';
+      }
+    }
+
+    function confirmActionMoved(withNextStep) {
+      const list = getActions();
+      const target = list.find((a) => a.id === reviewingActionId);
+      if (!target) return;
+      target.status = 'moved';
+      target.feeling = reviewFeeling;
+      target.updatedAt = new Date().toISOString();
+      setActions(list);
+
+      pushWeatherLog({ type: 'action', category: 'self' });
+
+      if (withNextStep) {
+        const nextText = document.getElementById('review-next-step-input').value.trim();
+        if (nextText) registerOneMmAction(nextText, 'NEXT_STEP');
+      }
+      closeActionReviewSheet();
+      renderRecordsTabAll();
+      showToast(withNextStep ? '次の一ミリを置いて保存しました' : '少し動けた記録を残しました');
+    }
+
+    function confirmActionAdjusted() {
+      const newText = document.getElementById('review-adjust-input').value.trim();
+      if (!newText) {
+        showToast('調整後の小さな一歩を1行書いてみてください');
+        return;
+      }
+      const list = getActions();
+      const target = list.find((a) => a.id === reviewingActionId);
+      if (!target) return;
+      if (!target.originalText) target.originalText = target.text;
+      target.text = newText;
+      target.status = 'adjusted';
+      target.feeling = reviewFeeling;
+      target.adjustLabel = adjustMode;
+      target.updatedAt = new Date().toISOString();
+      setActions(list);
+
+      pushWeatherLog({ type: 'action', category: 'self' });
+      closeActionReviewSheet();
+      renderRecordsTabAll();
+      showToast('今の自分サイズに調整できました');
+    }
+
+    function confirmActionShelved() {
+      const list = getActions();
+      const target = list.find((a) => a.id === reviewingActionId);
+      if (!target) return;
+      target.status = 'shelved';
+      target.feeling = reviewFeeling;
+      target.updatedAt = new Date().toISOString();
+      setActions(list);
+
+      closeActionReviewSheet();
+      renderRecordsTabAll();
+      showToast('いったん棚に置いておきました');
+    }
+
+    function confirmActionRestAdjusted() {
+      const smaller = document.getElementById('review-rest-smaller-input').value.trim();
+      if (!smaller) {
+        showToast('小さくした行動を1行書くか、「いったん棚に置く」を選べます');
+        return;
+      }
+      const list = getActions();
+      const target = list.find((a) => a.id === reviewingActionId);
+      if (!target) return;
+      if (!target.originalText) target.originalText = target.text;
+      target.text = smaller;
+      target.status = 'adjusted';
+      target.feeling = reviewFeeling;
+      target.updatedAt = new Date().toISOString();
+      setActions(list);
+
+      closeActionReviewSheet();
+      renderRecordsTabAll();
+      showToast('負担の少ないサイズに調整しました');
+    }
+
+    // =========================================================================
+    // タブ4：記録一覧＆相談機能（既存互換＋直近折りたたみ）
+    // =========================================================================
+    function renderRecordsTabAll() {
+      renderWeatherCard();
+      renderActionsList();
+      renderRecords();
+    }
+
+    function formatRecordAsPlainText(rec) {
+      const lines = [
+        '【こころの整理ノート｜記録共有】',
+        `記録日時：${formatDate(rec.createdAt)}`,
+      ];
+      if (rec.type === 'CBT') {
+        const d = rec.data;
+        lines.push('ワーク：モヤモヤ分解（CBT 5領域）');
+        if (d.event) lines.push(`■ 出来事：${d.event}`);
+        if (d.emotions && d.emotions.length > 0) {
+          lines.push(`■ 感情：${d.emotions.map((e) => `${e.name}(${e.intensity}%)`).join(' / ')}`);
+        }
+        if (d.thought) lines.push(`■ 思考：${d.thought}`);
+        if (d.body) lines.push(`■ 体の反応：${d.body}`);
+        if (d.behavior) lines.push(`■ 取った行動：${d.behavior}`);
+        if (d.perspective) lines.push(`■ 別の視点：${d.perspective}`);
+        if (d.oneMm) lines.push(`■ 今日の1ミリの行動：${d.oneMm}`);
+      } else if (rec.type === 'LEAF') {
+        const d = rec.data;
+        lines.push('ワーク：葉っぱワーク（ACT 脱フュージョン）');
+        if (d.leafCount) lines.push(`■ 見送った葉っぱ：${d.leafCount}枚`);
+        if (d.thoughts && d.thoughts.length > 0) {
+          lines.push(`■ 見送った思考：${d.thoughts.join(' / ')}`);
+        }
+        if (d.reflection) lines.push(`■ 変化・今の感覚：${d.reflection}`);
+        if (d.oneMm) lines.push(`■ 今日の1ミリの行動：${d.oneMm}`);
+      } else {
+        const d = rec.data;
+        lines.push('ワーク：今の自分マップ（ACTマトリックス）');
+        if (d.values) lines.push(`■ Step1 大切にしたい価値：${d.values}`);
+        if (d.unwanted) lines.push(`■ Step2 つらい感情・思考：${d.unwanted}`);
+        if (d.away) lines.push(`■ Step3 避けるための行動：${d.away}`);
+        if (d.toward) lines.push(`■ Step4 近づく1ミリの行動：${d.toward}`);
+      }
+      return lines.join('\n');
+    }
+
+    function selectForConsult(id) {
+      selectedConsultRecordId = selectedConsultRecordId === id ? null : id;
+      renderRecords();
+      if (selectedConsultRecordId) {
+        showToast('この記録を相談用に選択しました');
+      }
+    }
+
+    function copySingleRecord(id) {
+      const rec = getRecords().find((r) => r.id === id);
+      if (!rec) return;
+      const ok = copyTextToClipboard(formatRecordAsPlainText(rec));
+      showToast(ok ? '記録をテキストコピーしました' : 'コピーに失敗しました');
+    }
+
+    function copyAndOpenConsultForm() {
+      const records = getRecords();
+      let target = null;
+      if (records.length > 0) {
+        target = records.find((r) => r.id === selectedConsultRecordId) || records[0];
+      }
+      if (target) {
+        copyTextToClipboard(formatRecordAsPlainText(target));
+        showToast('記録をコピーしました！フォームに貼り付けて送信できます');
+      } else {
+        showToast('相談フォームを開きます');
+      }
+      window.open(GOOGLE_FORM_URL, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyShareUrl() {
+      const ok = copyTextToClipboard(SHARE_URL);
+      showToast(ok ? 'URLをコピーしました' : 'コピーに失敗しました');
+    }
+
+    function requestDelete(id) {
+      pendingDeleteId = id;
+      renderRecords();
+    }
+
+    function cancelDelete() {
+      pendingDeleteId = null;
+      renderRecords();
+    }
+
+    function confirmDelete(id) {
+      const updated = getRecords().filter((r) => r.id !== id);
+      if (selectedConsultRecordId === id) selectedConsultRecordId = null;
+      setRecords(updated);
+      pendingDeleteId = null;
+      renderRecords();
+      showToast('記録を削除しました');
+    }
+
+    function toggleShowAllRecords() {
+      showAllRecords = !showAllRecords;
+      renderRecords();
+    }
+
+    function renderRecords() {
+      const records = getRecords();
+      document.getElementById('header-badge-count').textContent = records.length;
+      document.getElementById('tab-badge-count').textContent = records.length;
+
+      const infoEl = document.getElementById('selected-consult-info');
+      const selectedRec = records.find((r) => r.id === selectedConsultRecordId);
+      if (selectedRec) {
+        infoEl.innerHTML = `<span class="font-bold text-sage-dark">選択中の記録：${formatDate(selectedRec.createdAt)} の記録をコピーしてフォームを開きます</span>`;
+      } else if (records.length > 0) {
+        infoEl.textContent = `※ 下の一覧から記録を選ぶこともできます（現在は最新の記録「${formatDate(records[0].createdAt)}」がコピー対象です）。`;
+      } else {
+        infoEl.textContent = '※ まだ記録がなくても、そのまま相談フォームを開いて直接入力できます。';
+      }
+
+      const container = document.getElementById('records-list');
+      const moreWrap = document.getElementById('records-more-wrap');
+      const moreBtn = document.getElementById('records-more-btn');
+      const rangeNote = document.getElementById('records-range-note');
+
+      if (records.length === 0) {
+        rangeNote.textContent = '';
+        moreWrap.classList.add('hidden');
+        container.innerHTML = `
+          <div class="bg-card rounded-3xl border border-borderline p-8 text-center space-y-1.5">
+            <p class="text-sm font-bold text-ink">まだ保存された記録はありません</p>
+            <p class="text-xs text-subink">ワークを書いて「記録を保存する」を押すと、ここに一覧で残ります。</p>
+          </div>
+        `;
+        return;
+      }
+
+      // 直近10件を標準表示（それ以前は折りたたみ）
+      const defaultLimit = 10;
+      const visibleRecords = showAllRecords ? records : records.slice(0, defaultLimit);
+      rangeNote.textContent = records.length > defaultLimit && !showAllRecords
+        ? `最新${defaultLimit}件を表示中`
+        : `全${records.length}件`;
+
+      container.innerHTML = visibleRecords.map((rec) => {
+        let badge = '';
+        let badgeClass = '';
+        let bodyHtml = '';
+        let oneMmText = '';
+
+        if (rec.type === 'CBT') {
+          badge = 'モヤモヤ分解';
+          badgeClass = 'bg-sage-tint text-sage-dark border-sage-light';
+          const d = rec.data;
+          oneMmText = d.oneMm || '';
+          const emotionsHtml = (d.emotions && d.emotions.length > 0)
+            ? `<div class="space-y-1.5">${d.emotions.map((e) => `
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="w-20 shrink-0 font-semibold text-ink truncate">${escapeHtml(e.name)}</span>
+                  <div class="flex-1 h-2 bg-washi rounded-full overflow-hidden border border-borderline">
+                    <div class="h-full bg-sage rounded-full" style="width:${Math.min(100, Math.max(0, Number(e.intensity) || 0))}%"></div>
+                  </div>
+                  <span class="w-9 text-right text-[11px] font-bold text-sage-dark">${e.intensity}%</span>
+                </div>
+              `).join('')}</div>`
+            : '';
+
+          bodyHtml = `
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              ${d.event ? `<p><span class="text-[11px] font-bold text-subink block">出来事</span>${escapeHtml(d.event)}</p>` : ''}
+              ${emotionsHtml}
+              ${d.thought ? `<p class="bg-washi rounded-xl p-2.5 border border-borderline"><span class="text-[11px] font-bold text-sage-dark block">思考</span>${escapeHtml(d.thought)}</p>` : ''}
+              ${(d.body || d.behavior) ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${d.body ? `<p class="bg-washi rounded-xl p-2.5 border border-borderline"><span class="text-[11px] font-bold text-rose-700 block">体の反応</span>${escapeHtml(d.body)}</p>` : ''}
+                ${d.behavior ? `<p class="bg-washi rounded-xl p-2.5 border border-borderline"><span class="text-[11px] font-bold text-subink block">取った行動</span>${escapeHtml(d.behavior)}</p>` : ''}
+              </div>` : ''}
+              ${d.perspective ? `<p class="bg-sage-tint/50 rounded-xl p-2.5 border border-sage-light"><span class="text-[11px] font-bold text-sage-dark block">別の視点</span>${escapeHtml(d.perspective)}</p>` : ''}
+            </div>
+          `;
+        } else if (rec.type === 'LEAF') {
+          badge = '葉っぱワーク';
+          badgeClass = 'bg-[#E3F2F1] text-sage-dark border-[#B9D8D6]';
+          const d = rec.data;
+          oneMmText = d.oneMm || '';
+          const countPill = d.leafCount
+            ? `<p class="text-xs text-sage-dark font-semibold">川へ見送った葉っぱ：${d.leafCount}枚</p>`
+            : '';
+          const chips = (d.thoughts && d.thoughts.length > 0)
+            ? `<div class="flex flex-wrap gap-1.5">${d.thoughts.map((t) => `<span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-sage-tint text-sage-dark border border-sage-light">${escapeHtml(t)}</span>`).join('')}</div>`
+            : '';
+          bodyHtml = `
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              ${countPill}
+              ${chips}
+              ${d.reflection ? `<p class="bg-washi rounded-xl p-2.5 border border-borderline"><span class="text-[11px] font-bold text-subink block">変化・今の感覚</span>${escapeHtml(d.reflection)}</p>` : ''}
+            </div>
+          `;
+        } else {
+          badge = '今の自分マップ';
+          badgeClass = 'bg-amberwarm-tint text-amberwarm-dark border-amberwarm-border';
+          const d = rec.data;
+          oneMmText = d.toward || '';
+          bodyHtml = `
+            <div class="matrix-grid-2x2 text-[11px] sm:text-xs">
+              <div class="bg-amberwarm-tint/50 rounded-xl p-2.5 border border-amberwarm-border"><span class="font-bold text-amberwarm-dark block">避ける行動</span>${escapeHtml(d.away || '—')}</div>
+              <div class="bg-sage-tint/60 rounded-xl p-2.5 border border-sage-light"><span class="font-bold text-sage-dark block">近づく行動</span>${escapeHtml(d.toward || '—')}</div>
+              <div class="bg-washi rounded-xl p-2.5 border border-borderline"><span class="font-bold text-subink block">つらい感情・思考</span>${escapeHtml(d.unwanted || '—')}</div>
+              <div class="bg-washi rounded-xl p-2.5 border border-borderline"><span class="font-bold text-sage-dark block">大切な価値</span>${escapeHtml(d.values || '—')}</div>
+            </div>
+          `;
+        }
+
+        const oneMmHtml = oneMmText
+          ? `<div class="bg-amberwarm-tint rounded-xl px-3 py-2 border border-amberwarm-border text-xs"><span class="font-bold text-amberwarm-dark">1ミリの行動：</span><span class="text-ink font-semibold">${escapeHtml(oneMmText)}</span></div>`
+          : '';
+
+        const isSelected = selectedConsultRecordId === rec.id;
+        const isDeleting = pendingDeleteId === rec.id;
+        const deleteUi = isDeleting
+          ? `<div class="flex items-center gap-1.5">
+               <button type="button" onclick="confirmDelete('${rec.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white">削除する</button>
+               <button type="button" onclick="cancelDelete()" class="px-2 py-1 rounded-lg text-xs text-subink hover:bg-slate-100">やめる</button>
+             </div>`
+          : `<button type="button" onclick="requestDelete('${rec.id}')" class="px-2 py-1 rounded-lg text-xs text-subink hover:text-rose-600 hover:bg-rose-50 transition">削除</button>`;
+
+        return `
+          <article class="bg-card rounded-3xl border ${isSelected ? 'border-sage ring-2 ring-sage-tint' : 'border-borderline'} p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-borderline">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}">${badge}</span>
+                <time class="text-[11px] text-subink">${formatDate(rec.createdAt)}</time>
+              </div>
+              ${deleteUi}
+            </div>
+
+            ${bodyHtml}
+            ${oneMmHtml}
+
+            <div class="pt-2.5 border-t border-borderline flex flex-wrap items-center justify-end gap-2">
+              <button type="button" onclick="selectForConsult('${rec.id}')"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${isSelected ? 'bg-sage text-white border-sage' : 'bg-washi text-sage-dark border-sage-light hover:bg-sage-tint'}">
+                ${isSelected ? '✓ 相談用に選択中' : '相談用に選ぶ'}
+              </button>
+              <button type="button" onclick="copySingleRecord('${rec.id}')"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-washi hover:bg-slate-100 border border-borderline text-ink transition">
+                テキストコピー
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (records.length > defaultLimit) {
+        moreWrap.classList.remove('hidden');
+        moreBtn.textContent = showAllRecords ? '最新10件だけ表示する' : `過去の記録をすべて見る（あと${records.length - defaultLimit}件）`;
+      } else {
+        moreWrap.classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
