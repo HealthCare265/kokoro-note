@@ -12,9 +12,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kokoro-note-two.vercel.app" />
   <meta property="og:site_name" content="こころの整理ノート" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://kokoro-note-two.vercel.app/ogp.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="こころの整理ノート｜モヤモヤを整える無料セルフケアツール" />
   <meta name="twitter:description" content="頭の中のモヤモヤを書き出して客観的に見つめる無料セルフケアツール。認知行動療法・ACTベース。" />
+  <meta name="twitter:image" content="https://kokoro-note-two.vercel.app/ogp.png" />
 
   <!-- やさしい葉っぱモチーフのSVGファビコン -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%234F7B66'/%3E%3Cpath d='M32 50c-10.5-5.5-16.5-14.5-16.5-25.5C15.5 18 22.5 12.5 32 10c9.5 2.5 16.5 8 16.5 14.5C48.5 35.5 42.5 44.5 32 50z' fill='%23EBF3EE'/%3E%3Cpath d='M32 50V21' stroke='%234F7B66' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M32 34l7-6M32 40l-7-5' stroke='%234F7B66' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -134,6 +138,12 @@
       gap: 10px;
     }
   </style>
+
+  <!-- Vercel Web Analytics（Cookieレス・匿名アクセス計測） -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-sage-tint selection:text-sage-dark">
 
@@ -812,10 +822,12 @@
         公認心理師を目指して心理学を学びながら、認知行動療法（CBT）やACTの考え方をもとに「うまく言葉にできない日も、そっと開ける小さな道具」を育てています。私自身も考えすぎてしまうことがあるからこそ、専門用語をやさしい言葉と体感できるワークに噛み砕いて届けたいと思っています。「正解を教える場所」ではなく、あなたのモヤモヤをジャッジせずに一緒に整理する伴走者でありたいです。
       </p>
 
-      <div class="pt-1">
-        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink bg-washi border border-borderline px-3 py-1.5 rounded-xl">
+      <div id="operator-note-link-wrap" class="pt-1">
+        <a href="https://note.com/mental_kigi" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sage-dark bg-sage-tint/70 hover:bg-sage-tint border border-sage-light px-3 py-1.5 rounded-xl transition">
           <span>note：Kigi room｜心理学とやさしいツールづくり</span>
-        </span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
   </main>
@@ -826,7 +838,7 @@
   <footer class="bg-card border-t border-borderline mt-6">
     <div class="max-w-[760px] mx-auto px-4 py-7 space-y-4 text-xs text-subink leading-relaxed">
       <p>
-        本ツールは医療行為・診断・治療を目的としたものではなく、日々の思考整理・セルフケアのサポートを目的としています。入力した記録はお使いの端末内（ブラウザ）にのみ保存され、送信しない限り外部へ送られることはありません。
+        本ツールは医療行為・診断・治療を目的としたものではなく、日々の思考整理・セルフケアのサポートを目的としています。入力した記録はお使いの端末内（ブラウザ）にのみ保存され、送信しない限り外部へ送られることはありません。なお、ツールの改善と利用状況の把握のため、個人や入力内容を特定しないCookieレスの匿名アクセス解析（Vercel Web Analytics）のみ利用しています。
       </p>
       <div class="bg-washi rounded-2xl border border-borderline p-4 space-y-1.5">
         <p class="font-bold text-ink">つらい気持ちが強く緊急性がある場合や、専門的な医療・相談が必要な場合</p>
@@ -1019,6 +1031,8 @@
     // =========================================================================
     const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSe4vJbfVf0suhahxpOl865fdm5dhZhoAjxl8DdVawn9FuQ2Sg/viewform';
     const SHARE_URL = 'https://kokoro-note-two.vercel.app';
+    // 自分のnoteプロフィールURL（例：'https://note.com/あなたのID'）を入れると、運営者カードのnoteが自動でリンクになります
+    const NOTE_URL = 'https://note.com/mental_kigi';
 
     const STORAGE_KEY = 'kokoro_note_records_v2'; // 既存ユーザーの記録をそのまま維持
     const LEAF_SESSION_KEY = 'kokoro_note_leaf_session_v1';
@@ -1220,7 +1234,23 @@
     // =========================================================================
     // 初期化
     // =========================================================================
+    function initOperatorNoteLink() {
+      const wrap = document.getElementById('operator-note-link-wrap');
+      if (!wrap) return;
+      const url = (NOTE_URL || '').trim();
+      if (/^https?:\/\//i.test(url)) {
+        wrap.innerHTML = `
+          <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sage-dark bg-sage-tint/70 hover:bg-sage-tint border border-sage-light px-3 py-1.5 rounded-xl transition">
+            <span>note：Kigi room｜心理学とやさしいツールづくり</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        `;
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      initOperatorNoteLink();
       initCbtChips();
       renderCbtEmotions();
       initLeafSession();
