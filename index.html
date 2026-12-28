@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>こころの整理ノート｜モヤモヤを整える無料セルフケアツール</title>
   <meta name="description" content="頭の中のモヤモヤを書き出して客観的に見つめる無料セルフケアツール。認知行動療法（CBT）の複数感情整理、葉っぱワーク、今の自分マップ、こころ天気の記録をブラウザ完結で使えます。" />
@@ -148,7 +149,36 @@
     }
   </style>
 
-  <!-- 記録の機密性を優先し、外部アクセス解析スクリプトは読み込まない。 -->
+  <!-- Vercel Web Analytics: 公開サイトのページ訪問のみ。ワーク記録・操作・自由入力は送信しない。 -->
+  <script>
+    (() => {
+      // 公開URLだけを集計し、プレビュー・ローカル確認は対象外にする。
+      const canonicalUrl = 'https://kokoro-note-two.vercel.app/';
+      if (location.protocol !== 'https:' || location.hostname !== 'kokoro-note-two.vercel.app') return;
+      // 利用者がブラウザでトラッキング拒否を指定している場合は読み込まない。
+      const doNotTrack = [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack];
+      if (navigator.globalPrivacyControl === true || doNotTrack.some(value => value === '1' || value === 'yes')) return;
+
+      window.va = window.va || function () {
+        (window.vaq = window.vaq || []).push(arguments);
+      };
+
+      // 送信するイベントをページビューに限定し、URLのパス・検索文字列・ハッシュを除く。
+      // 自由入力・選択感情・記録・ワーク名などはURLやイベント属性に含めない。
+      window.va('beforeSend', event => {
+        if (!event || event.type !== 'pageview') return null;
+        return { type: 'pageview', url: canonicalUrl };
+      });
+
+      // 解析サービス側の任意のユーザー識別情報も使用しない。
+      window.va('reset');
+
+      const script = document.createElement('script');
+      script.defer = true;
+      script.src = '/_vercel/insights/script.js';
+      document.head.appendChild(script);
+    })();
+  </script>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-sage-tint selection:text-sage-dark">
 
@@ -863,6 +893,9 @@
     <div class="max-w-[760px] mx-auto px-4 py-7 space-y-4 text-xs text-subink leading-relaxed">
       <p>
         本ツールは医療行為・診断・治療を目的としたものではなく、日々の思考整理・セルフケアのサポートを目的としています。入力した記録はこのブラウザのローカルストレージに保存されます。ツールから入力内容を自動送信することはありません。相談フォームへ貼り付けて送信した場合やバックアップを共有した場合は、その内容が端末外に出ます。共有端末では他の利用者から閲覧される可能性があります。サイトへのアクセス自体は配信サービスに記録される場合があります。
+      </p>
+      <p>
+        利用状況を把握するため、公開サイトではVercel Web Analyticsによるページ訪問の統計を取得します（Cookieを使用しない方式）。アクセス時刻・参照元・端末情報・地域などの統計が対象となります。ワークに入力した文章、感情の選択・強度、こころ天気、保存された記録やワーク操作は解析用データとして送信しません。計測URLには検索文字列やハッシュを含めません。ブラウザのDo Not TrackまたはGlobal Privacy Controlが有効な場合は計測スクリプトを読み込みません。<a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-sage-dark underline">アクセス解析のプライバシーについて</a>
       </p>
       <div id="support-info" class="bg-washi rounded-2xl border border-borderline p-4 space-y-1.5">
         <p class="font-bold text-ink">つらい気持ちが強く緊急性がある場合や、専門的な医療・相談が必要な場合</p>
