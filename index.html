@@ -152,6 +152,32 @@
     #home-weather-grid .weather-choice, #panel-records .weather-choice { font-size:11px; }
     input[type="text"], textarea { min-height:48px; }
     #sound-toggle[aria-pressed="true"] { background:#EBF3EE; border-color:#4F7B66; }
+    /* 影での立体感：波紋ではなく、重なりの影と押したときの沈みで手応えを出す */
+    .home-hero, main .bg-card.rounded-3xl {
+      box-shadow: 0 1px 2px rgba(46,76,62,.05), 0 10px 24px -12px rgba(46,76,62,.22), 0 24px 44px -28px rgba(46,76,62,.28);
+    }
+    .home-choice {
+      box-shadow: 0 1px 2px rgba(46,76,62,.06), 0 6px 14px -8px rgba(46,76,62,.28), inset 0 1px 0 rgba(255,255,255,.9);
+      transition: background .15s, border-color .15s, box-shadow .15s, transform .08s;
+    }
+    .home-choice:hover { box-shadow: 0 2px 3px rgba(46,76,62,.07), 0 12px 22px -12px rgba(46,76,62,.34), inset 0 1px 0 rgba(255,255,255,.9); }
+    .home-choice:active { transform: translateY(1px); box-shadow: 0 1px 2px rgba(46,76,62,.10), inset 0 2px 6px rgba(46,76,62,.10); }
+    .home-symbol { box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -6px 10px -6px rgba(46,76,62,.35), 0 3px 6px -3px rgba(46,76,62,.30); }
+    .weather-choice {
+      box-shadow: 0 1px 2px rgba(46,76,62,.06), 0 5px 12px -8px rgba(46,76,62,.30), inset 0 1px 0 rgba(255,255,255,.9);
+      transition: box-shadow .15s, transform .08s, background .15s, border-color .15s;
+    }
+    .weather-choice:active { transform: translateY(1px); box-shadow: 0 1px 2px rgba(46,76,62,.10), inset 0 2px 6px rgba(46,76,62,.12); }
+    .weather-choice[aria-pressed="true"] { box-shadow: inset 0 2px 7px rgba(46,76,62,.16), 0 2px 6px -4px rgba(46,76,62,.30); }
+    #sound-toggle { box-shadow: 0 1px 2px rgba(46,76,62,.08), 0 6px 14px -8px rgba(46,76,62,.35), inset 0 1px 0 rgba(255,255,255,.9); transition: box-shadow .15s, transform .08s, background .15s, border-color .15s; }
+    #sound-toggle:active { transform: translateY(1px); box-shadow: 0 1px 2px rgba(46,76,62,.12), inset 0 2px 6px rgba(46,76,62,.12); }
+    #cbt-emotion-chips button, #cbt-after-feeling-chips button, #leaf-recent-chips button, #mx-editor-chips button {
+      box-shadow: 0 1px 2px rgba(46,76,62,.07), 0 4px 10px -7px rgba(46,76,62,.35), inset 0 1px 0 rgba(255,255,255,.85);
+      transition: box-shadow .15s, transform .08s, background .15s, border-color .15s;
+    }
+    #cbt-emotion-chips button:active, #cbt-after-feeling-chips button:active, #leaf-recent-chips button:active, #mx-editor-chips button:active {
+      transform: translateY(1px); box-shadow: 0 1px 2px rgba(46,76,62,.10), inset 0 2px 5px rgba(46,76,62,.12);
+    }
     @media(prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
       .float-hint-anim { animation:none; transform:translateX(-50%); }
@@ -2637,27 +2663,18 @@
 
       ctx.save();
 
-      // 着水＆押し出しの波紋
+      // 着水の波紋は控えめに一重だけ。立体感は下の影で出す
       if (leaf.ripple > 0 && leaf.ripple < 1) {
-        const rAlpha = (1 - leaf.ripple) * 0.55 * leafAlpha;
-        const rx = (28 + leaf.ripple * 58) * scale;
-        const ry = (10 + leaf.ripple * 20) * scale;
+        const rAlpha = (1 - leaf.ripple) * 0.16 * leafAlpha;
+        const rx = (26 + leaf.ripple * 34) * scale;
+        const ry = (9 + leaf.ripple * 12) * scale;
         ctx.strokeStyle = leafSession.theme === 'night'
           ? `rgba(210, 232, 245, ${rAlpha})`
           : `rgba(255, 255, 255, ${rAlpha})`;
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.ellipse(x, y + 4 * scale, rx, ry, 0, 0, Math.PI * 2);
+        ctx.ellipse(x, y + 5 * scale, rx, ry, 0, 0, Math.PI * 2);
         ctx.stroke();
-        // 内側にもう一重、遅れて広がる波紋
-        const inner = Math.max(0, leaf.ripple - 0.25) / 0.75;
-        if (inner > 0) {
-          ctx.globalAlpha = (1 - inner) * 0.4 * leafAlpha;
-          ctx.beginPath();
-          ctx.ellipse(x, y + 4 * scale, (18 + inner * 42) * scale, (7 + inner * 15) * scale, 0, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.globalAlpha = 1;
-        }
       }
 
       // 葉っぱ本体
@@ -2666,13 +2683,20 @@
       ctx.scale(scale, scale);
       ctx.globalAlpha = leafAlpha;
 
-      // 水面のやわらかい影
-      ctx.fillStyle = 'rgba(20, 42, 36, 0.14)';
+      // 水面に落ちる影で、葉が浮いている立体感を出す
+      ctx.fillStyle = 'rgba(18, 40, 34, 0.20)';
       ctx.beginPath();
-      ctx.ellipse(0, 9, 34, 11, 0, 0, Math.PI * 2);
+      ctx.ellipse(2, 11, 36, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(18, 40, 34, 0.12)';
+      ctx.beginPath();
+      ctx.ellipse(3, 13, 42, 13, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // 葉のシルエット
+      // 葉のシルエット（影付き）
+      ctx.shadowColor = 'rgba(18, 40, 34, 0.35)';
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 5;
       ctx.fillStyle = leaf.leafColor;
       ctx.beginPath();
       ctx.moveTo(-38, 2);
@@ -2680,6 +2704,9 @@
       ctx.quadraticCurveTo(10, 22, -38, 2);
       ctx.closePath();
       ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
 
       // 葉脈
       ctx.strokeStyle = 'rgba(235, 245, 239, 0.8)';
@@ -3643,20 +3670,22 @@
       }
       setTimeout(() => nodes.forEach(n => { try { n.stop(); } catch (_) {} }), 700);
     }
-    function tone(from, to, dur, vol, type) {
+    function tone(from, to, dur, vol, type, attack) {
       if (!enabled || !ensureCtx()) return;
+      if (ctx.state === 'suspended') ctx.resume();
       const t = ctx.currentTime;
       const osc = ctx.createOscillator(); osc.type = type || 'sine';
       osc.frequency.setValueAtTime(from, t);
       osc.frequency.exponentialRampToValueAtTime(Math.max(to, 1), t + dur);
       const g = ctx.createGain();
       g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(vol, t + 0.015);
+      g.gain.linearRampToValueAtTime(vol, t + (attack == null ? 0.015 : attack));
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       osc.connect(g); g.connect(master); osc.start(t); osc.stop(t + dur + 0.05);
     }
     function splash(dur, vol, freq) {
       if (!enabled || !ensureCtx()) return;
+      if (ctx.state === 'suspended') ctx.resume();
       const t = ctx.currentTime;
       const src = ctx.createBufferSource(); src.buffer = noiseBuffer(1); src.playbackRate.value = 2.2;
       const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 0.8;
@@ -3672,9 +3701,9 @@
       tone(380, 155, 0.38, 0.065, 'sine');
       setTimeout(() => tone(720, 500, 0.20, 0.018, 'sine'), 90);
     }
-    function tap() { // 木の小さい音のような、落ち着いたタップ
-      tone(235, 185, 0.09, 0.028, 'triangle');
-      splash(0.05, 0.008, 900);
+    function tap() { // 木の小さい音のような、落ち着いたタップ。押した瞬間に鳴るよう立ち上がりは速く
+      tone(235, 185, 0.09, 0.05, 'triangle', 0.002);
+      splash(0.05, 0.014, 900);
     }
 
     btn.addEventListener('click', async () => {
@@ -3690,9 +3719,23 @@
       status.textContent = enabled ? '川の音を流しています。' : '音を止めました。';
     });
 
-    document.addEventListener('click', (e) => {
-      if (!enabled) return;
-      const b = e.target.closest && e.target.closest('button');
+    // タップ音は click（指を離した後）ではなく、押した瞬間（pointerdown）に鳴らす
+    const TAP_SELECTOR = 'button, summary, a[href], [role="button"], .home-choice, .weather-choice, label';
+    document.addEventListener('pointerdown', (e) => {
+      if (!e.target.closest) return;
+      const b = e.target.closest(TAP_SELECTOR);
+      if (!b) return;
+      if (!enabled) {
+        // 音をオンにするタップで、AudioContextを先に起こしておく（オン直後の音の遅れ防止）
+        if (b.id === 'sound-toggle' && ensureCtx() && ctx.state === 'suspended') ctx.resume();
+        return;
+      }
+      if (b.id !== 'sound-toggle' && !b.disabled) tap();
+    }, true);
+    // キーボード操作（Enter／Space）でも押した瞬間に鳴らす
+    document.addEventListener('keydown', (e) => {
+      if (!enabled || e.repeat || (e.key !== 'Enter' && e.key !== ' ')) return;
+      const b = e.target.closest && e.target.closest(TAP_SELECTOR);
       if (b && b.id !== 'sound-toggle' && !b.disabled) tap();
     }, true);
 
