@@ -236,10 +236,6 @@
       </button>
 
       <div class="flex items-center gap-1.5 shrink-0">
-      <button id="sound-toggle" type="button" aria-pressed="false" aria-label="音をオンにする"
-        class="text-xs font-semibold text-sage-dark bg-card hover:bg-sage-tint border border-sage-light px-3 py-2 rounded-xl transition flex items-center gap-1.5 shrink-0" style="min-height:44px">
-        <span id="sound-toggle-label">音オフ</span>
-      </button>
       <button type="button" onclick="switchTab('records')"
         class="text-xs font-semibold text-sage-dark bg-sage-tint hover:bg-sage-light/80 border border-sage-light px-3 py-2 rounded-xl transition flex items-center gap-1.5 shrink-0" style="min-height:44px">
         <span>マイ記録</span>
@@ -497,6 +493,10 @@
           <h2 class="text-base sm:text-lg font-bold text-ink">葉っぱワーク</h2>
           <p class="text-[11px] sm:text-xs text-subink mt-0.5">ACT 脱フュージョン体験（岸から川を見送る）</p>
         </div>
+        <button id="sound-toggle" type="button" aria-pressed="false" aria-label="葉っぱワークの音をオンにする"
+          class="px-3 py-2 rounded-xl text-xs font-semibold bg-card hover:bg-sage-tint text-sage-dark border border-sage-light transition flex items-center gap-1.5 shrink-0" style="min-height:44px">
+          <span id="sound-toggle-label">川の音オフ</span>
+        </button>
         <button type="button" onclick="fillLeafExample()"
           class="px-3 py-2 rounded-xl text-xs font-semibold bg-sage-tint hover:bg-sage-light/80 text-sage-dark border border-sage-light transition flex items-center gap-1.5 shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -3600,13 +3600,19 @@
   </script>
 
   <script>
-  // 音の機能：最初は無音。ユーザーがオンにしたときだけ、Web Audio APIで生成した小さな音を流す。
+  // 音の機能：葉っぱワークの中だけ。最初は無音で、ユーザーがオンにしたときだけ小さな音を流す。
   (() => {
-    let ctx = null, master = null, riverGain = null, riverNodes = [], enabled = false, dropletTimer = null;
+    let ctx = null, master = null, riverGain = null, riverNodes = [], enabled = false;
     const btn = document.getElementById('sound-toggle');
     const label = document.getElementById('sound-toggle-label');
     const status = document.getElementById('sound-status');
-    if (!btn) return;
+    const leafPanel = document.getElementById('panel-leaf');
+    const leafSheet = document.getElementById('leaf-input-sheet');
+    if (!btn || !leafPanel) return;
+    function isLeafVisible() { return !leafPanel.classList.contains('hidden'); }
+    function isInLeafWork(el) {
+      return Boolean(el && el.closest && (leafPanel.contains(el) || (leafSheet && leafSheet.contains(el))));
+    }
 
     function ensureCtx() {
       if (ctx) return true;
@@ -3649,18 +3655,8 @@
       });
       low.start(); hi.start(); nodes.push(low, hi);
       riverNodes = nodes;
-      scheduleDroplet();
-    }
-    function scheduleDroplet() {
-      clearTimeout(dropletTimer);
-      dropletTimer = setTimeout(() => {
-        if (!enabled) return;
-        if (!document.hidden) tone(980 + Math.random() * 320, 620, 0.22, 0.010, 'sine');
-        scheduleDroplet();
-      }, 2600 + Math.random() * 4200);
     }
     function stopRiver() {
-      clearTimeout(dropletTimer); dropletTimer = null;
       if (!ctx || !riverNodes.length) return;
       const nodes = riverNodes; riverNodes = [];
       if (riverGain) {
@@ -3671,7 +3667,7 @@
       setTimeout(() => nodes.forEach(n => { try { n.stop(); } catch (_) {} }), 700);
     }
     function tone(from, to, dur, vol, type, attack) {
-      if (!enabled || !ensureCtx()) return;
+      if (!enabled || !isLeafVisible() || !ensureCtx()) return;
       if (ctx.state === 'suspended') ctx.resume();
       const t = ctx.currentTime;
       const osc = ctx.createOscillator(); osc.type = type || 'sine';
@@ -3684,7 +3680,7 @@
       osc.connect(g); g.connect(master); osc.start(t); osc.stop(t + dur + 0.05);
     }
     function splash(dur, vol, freq) {
-      if (!enabled || !ensureCtx()) return;
+      if (!enabled || !isLeafVisible() || !ensureCtx()) return;
       if (ctx.state === 'suspended') ctx.resume();
       const t = ctx.currentTime;
       const src = ctx.createBufferSource(); src.buffer = noiseBuffer(1); src.playbackRate.value = 2.2;
@@ -3696,33 +3692,32 @@
       src.connect(f); f.connect(g); g.connect(master);
       src.start(t); src.stop(t + dur + 0.05);
     }
-    function plop() { // 葉っぱが水面に触れる音：小さな水しぶき＋水滴の余韻
-      splash(0.28, 0.035, 1400);
-      tone(380, 155, 0.38, 0.065, 'sine');
-      setTimeout(() => tone(720, 500, 0.20, 0.018, 'sine'), 90);
+    function plop() { // 葉っぱが水面に触れる音：低くやわらかい水の音だけ（高い音は使わない）
+      splash(0.22, 0.022, 850);
+      tone(290, 150, 0.32, 0.038, 'sine', 0.012);
     }
-    function tap() { // 木の小さい音のような、落ち着いたタップ。押した瞬間に鳴るよう立ち上がりは速く
-      tone(235, 185, 0.09, 0.05, 'triangle', 0.002);
-      splash(0.05, 0.014, 900);
+    function tap() { // 木の小さい音のような、落ち着いたタップ（葉っぱワーク内だけ）
+      tone(175, 135, 0.07, 0.024, 'sine', 0.008);
+      splash(0.04, 0.008, 620);
     }
 
     btn.addEventListener('click', async () => {
       if (!enabled) {
         if (!ensureCtx()) { status.textContent = 'このブラウザでは音を使えません。'; return; }
-        await ctx.resume(); enabled = true; startRiver(); tap();
+        await ctx.resume(); enabled = true; if (isLeafVisible()) startRiver();
       } else {
         enabled = false; stopRiver();
       }
       btn.setAttribute('aria-pressed', String(enabled));
-      btn.setAttribute('aria-label', enabled ? '音をオフにする' : '音をオンにする');
-      label.textContent = enabled ? '音オン' : '音オフ';
-      status.textContent = enabled ? '川の音を流しています。' : '音を止めました。';
+      btn.setAttribute('aria-label', enabled ? '葉っぱワークの音をオフにする' : '葉っぱワークの音をオンにする');
+      label.textContent = enabled ? '川の音オン' : '川の音オフ';
+      status.textContent = enabled ? '葉っぱワークの川の音を流しています。' : '音を止めました。';
     });
 
     // タップ音は click（指を離した後）ではなく、押した瞬間（pointerdown）に鳴らす
     const TAP_SELECTOR = 'button, summary, a[href], [role="button"], .home-choice, .weather-choice, label';
     document.addEventListener('pointerdown', (e) => {
-      if (!e.target.closest) return;
+      if (!e.target.closest || !isLeafVisible() || !isInLeafWork(e.target)) return;
       const b = e.target.closest(TAP_SELECTOR);
       if (!b) return;
       if (!enabled) {
@@ -3734,7 +3729,7 @@
     }, true);
     // キーボード操作（Enter／Space）でも押した瞬間に鳴らす
     document.addEventListener('keydown', (e) => {
-      if (!enabled || e.repeat || (e.key !== 'Enter' && e.key !== ' ')) return;
+      if (!enabled || !isLeafVisible() || !isInLeafWork(e.target) || e.repeat || (e.key !== 'Enter' && e.key !== ' ')) return;
       const b = e.target.closest && e.target.closest(TAP_SELECTOR);
       if (b && b.id !== 'sound-toggle' && !b.disabled) tap();
     }, true);
@@ -3744,6 +3739,12 @@
     if (typeof origPlace === 'function') window.placeWaitingLeaf = function (...args) { const r = origPlace.apply(this, args); plop(); return r; };
     const origRelease = window.releaseLeaf;
     if (typeof origRelease === 'function') window.releaseLeaf = function (...args) { const r = origRelease.apply(this, args); plop(); return r; };
+
+    // 葉っぱワークを離れたら川の音を止め、戻ったら（オンのままなら）再開する
+    new MutationObserver(() => {
+      if (!enabled) return;
+      if (isLeafVisible()) startRiver(); else stopRiver();
+    }).observe(leafPanel, { attributes: true, attributeFilter: ['class'] });
 
     document.addEventListener('visibilitychange', () => {
       if (!ctx || !enabled) return;
