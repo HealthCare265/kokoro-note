@@ -178,6 +178,52 @@
     #cbt-emotion-chips button:active, #cbt-after-feeling-chips button:active, #leaf-recent-chips button:active, #mx-editor-chips button:active {
       transform: translateY(1px); box-shadow: 0 1px 2px rgba(46,76,62,.10), inset 0 2px 5px rgba(46,76,62,.12);
     }
+    /* ---- 質感の磨き込み：和紙の地・光の重なり・影の奥行き ---- */
+    body {
+      background-color: #F7F5EE;
+      background-image:
+        radial-gradient(ellipse 90% 42% at 50% -6%, rgba(207,225,215,.55), rgba(207,225,215,0) 62%),
+        radial-gradient(ellipse 60% 34% at 88% 22%, rgba(243,239,230,.9), rgba(243,239,230,0) 70%),
+        radial-gradient(ellipse 55% 30% at 6% 58%, rgba(235,243,238,.75), rgba(235,243,238,0) 72%),
+        repeating-linear-gradient(0deg, rgba(94,107,100,.016) 0 1px, rgba(94,107,100,0) 1px 5px),
+        repeating-linear-gradient(90deg, rgba(94,107,100,.013) 0 1px, rgba(94,107,100,0) 1px 7px);
+    }
+    header { box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 10px 26px -18px rgba(46,76,62,.45); }
+    #work-nav { box-shadow: inset 0 2px 7px rgba(46,76,62,.13), inset 0 -1px 0 rgba(255,255,255,.75), 0 8px 20px -16px rgba(46,76,62,.5); }
+    #work-nav button[aria-selected="true"] { box-shadow: 0 2px 5px rgba(46,76,62,.14), 0 10px 18px -12px rgba(46,76,62,.4), inset 0 1px 0 rgba(255,255,255,.95); }
+    .home-hero {
+      background:
+        radial-gradient(ellipse 72% 90% at 16% 0%, rgba(255,255,255,.85), rgba(255,255,255,0) 58%),
+        radial-gradient(ellipse 56% 70% at 92% 108%, rgba(162,194,168,.34), rgba(162,194,168,0) 68%),
+        linear-gradient(135deg,#E7F1EA 0%,#F9F8F4 66%,#F3EFE6 100%);
+    }
+    main .bg-card.rounded-3xl {
+      box-shadow: 0 1px 2px rgba(46,76,62,.05), 0 14px 30px -16px rgba(46,76,62,.26), 0 30px 54px -34px rgba(46,76,62,.3), inset 0 1px 0 rgba(255,255,255,.92);
+    }
+    main details { box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 6px 16px -12px rgba(46,76,62,.34); }
+    button.bg-sage {
+      background-image: linear-gradient(180deg,#5C8A71 0%,#4F7B66 52%,#466F5B 100%);
+      box-shadow: 0 2px 4px rgba(46,76,62,.18), 0 14px 24px -14px rgba(46,76,62,.62), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -8px 14px -10px rgba(24,44,34,.55);
+      transition: box-shadow .15s, transform .08s, filter .15s;
+    }
+    button.bg-sage:hover { filter: brightness(1.045); }
+    button.bg-sage:active { transform: translateY(1px); box-shadow: 0 1px 3px rgba(46,76,62,.2), inset 0 3px 9px rgba(24,44,34,.34); }
+    textarea, input[type="text"] {
+      box-shadow: inset 0 2px 6px rgba(46,76,62,.08), inset 0 -1px 0 rgba(255,255,255,.85);
+    }
+    textarea:focus, input[type="text"]:focus { box-shadow: inset 0 2px 6px rgba(46,76,62,.06), 0 0 0 4px rgba(162,194,168,.22), 0 10px 22px -18px rgba(46,76,62,.55); }
+    /* 川ステージは額縁のように沈め、内側の影で水辺の奥行きを出す */
+    #river-stage-wrap {
+      box-shadow: 0 3px 6px rgba(35,58,48,.12), 0 22px 38px -20px rgba(35,58,48,.48), inset 0 0 0 1px rgba(255,255,255,.34), inset 0 18px 30px -22px rgba(35,58,48,.5), inset 0 -22px 34px -24px rgba(35,58,48,.55);
+    }
+    #leaf-today-badge, #leaf-theme-switcher, #river-empty-pill, #river-swipe-hint-pill {
+      box-shadow: 0 8px 20px -12px rgba(35,58,48,.55), inset 0 1px 0 rgba(255,255,255,.65);
+    }
+    @media(max-width: 480px) {
+      #leaf-today-badge { font-size:10px; padding-inline:9px; }
+      #leaf-theme-switcher button { padding-inline:8px; }
+      #river-empty-pill { max-width:82vw; }
+    }
     @media(prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
       .float-hint-anim { animation:none; transform:translateX(-50%); }
@@ -1319,6 +1365,10 @@
     let riverLeaves = []; // [{ id, text, state: 'waiting'|'flowing', t, swayPhase, swayAmp, duration, dragOffsetY, rippleProgress, leafColor }]
     let riverShimmers = [];
     let riverFireflies = [];
+    let riverAmbientLeaves = []; // 文字のない小さな葉（景色として静かに流れる）
+    let riverMotes = [];         // 空気中を漂う光の粒
+    let riverQuality = 1;        // 端末が重いときは粒の数を自動で間引く（1 / 0.65 / 0.4）
+    let riverFrameEmaMs = 16.7;
     let riverAnimFrameId = null;
     let lastFrameTime = 0;
     let pointerState = { active: false, startY: 0, startTime: 0, targetLeafId: null };
@@ -2281,6 +2331,25 @@
         speed: 0.6 + Math.random() * 0.8,
       }));
 
+      // 景色として流れる小さな葉（言葉の葉とは別。記録には関わらない）
+      riverAmbientLeaves = Array.from({ length: 7 }, (_, i) => ({
+        t: (i + Math.random() * 0.7) / 7,
+        offset: (Math.random() - 0.5) * 1.15,
+        speed: 0.010 + Math.random() * 0.010,
+        phase: Math.random() * Math.PI * 2,
+        size: 0.34 + Math.random() * 0.3,
+        color: ['#7EAD89', '#93B98F', '#6FA07F', '#A9BE8C'][i % 4],
+      }));
+
+      // 昼・夕に漂う光の粒（花粉や埃が光を受けるような、ごく薄い粒）
+      riverMotes = Array.from({ length: 22 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.008 + Math.random() * 0.016,
+        r: 0.8 + Math.random() * 1.5,
+      }));
+
       // スワイプ＆タップ操作
       riverCanvas.addEventListener('pointerdown', (e) => {
         const waiting = riverLeaves.find((l) => l.state === 'waiting');
@@ -2336,7 +2405,8 @@
       const wrap = document.getElementById('river-stage-wrap');
       const rect = wrap.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
-      riverDpr = Math.min(window.devicePixelRatio || 1, 2);
+      // スマホでは解像度を少し抑えて、粒を増やしても滑らかさを優先する
+      riverDpr = Math.min(window.devicePixelRatio || 1, rect.width < 520 ? 1.75 : 2);
       riverWidth = rect.width;
       riverHeight = rect.height;
       riverCanvas.width = Math.round(riverWidth * riverDpr);
@@ -2349,8 +2419,14 @@
       if (riverAnimFrameId !== null) return;
       lastFrameTime = performance.now();
       const loop = (now) => {
-        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        const frameMs = now - lastFrameTime;
+        const dt = Math.min(0.05, frameMs / 1000);
         lastFrameTime = now;
+        // 重い端末では光の粒や筋を間引いて、開けなくなる・カクつく状態を避ける
+        if (frameMs > 0 && frameMs < 250) {
+          riverFrameEmaMs = riverFrameEmaMs * 0.94 + frameMs * 0.06;
+          riverQuality = riverFrameEmaMs > 27 ? 0.4 : riverFrameEmaMs > 20 ? 0.65 : 1;
+        }
         updateRiverScene(dt);
         drawRiverScene(now / 1000);
         riverAnimFrameId = requestAnimationFrame(loop);
@@ -2395,7 +2471,23 @@
       return { x: centerX, y, halfWidth, scale };
     }
 
+    // 決定的な疑似乱数：毎フレーム同じ配置になり、景色がちらつかない
+    function riverRand(n) {
+      const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
     function updateRiverScene(dt) {
+      riverAmbientLeaves.forEach((a) => {
+        a.t += a.speed * dt;
+        a.phase += dt * 0.9;
+        if (a.t > 1.02) { a.t = -0.02; a.offset = (Math.random() - 0.5) * 1.15; }
+      });
+      riverMotes.forEach((m) => {
+        m.y -= m.speed * dt;
+        m.x += Math.sin(m.phase + m.y * 9) * 0.00035;
+        if (m.y < -0.03) { m.y = 1.03; m.x = Math.random(); }
+      });
       riverShimmers.forEach((s) => {
         s.t += s.speed * dt;
         if (s.t > 1) {
@@ -2432,6 +2524,9 @@
           mist: 'rgba(22, 36, 46, 0.92)',
           shimmer: 'rgba(195, 224, 240, 0.22)',
           grass: '#0F1B1A',
+          canopy: '#1D3336', canopyDark: '#122527', stone: '#42565E', reed: '#18302C',
+          glint: 'rgba(220, 238, 250, 0.85)', lightColumn: 'rgba(205, 228, 242, 0.5)',
+          caustic: 'rgba(170, 205, 228, 0.10)', foam: 'rgba(205, 230, 244, 0.35)',
           pillBg: 'rgba(24, 38, 48, 0.90)', pillBorder: 'rgba(130, 168, 188, 0.45)', pillText: '#E9F2F6',
         };
       }
@@ -2443,6 +2538,9 @@
           mist: 'rgba(242, 218, 201, 0.88)',
           shimmer: 'rgba(255, 244, 232, 0.38)',
           grass: '#516256',
+          canopy: '#7E8F7E', canopyDark: '#5D7163', stone: '#9A8F86', reed: '#5B6E5F',
+          glint: 'rgba(255, 238, 214, 0.9)', lightColumn: 'rgba(255, 214, 178, 0.55)',
+          caustic: 'rgba(255, 224, 196, 0.13)', foam: 'rgba(255, 240, 226, 0.4)',
           pillBg: 'rgba(255, 250, 246, 0.93)', pillBorder: 'rgba(218, 186, 174, 0.85)', pillText: '#43383B',
         };
       }
@@ -2453,6 +2551,9 @@
         mist: 'rgba(238, 246, 241, 0.90)',
         shimmer: 'rgba(255, 255, 255, 0.44)',
         grass: '#698C74',
+        canopy: '#8FB69A', canopyDark: '#6E977E', stone: '#A8B3A4', reed: '#5F866C',
+        glint: 'rgba(255, 255, 255, 0.92)', lightColumn: 'rgba(255, 255, 255, 0.5)',
+        caustic: 'rgba(255, 255, 255, 0.14)', foam: 'rgba(255, 255, 255, 0.45)',
         pillBg: 'rgba(255, 255, 255, 0.94)', pillBorder: 'rgba(192, 216, 203, 0.95)', pillText: '#2D3732',
       };
     }
@@ -2503,6 +2604,9 @@
       bankGrad.addColorStop(1, pal.bankNear);
       ctx.fillStyle = bankGrad;
       ctx.fillRect(0, h * 0.20, w, h * 0.80);
+
+      // 3.5 岸の木立と石：川の両側に奥行きの層を重ねる（水面より先に描き、根元は水に溶ける）
+      drawBankVegetation(ctx, w, h, pal, timeSec);
 
       // 4. 蛇行して奥へすぼまる川ポリゴン
       const steps = 40;
@@ -2571,6 +2675,78 @@
         ctx.quadraticCurveTo(cx, m.y - 2.5 * m.scale, cx + len, m.y + 1 * m.scale);
         ctx.stroke();
       }
+      // 光の柱：空（夕は夕日、夜は月）が水面に映って、手前へほどける
+      const columnStrength = leafSession.theme === 'dusk' ? 1 : leafSession.theme === 'night' ? 0.8 : 0.62;
+      const columnSteps = Math.round(34 * riverQuality) + 10;
+      ctx.strokeStyle = pal.lightColumn;
+      for (let i = 0; i < columnSteps; i++) {
+        const t = i / columnSteps;
+        const m = getRiverMetrics(t);
+        const wobble = Math.sin(timeSec * 1.15 + t * 22 + Math.sin(i * 3.7) * 1.4) * m.halfWidth * 0.16;
+        const cx = m.x + wobble + (riverRand(i * 7.3) - 0.5) * m.halfWidth * 0.34;
+        const len = m.halfWidth * (0.05 + riverRand(i * 3.1) * 0.16) * (0.55 + t * 0.2);
+        const twinkle = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(timeSec * 2.1 + i * 2.39));
+        ctx.globalAlpha = Math.sin(Math.min(1, t * 1.15) * Math.PI) * twinkle * 0.34 * columnStrength;
+        ctx.lineWidth = Math.max(0.7, 2.1 * m.scale);
+        ctx.beginPath();
+        ctx.moveTo(cx - len, m.y);
+        ctx.quadraticCurveTo(cx, m.y - 1.8 * m.scale, cx + len, m.y);
+        ctx.stroke();
+      }
+
+      // 光の斑（コースティクス風）：浅い水底に光が揺れて落ちる、やわらかい楕円
+      const causticCount = Math.round(16 * riverQuality);
+      for (let i = 0; i < causticCount; i++) {
+        const t = ((i / 16) + timeSec * 0.006 + riverRand(i * 11.7) * 0.05) % 1;
+        const m = getRiverMetrics(t);
+        const cx = m.x + (riverRand(i * 5.9) - 0.5) * 1.25 * m.halfWidth
+          + Math.sin(timeSec * 0.6 + i * 1.9) * 4 * m.scale;
+        const rx = m.halfWidth * (0.16 + riverRand(i * 4.3) * 0.2);
+        const ry = rx * 0.30;
+        const grad = ctx.createRadialGradient(cx, m.y, 0, cx, m.y, rx);
+        grad.addColorStop(0, pal.caustic);
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.globalAlpha = Math.sin(t * Math.PI) * (0.65 + 0.35 * Math.sin(timeSec * 0.9 + i * 2.7));
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.ellipse(cx, m.y, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 水面のきらめき：小さな十字の光が、まばらに瞬いて消える
+      const glintCount = Math.round(38 * riverQuality);
+      ctx.strokeStyle = pal.glint;
+      for (let i = 0; i < glintCount; i++) {
+        const t = riverRand(i * 13.7);
+        const m = getRiverMetrics(t);
+        const cx = m.x + (riverRand(i * 6.1) - 0.5) * 1.55 * m.halfWidth;
+        const cy = m.y + (riverRand(i * 8.3) - 0.5) * 7 * m.scale;
+        const twinkle = Math.pow(0.5 + 0.5 * Math.sin(timeSec * (1.4 + riverRand(i * 2.9)) + i * 2.17), 6);
+        if (twinkle < 0.04) continue;
+        const r = (2.2 + riverRand(i * 4.7) * 3.4) * m.scale * (0.6 + twinkle * 0.6);
+        ctx.globalAlpha = twinkle * 0.55 * Math.sin(t * Math.PI);
+        ctx.lineWidth = Math.max(0.6, 1.1 * m.scale);
+        ctx.beginPath();
+        ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy);
+        ctx.moveTo(cx, cy - r * 0.62); ctx.lineTo(cx, cy + r * 0.62);
+        ctx.stroke();
+      }
+
+      // 岸際の泡のレース：水際を細い弧が伝って、流れの向きをそっと示す
+      ctx.strokeStyle = pal.foam;
+      const foamSteps = Math.round(26 * riverQuality);
+      for (let i = 0; i < foamSteps; i++) {
+        const t = ((i / 26) + timeSec * 0.014) % 1;
+        const m = getRiverMetrics(t);
+        const side = i % 2 === 0 ? -1 : 1;
+        const cx = m.x + side * m.halfWidth * (0.9 + riverRand(i * 9.4) * 0.07);
+        const r = (3.5 + riverRand(i * 3.8) * 5) * m.scale;
+        ctx.globalAlpha = Math.sin(t * Math.PI) * 0.3;
+        ctx.lineWidth = Math.max(0.6, 1.2 * m.scale);
+        ctx.beginPath();
+        ctx.ellipse(cx, m.y, r, r * 0.36, 0, Math.PI * 0.08, Math.PI * 0.92);
+        ctx.stroke();
+      }
       ctx.globalAlpha = 1;
       ctx.restore();
 
@@ -2620,25 +2796,208 @@
       ctx.fillStyle = mistGrad;
       ctx.fillRect(0, h * 0.08, w, h * 0.26);
 
+      // 6.5 景色の小さな葉：言葉の葉より先に、静かに流れる
+      [...riverAmbientLeaves].sort((a, b) => b.t - a.t).forEach((a) => drawAmbientLeaf(ctx, a, pal));
+
       // 7. 葉っぱの描画（奥の葉から手前の葉の順に描く）
       const sortedLeaves = [...riverLeaves].sort((a, b) => b.t - a.t);
       sortedLeaves.forEach((leaf) => drawSingleLeaf(ctx, leaf, pal));
 
-      // 夜の小さな光粒
+      // 夜の小さな光粒（芯と、にじむ光の二重）
       if (leafSession.theme === 'night') {
         ctx.save();
         riverFireflies.forEach((f) => {
           const glow = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(timeSec * f.speed + f.phase));
-          ctx.fillStyle = `rgba(225, 240, 200, ${glow.toFixed(2)})`;
+          const fx = f.x * w + Math.sin(timeSec * 0.4 + f.phase) * 7;
+          const fy = f.y * h + Math.sin(timeSec + f.phase) * 4;
+          const halo = ctx.createRadialGradient(fx, fy, 0, fx, fy, 9);
+          halo.addColorStop(0, `rgba(225, 240, 200, ${(glow * 0.4).toFixed(2)})`);
+          halo.addColorStop(1, 'rgba(225, 240, 200, 0)');
+          ctx.fillStyle = halo;
           ctx.beginPath();
-          ctx.arc(f.x * w, f.y * h + Math.sin(timeSec + f.phase) * 4, 1.8, 0, Math.PI * 2);
+          ctx.arc(fx, fy, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = `rgba(235, 246, 210, ${glow.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(fx, fy, 1.8, 0, Math.PI * 2);
           ctx.fill();
         });
+        ctx.restore();
+      } else {
+        // 昼・夕：空気の中を漂う、ごく薄い光の粒
+        ctx.save();
+        const moteCount = Math.round(riverMotes.length * riverQuality);
+        for (let i = 0; i < moteCount; i++) {
+          const m = riverMotes[i];
+          const mx = m.x * w + Math.sin(timeSec * 0.35 + m.phase) * 9;
+          const my = m.y * h;
+          const alpha = 0.10 + 0.16 * (0.5 + 0.5 * Math.sin(timeSec * 0.8 + m.phase * 2));
+          ctx.fillStyle = leafSession.theme === 'dusk'
+            ? `rgba(255, 232, 205, ${alpha.toFixed(2)})`
+            : `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.restore();
       }
 
       // 8. 最前面：岸辺の草と木陰レイヤー（観察者の視点）
-      drawForegroundBank(ctx, w, h, pal);
+      drawForegroundBank(ctx, w, h, pal, timeSec);
+
+      // 9. 仕上げ：四隅をそっと落として視線を川へ集める（静かな額縁）
+      const vignette = ctx.createRadialGradient(w * 0.5, h * 0.46, Math.min(w, h) * 0.42, w * 0.5, h * 0.52, Math.max(w, h) * 0.78);
+      vignette.addColorStop(0, 'rgba(28, 48, 40, 0)');
+      vignette.addColorStop(1, leafSession.theme === 'night' ? 'rgba(6, 14, 18, 0.34)' : 'rgba(38, 62, 50, 0.16)');
+      ctx.fillStyle = vignette;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    // 岸の木立・石・草むら。川の蛇行に沿わせ、奥ほど小さく淡くする
+    function drawBankVegetation(ctx, w, h, pal, timeSec) {
+      ctx.save();
+      // 遠くの木立：丘の稜線に沿う、にじんだ樹冠の連なり
+      for (let i = 0; i < 26; i++) {
+        const x = (i / 25) * w + (riverRand(i * 3.3) - 0.5) * 18;
+        const ridgeY = h * (0.185 + Math.sin(i * 1.7) * 0.018 + riverRand(i * 5.1) * 0.02);
+        const r = 13 + riverRand(i * 7.9) * 20;
+        ctx.globalAlpha = 0.34 + riverRand(i * 2.2) * 0.3;
+        ctx.fillStyle = i % 3 === 0 ? pal.canopyDark : pal.canopy;
+        ctx.beginPath();
+        ctx.arc(x, ridgeY, r, 0, Math.PI * 2);
+        ctx.arc(x + r * 0.55, ridgeY + r * 0.18, r * 0.72, 0, Math.PI * 2);
+        ctx.arc(x - r * 0.55, ridgeY + r * 0.22, r * 0.66, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // 両岸の木：川に沿って配置し、幹と樹冠と地面の影で立体感を出す
+      const treeCount = Math.round(14 * riverQuality) + 6;
+      for (let i = 0; i < treeCount; i++) {
+        const t = 0.06 + (i / treeCount) * 0.9;
+        const m = getRiverMetrics(t);
+        const side = i % 2 === 0 ? -1 : 1;
+        const gap = m.halfWidth + (14 + riverRand(i * 4.9) * 46) * m.scale + 6;
+        const x = m.x + side * gap;
+        if (x < -30 || x > w + 30) continue;
+        const baseY = m.y + 4 * m.scale;
+        const trunkH = (30 + riverRand(i * 6.7) * 30) * m.scale;
+        const canopyR = (17 + riverRand(i * 8.1) * 15) * m.scale;
+        const sway = Math.sin(timeSec * 0.55 + i * 1.83) * 1.6 * m.scale;
+        // 地面に落ちる影
+        ctx.globalAlpha = 0.16;
+        ctx.fillStyle = 'rgba(20, 42, 34, 1)';
+        ctx.beginPath();
+        ctx.ellipse(x + canopyR * 0.34, baseY + 3 * m.scale, canopyR * 1.05, canopyR * 0.3, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // 幹
+        ctx.globalAlpha = 0.75;
+        ctx.strokeStyle = pal.canopyDark;
+        ctx.lineWidth = Math.max(1, 3.4 * m.scale);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x, baseY);
+        ctx.quadraticCurveTo(x + sway * 0.4, baseY - trunkH * 0.55, x + sway, baseY - trunkH);
+        ctx.stroke();
+        // 樹冠：暗い層の上に明るい層をずらして重ね、光の当たる側を見せる
+        const cy = baseY - trunkH - canopyR * 0.55;
+        ctx.globalAlpha = 0.88;
+        ctx.fillStyle = pal.canopyDark;
+        ctx.beginPath();
+        ctx.arc(x + sway, cy + canopyR * 0.16, canopyR, 0, Math.PI * 2);
+        ctx.arc(x + sway - canopyR * 0.62, cy + canopyR * 0.42, canopyR * 0.68, 0, Math.PI * 2);
+        ctx.arc(x + sway + canopyR * 0.62, cy + canopyR * 0.42, canopyR * 0.68, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.8;
+        ctx.fillStyle = pal.canopy;
+        ctx.beginPath();
+        ctx.arc(x + sway - canopyR * 0.18, cy - canopyR * 0.14, canopyR * 0.82, 0, Math.PI * 2);
+        ctx.arc(x + sway + canopyR * 0.44, cy + canopyR * 0.1, canopyR * 0.58, 0, Math.PI * 2);
+        ctx.fill();
+        // 葉先のハイライト
+        ctx.globalAlpha = 0.28;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(x + sway - canopyR * 0.34, cy - canopyR * 0.42, canopyR * 0.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // 水際の石：上面の光と下の影で、丸みを持たせる
+      const stoneCount = Math.round(22 * riverQuality);
+      for (let i = 0; i < stoneCount; i++) {
+        const t = riverRand(i * 12.3);
+        const m = getRiverMetrics(t);
+        const side = i % 2 === 0 ? -1 : 1;
+        const x = m.x + side * m.halfWidth * (1.02 + riverRand(i * 3.6) * 0.22);
+        const r = (3 + riverRand(i * 5.4) * 7) * m.scale;
+        ctx.globalAlpha = 0.2;
+        ctx.fillStyle = 'rgba(20, 42, 34, 1)';
+        ctx.beginPath();
+        ctx.ellipse(x + r * 0.25, m.y + r * 0.42, r * 1.05, r * 0.34, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = pal.stone;
+        ctx.beginPath();
+        ctx.ellipse(x, m.y, r, r * 0.66, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.35;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.ellipse(x - r * 0.28, m.y - r * 0.3, r * 0.52, r * 0.26, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // 岸の草むら：短い線の束を水際に沿わせる
+      ctx.strokeStyle = pal.reed;
+      ctx.lineCap = 'round';
+      const tuftCount = Math.round(30 * riverQuality);
+      for (let i = 0; i < tuftCount; i++) {
+        const t = riverRand(i * 14.9);
+        const m = getRiverMetrics(t);
+        const side = i % 2 === 0 ? -1 : 1;
+        const x = m.x + side * m.halfWidth * (1.0 + riverRand(i * 4.1) * 0.3);
+        const bladeH = (8 + riverRand(i * 6.3) * 13) * m.scale;
+        ctx.globalAlpha = 0.34 + riverRand(i * 2.8) * 0.3;
+        ctx.lineWidth = Math.max(0.7, 1.5 * m.scale);
+        for (let b = -1; b <= 1; b++) {
+          const lean = b * 3.2 * m.scale + Math.sin(timeSec * 0.9 + i + b) * 1.3 * m.scale;
+          ctx.beginPath();
+          ctx.moveTo(x + b * 2.4 * m.scale, m.y + 2 * m.scale);
+          ctx.quadraticCurveTo(x + b * 2.4 * m.scale + lean * 0.4, m.y - bladeH * 0.6, x + b * 2.4 * m.scale + lean, m.y - bladeH);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // 景色として流れる小さな葉（影と回転だけの、静かな脇役）
+    function drawAmbientLeaf(ctx, a, pal) {
+      if (a.t < 0 || a.t > 1) return;
+      const m = getRiverMetrics(a.t);
+      const x = m.x + a.offset * m.halfWidth + Math.sin(a.phase) * m.halfWidth * 0.05;
+      const y = m.y + Math.sin(a.phase * 1.6) * 1.6 * m.scale;
+      const s = m.scale * a.size;
+      const alpha = Math.sin(Math.min(1, a.t * 1.12) * Math.PI) * 0.75;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = 'rgba(18, 40, 34, 0.16)';
+      ctx.beginPath();
+      ctx.ellipse(x + 2 * s, y + 6 * s, 30 * s, 8 * s, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.translate(x, y);
+      ctx.rotate(Math.sin(a.phase * 0.7) * 0.5 + a.phase * 0.12);
+      ctx.scale(s, s);
+      ctx.fillStyle = a.color;
+      ctx.beginPath();
+      ctx.moveTo(-34, 2);
+      ctx.quadraticCurveTo(-6, -18, 34, -2);
+      ctx.quadraticCurveTo(8, 20, -34, 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(235, 245, 239, 0.55)';
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-28, 2);
+      ctx.quadraticCurveTo(0, 0, 28, -2);
+      ctx.stroke();
+      ctx.restore();
     }
 
     function drawSingleLeaf(ctx, leaf, pal) {
@@ -2663,6 +3022,35 @@
 
       ctx.save();
 
+      // 流れている葉の航跡：後ろ（手前側）へ薄れる楕円と、左右へ開く細い線
+      if (leaf.state === 'flowing' && leafAlpha > 0.03) {
+        ctx.save();
+        ctx.strokeStyle = leafSession.theme === 'night'
+          ? 'rgba(205, 230, 244, 1)' : 'rgba(255, 255, 255, 1)';
+        ctx.lineCap = 'round';
+        for (let i = 1; i <= 3; i++) {
+          const backT = Math.max(0, leaf.t - i * 0.022);
+          const bm = getRiverMetrics(backT);
+          const bx = bm.x + Math.sin(leaf.swayPhase - i * 0.35) * bm.halfWidth * leaf.swayAmp;
+          ctx.globalAlpha = leafAlpha * (0.16 - i * 0.04);
+          ctx.lineWidth = Math.max(0.7, 1.5 * bm.scale);
+          ctx.beginPath();
+          ctx.ellipse(bx, bm.y + 5 * bm.scale, (24 + i * 9) * bm.scale, (6 + i * 2.6) * bm.scale, 0, Math.PI * 0.1, Math.PI * 0.9);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = leafAlpha * 0.13;
+        ctx.lineWidth = Math.max(0.7, 1.3 * scale);
+        [-1, 1].forEach((side) => {
+          ctx.beginPath();
+          ctx.moveTo(x + side * 26 * scale, y + 7 * scale);
+          ctx.quadraticCurveTo(
+            x + side * 44 * scale, y + 22 * scale,
+            x + side * 58 * scale, y + 40 * scale);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
       // 着水の波紋は控えめに一重だけ。立体感は下の影で出す
       if (leaf.ripple > 0 && leaf.ripple < 1) {
         const rAlpha = (1 - leaf.ripple) * 0.16 * leafAlpha;
@@ -2683,44 +3071,103 @@
       ctx.scale(scale, scale);
       ctx.globalAlpha = leafAlpha;
 
-      // 水面に落ちる影で、葉が浮いている立体感を出す
-      ctx.fillStyle = 'rgba(18, 40, 34, 0.20)';
+      // 水面に落ちる影：葉が浮き沈みするほど影は薄く広がり、沈むほど濃く締まる
+      const lift = 0.5 + 0.5 * Math.sin(leaf.swayPhase * 1.7);
+      const shadowSpread = 1 + lift * 0.14;
+      ctx.fillStyle = `rgba(18, 40, 34, ${(0.23 - lift * 0.07).toFixed(3)})`;
       ctx.beginPath();
-      ctx.ellipse(2, 11, 36, 10, 0, 0, Math.PI * 2);
+      ctx.ellipse(2, 11 + lift * 2, 36 * shadowSpread, 10 * shadowSpread, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = 'rgba(18, 40, 34, 0.12)';
+      ctx.fillStyle = `rgba(18, 40, 34, ${(0.13 - lift * 0.04).toFixed(3)})`;
       ctx.beginPath();
-      ctx.ellipse(3, 13, 42, 13, 0, 0, Math.PI * 2);
+      ctx.ellipse(3, 13 + lift * 3, 44 * shadowSpread, 13 * shadowSpread, 0, 0, Math.PI * 2);
       ctx.fill();
+      // 葉の色が水ににじむ反射
+      const reflect = ctx.createRadialGradient(0, 14, 2, 0, 14, 40);
+      reflect.addColorStop(0, leaf.leafColor);
+      reflect.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.globalAlpha = leafAlpha * 0.16;
+      ctx.fillStyle = reflect;
+      ctx.beginPath();
+      ctx.ellipse(0, 14, 40, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = leafAlpha;
 
-      // 葉のシルエット（影付き）
+      // 葉のシルエット（影付き）。形は関数化して、光の重ね描きでも同じ形を使う
+      const leafPath = () => {
+        ctx.beginPath();
+        ctx.moveTo(-38, 2);
+        ctx.quadraticCurveTo(-8, -20, 38, -2);
+        ctx.quadraticCurveTo(10, 22, -38, 2);
+        ctx.closePath();
+      };
       ctx.shadowColor = 'rgba(18, 40, 34, 0.35)';
       ctx.shadowBlur = 10;
       ctx.shadowOffsetY = 5;
       ctx.fillStyle = leaf.leafColor;
-      ctx.beginPath();
-      ctx.moveTo(-38, 2);
-      ctx.quadraticCurveTo(-8, -20, 38, -2);
-      ctx.quadraticCurveTo(10, 22, -38, 2);
-      ctx.closePath();
+      leafPath();
       ctx.fill();
       ctx.shadowColor = 'transparent';
       ctx.shadowBlur = 0;
       ctx.shadowOffsetY = 0;
 
-      // 葉脈
-      ctx.strokeStyle = 'rgba(235, 245, 239, 0.8)';
-      ctx.lineWidth = 1.8;
+      // 葉の面の光：上側は明るく、下側は水に沈んで深く
+      ctx.save();
+      leafPath();
+      ctx.clip();
+      const leafShade = ctx.createLinearGradient(-30, -20, 26, 24);
+      leafShade.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+      leafShade.addColorStop(0.42, 'rgba(255, 255, 255, 0.04)');
+      leafShade.addColorStop(0.78, 'rgba(16, 42, 32, 0.10)');
+      leafShade.addColorStop(1, 'rgba(16, 42, 32, 0.30)');
+      ctx.fillStyle = leafShade;
+      ctx.fillRect(-40, -22, 80, 46);
+      // 先端の反り：右端だけ薄く光を拾う
+      const tipGlow = ctx.createRadialGradient(34, -4, 1, 34, -4, 20);
+      tipGlow.addColorStop(0, 'rgba(255, 255, 255, 0.30)');
+      tipGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = tipGlow;
+      ctx.fillRect(12, -24, 28, 40);
+      ctx.restore();
+
+      // 上辺の縁取り光と、下辺の水際の陰
+      ctx.strokeStyle = 'rgba(245, 252, 247, 0.55)';
+      ctx.lineWidth = 1.6;
       ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-36, 1);
+      ctx.quadraticCurveTo(-8, -19, 36, -2);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(16, 42, 32, 0.28)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-34, 4);
+      ctx.quadraticCurveTo(8, 21, 34, 0);
+      ctx.stroke();
+
+      // 葉柄（茎）
+      ctx.strokeStyle = 'rgba(46, 76, 62, 0.65)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-37, 2);
+      ctx.quadraticCurveTo(-44, 5, -49, 10);
+      ctx.stroke();
+
+      // 葉脈：主脈と、両側へ細く分かれる側脈
+      ctx.strokeStyle = 'rgba(235, 245, 239, 0.82)';
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(-32, 2);
       ctx.quadraticCurveTo(0, 0, 32, -2);
-      ctx.moveTo(-8, 1);
-      ctx.lineTo(0, -6);
-      ctx.moveTo(8, 0);
-      ctx.lineTo(15, -6);
-      ctx.moveTo(-2, 1);
-      ctx.lineTo(6, 7);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(235, 245, 239, 0.5)';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      [[-20, 1, -13, -6], [-8, 1, 0, -7], [5, 0, 13, -7], [17, -1, 24, -6],
+       [-16, 2, -9, 8], [-3, 1, 4, 9], [10, 0, 17, 7]].forEach(([x1, y1, x2, y2]) => {
+        ctx.moveTo(x1, y1);
+        ctx.quadraticCurveTo((x1 + x2) / 2, (y1 + y2) / 2 - 1, x2, y2);
+      });
       ctx.stroke();
 
       // 思考テキストピル（奥へ行く途中で先に薄れて消える）
@@ -2738,8 +3185,14 @@
         ctx.fillStyle = pal.pillBg;
         ctx.strokeStyle = pal.pillBorder;
         ctx.lineWidth = 1.2;
+        ctx.shadowColor = 'rgba(18, 40, 34, 0.28)';
+        ctx.shadowBlur = 9;
+        ctx.shadowOffsetY = 4;
         roundRectPath(ctx, boxX, boxY, boxW, boxH, 14);
         ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
         ctx.stroke();
 
         ctx.fillStyle = pal.pillText;
@@ -2761,47 +3214,82 @@
       ctx.closePath();
     }
 
-    function drawForegroundBank(ctx, w, h, pal) {
+    function drawForegroundBank(ctx, w, h, pal, timeSec = 0) {
       ctx.save();
-      ctx.fillStyle = pal.grass;
-      ctx.globalAlpha = 0.28;
-
-      // 左下の草影
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      ctx.lineTo(0, h - 56);
-      ctx.quadraticCurveTo(26, h - 42, 46, h - 18);
-      ctx.quadraticCurveTo(68, h - 6, 98, h);
-      ctx.closePath();
-      ctx.fill();
-
-      // 右下の草影
-      ctx.beginPath();
-      ctx.moveTo(w, h);
-      ctx.lineTo(w, h - 64);
-      ctx.quadraticCurveTo(w - 28, h - 44, w - 52, h - 18);
-      ctx.quadraticCurveTo(w - 78, h - 6, w - 108, h);
-      ctx.closePath();
-      ctx.fill();
-
-      // 細い草のシルエット数本
-      ctx.strokeStyle = pal.grass;
-      ctx.globalAlpha = 0.42;
-      ctx.lineWidth = 2;
-      ctx.lineCap = 'round';
-      const blades = [
-        [14, h, 24, h - 38],
-        [28, h, 44, h - 28],
-        [w - 16, h, w - 26, h - 42],
-        [w - 34, h, w - 50, h - 30],
-      ];
-      blades.forEach(([x1, y1, x2, y2]) => {
+      // 手前の岸の影：二重に重ねて、観察者が木陰にいるような奥行きにする
+      [[0.16, 0], [0.24, 14]].forEach(([alpha, inset]) => {
+        ctx.fillStyle = pal.grass;
+        ctx.globalAlpha = alpha;
         ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.quadraticCurveTo((x1 + x2) / 2, y2 + 12, x2, y2);
-        ctx.stroke();
+        ctx.moveTo(0, h);
+        ctx.lineTo(0, h - 62 + inset);
+        ctx.quadraticCurveTo(28, h - 44 + inset * 0.6, 52, h - 18);
+        ctx.quadraticCurveTo(76, h - 6, 112 - inset, h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(w, h);
+        ctx.lineTo(w, h - 70 + inset);
+        ctx.quadraticCurveTo(w - 30, h - 46 + inset * 0.6, w - 58, h - 18);
+        ctx.quadraticCurveTo(w - 86, h - 6, w - 122 + inset, h);
+        ctx.closePath();
+        ctx.fill();
       });
 
+      // 草と葦：風でわずかに揺れる。奥の層は淡く、手前の層は濃く太く
+      ctx.lineCap = 'round';
+      const bladeCount = Math.round(34 * riverQuality) + 10;
+      for (let layer = 0; layer < 2; layer++) {
+        for (let i = 0; i < bladeCount; i++) {
+          const side = i % 2 === 0 ? 0 : 1;
+          const spread = Math.pow(riverRand(i * 7.7 + layer * 31), 1.6) * w * 0.24;
+          const x = side === 0 ? spread : w - spread;
+          const bladeH = (26 + riverRand(i * 4.3 + layer * 17) * 52) * (layer === 0 ? 0.72 : 1);
+          const lean = (side === 0 ? 1 : -1) * (4 + riverRand(i * 9.1) * 13)
+            + Math.sin(timeSec * 0.85 + i * 1.37 + layer) * 2.6;
+          ctx.strokeStyle = layer === 0 ? pal.reed : pal.grass;
+          ctx.globalAlpha = layer === 0 ? 0.3 : 0.5;
+          ctx.lineWidth = layer === 0 ? 1.6 : 2.5;
+          ctx.beginPath();
+          ctx.moveTo(x, h + 2);
+          ctx.quadraticCurveTo(x + lean * 0.35, h - bladeH * 0.62, x + lean, h - bladeH);
+          ctx.stroke();
+          // 葦の穂：数本にだけ、小さな楕円を添える
+          if (layer === 1 && i % 5 === 0) {
+            ctx.globalAlpha = 0.55;
+            ctx.fillStyle = pal.canopyDark;
+            ctx.beginPath();
+            ctx.ellipse(x + lean, h - bladeH - 4, 2.6, 7, lean * 0.02, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // 手前の小石：光と影で丸みを出し、岸に座っている視点をつくる
+      const pebbleCount = Math.round(12 * riverQuality);
+      for (let i = 0; i < pebbleCount; i++) {
+        const side = i % 2 === 0 ? 0 : 1;
+        const x = side === 0
+          ? riverRand(i * 11.3) * w * 0.2
+          : w - riverRand(i * 11.3) * w * 0.2;
+        const y = h - 4 - riverRand(i * 6.9) * 20;
+        const r = 4 + riverRand(i * 3.7) * 8;
+        ctx.globalAlpha = 0.22;
+        ctx.fillStyle = 'rgba(20, 42, 34, 1)';
+        ctx.beginPath();
+        ctx.ellipse(x + r * 0.3, y + r * 0.4, r * 1.05, r * 0.34, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.9;
+        ctx.fillStyle = pal.stone;
+        ctx.beginPath();
+        ctx.ellipse(x, y, r, r * 0.64, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.4;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.ellipse(x - r * 0.3, y - r * 0.3, r * 0.5, r * 0.24, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
     }
 
@@ -3620,9 +4108,12 @@
       if (!AC) return false;
       ctx = new AC();
       master = ctx.createGain(); master.gain.value = 0.55;
+      // 高い成分をそっと丸めて、耳に刺さらない質感にする
+      const softener = ctx.createBiquadFilter();
+      softener.type = 'lowpass'; softener.frequency.value = 5200; softener.Q.value = 0.3;
       const comp = ctx.createDynamicsCompressor();
       comp.threshold.value = -28; comp.ratio.value = 6;
-      master.connect(comp); comp.connect(ctx.destination);
+      master.connect(softener); softener.connect(comp); comp.connect(ctx.destination);
       return true;
     }
     function noiseBuffer(seconds) {
@@ -3635,8 +4126,18 @@
       if (!ensureCtx() || riverNodes.length) return;
       riverGain = ctx.createGain(); riverGain.gain.value = 0;
       riverGain.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.6);
-      riverGain.connect(master);
       const nodes = [];
+      // 左右へごくゆっくり漂わせて、水辺にいる広がりを出す（対応端末だけ）
+      if (ctx.createStereoPanner) {
+        const panner = ctx.createStereoPanner();
+        const panLfo = ctx.createOscillator(); panLfo.frequency.value = 0.04;
+        const panAmt = ctx.createGain(); panAmt.gain.value = 0.16;
+        panLfo.connect(panAmt); panAmt.connect(panner.pan); panLfo.start();
+        riverGain.connect(panner); panner.connect(master);
+        nodes.push(panLfo);
+      } else {
+        riverGain.connect(master);
+      }
       // 層1：水の厚み（低くやわらかい流れ）
       const low = ctx.createBufferSource(); low.buffer = noiseBuffer(5); low.loop = true;
       const lowFilter = ctx.createBiquadFilter(); lowFilter.type = 'lowpass'; lowFilter.frequency.value = 520; lowFilter.Q.value = 0.35;
@@ -3647,13 +4148,19 @@
       const hiFilter = ctx.createBiquadFilter(); hiFilter.type = 'bandpass'; hiFilter.frequency.value = 1900; hiFilter.Q.value = 0.55;
       const hiGain = ctx.createGain(); hiGain.gain.value = 0.010;
       hi.connect(hiFilter); hiFilter.connect(hiGain); hiGain.connect(riverGain);
-      // ゆっくりしたうねり（2つの周期を重ねて単調さを消す）
-      [[0.07, 0.014, lowGain.gain], [0.23, 0.006, hiGain.gain], [0.11, 260, hiFilter.frequency]].forEach(([freq, amt, param]) => {
+      // 層3：石のあいだを抜ける中域の水音（低く丸い帯域だけを使う）
+      const mid = ctx.createBufferSource(); mid.buffer = noiseBuffer(6); mid.loop = true; mid.playbackRate.value = 1.25;
+      const midFilter = ctx.createBiquadFilter(); midFilter.type = 'bandpass'; midFilter.frequency.value = 760; midFilter.Q.value = 1.05;
+      const midGain = ctx.createGain(); midGain.gain.value = 0.0075;
+      mid.connect(midFilter); midFilter.connect(midGain); midGain.connect(riverGain);
+      // ゆっくりしたうねり（周期を重ねて単調さを消す）
+      [[0.07, 0.014, lowGain.gain], [0.23, 0.006, hiGain.gain], [0.11, 260, hiFilter.frequency],
+       [0.17, 0.0038, midGain.gain], [0.05, 150, midFilter.frequency]].forEach(([freq, amt, param]) => {
         const lfo = ctx.createOscillator(); lfo.frequency.value = freq;
         const g = ctx.createGain(); g.gain.value = amt;
         lfo.connect(g); g.connect(param); lfo.start(); nodes.push(lfo);
       });
-      low.start(); hi.start(); nodes.push(low, hi);
+      low.start(); hi.start(); mid.start(); nodes.push(low, hi, mid);
       riverNodes = nodes;
     }
     function stopRiver() {
@@ -3698,7 +4205,12 @@
     }
     function tap() { // 木の小さい音のような、落ち着いたタップ（葉っぱワーク内だけ）
       tone(175, 135, 0.07, 0.024, 'sine', 0.008);
+      tone(245, 185, 0.05, 0.010, 'triangle', 0.005); // 木の芯の響き（低い帯域だけ）
       splash(0.04, 0.008, 620);
+    }
+    function releaseSweep() { // 見送るとき：水がそっとほどける、少し長い低い音
+      splash(0.38, 0.020, 640);
+      tone(240, 138, 0.42, 0.030, 'sine', 0.02);
     }
 
     btn.addEventListener('click', async () => {
@@ -3738,7 +4250,7 @@
     const origPlace = window.placeWaitingLeaf;
     if (typeof origPlace === 'function') window.placeWaitingLeaf = function (...args) { const r = origPlace.apply(this, args); plop(); return r; };
     const origRelease = window.releaseLeaf;
-    if (typeof origRelease === 'function') window.releaseLeaf = function (...args) { const r = origRelease.apply(this, args); plop(); return r; };
+    if (typeof origRelease === 'function') window.releaseLeaf = function (...args) { const r = origRelease.apply(this, args); releaseSweep(); return r; };
 
     // 葉っぱワークを離れたら川の音を止め、戻ったら（オンのままなら）再開する
     new MutationObserver(() => {
