@@ -157,7 +157,8 @@
     .home-hero{position:relative;overflow:hidden;padding:2rem 1.5rem!important;border-radius:2rem!important;background:linear-gradient(150deg,#FFFEFA 0%,#EEF2EA 58%,#F3ECDD 100%)!important;box-shadow:0 18px 44px rgba(45,55,50,.08)}
     .home-hero::after{content:"";position:absolute;right:-3rem;top:-3rem;width:10rem;height:10rem;border-radius:50%;background:rgba(233,223,201,.65);pointer-events:none}
     .home-hero>*{position:relative;z-index:1}
-    #home-title{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:clamp(2.35rem,9vw,3.65rem);line-height:1.3;letter-spacing:.01em;max-width:9em}
+    #home-title{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:clamp(2.1rem,8.5vw,3.65rem);line-height:1.3;letter-spacing:.01em;word-break:keep-all;overflow-wrap:normal}
+    #home-title .title-line{display:inline-block;white-space:nowrap}
     .home-hero p{font-size:.98rem;line-height:1.85}
     .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}
     .trust-item{display:flex;align-items:center;gap:.65rem;min-height:4rem;padding:.85rem 1rem;background:rgba(255,254,250,.82);border:1px solid #D8DCCF;border-radius:1.1rem;color:#42564A}
@@ -274,7 +275,7 @@
         <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-sage-dark">
           <span class="w-2 h-2 rounded-full bg-sage"></span> 無料・登録不要
         </div>
-        <h1 id="home-title" class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">今日は、どんな気分ですか？</h1>
+        <h1 id="home-title" class="text-2xl sm:text-3xl font-bold text-ink tracking-tight"><span class="title-line">今日は、</span><br><span class="title-line">どんな気分ですか？</span></h1>
         <p class="text-sm text-subink leading-relaxed">考えを整理したい日も、何も書けない日も。<br class="hidden sm:block">今の自分に合うワークを、ひとつだけ選んでみましょう。</p>
         <p class="text-xs text-sage-dark font-medium">入力はこのブラウザに保存。すべて埋める必要はありません。</p>
       </div>
