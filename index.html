@@ -2239,11 +2239,12 @@
       riverCtx = riverCanvas.getContext('2d');
 
       // 水面のさざ波パーティクル初期化
-      riverShimmers = Array.from({ length: 18 }, (_, i) => ({
-        t: i / 18,
-        offset: (Math.random() - 0.5) * 0.62,
-        len: 0.14 + Math.random() * 0.14,
-        speed: 0.045 + Math.random() * 0.025,
+      riverShimmers = Array.from({ length: 26 }, (_, i) => ({
+        t: i / 26,
+        offset: (Math.random() - 0.5) * 0.72,
+        len: 0.10 + Math.random() * 0.18,
+        speed: 0.038 + Math.random() * 0.032,
+        phase: Math.random() * Math.PI * 2,
       }));
 
       // 夜テーマ用の静かな光粒
@@ -2504,20 +2505,84 @@
       ctx.closePath();
       ctx.fill();
 
+      // 4.5 水の深み：岸際の陰影と、中央を流れる光の帯
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(leftPts[0].x, h + 10);
+      leftPts.forEach((p) => ctx.lineTo(p.x, p.y));
+      for (let i = rightPts.length - 1; i >= 0; i--) ctx.lineTo(rightPts[i].x, rightPts[i].y);
+      ctx.lineTo(rightPts[0].x, h + 10);
+      ctx.closePath();
+      ctx.clip();
+      // 中央の光（空の映り込み）。ゆっくり揺れて、流れの向きを見せる
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const m = getRiverMetrics(t);
+        const wobble = Math.sin(timeSec * 0.55 + t * 9.0) * m.halfWidth * 0.10;
+        const grad = ctx.createLinearGradient(m.x - m.halfWidth, 0, m.x + m.halfWidth, 0);
+        grad.addColorStop(0, 'rgba(20, 48, 44, 0.16)');
+        grad.addColorStop(0.32, 'rgba(255, 255, 255, 0.05)');
+        grad.addColorStop(0.5, 'rgba(255, 255, 255, 0.16)');
+        grad.addColorStop(0.68, 'rgba(255, 255, 255, 0.04)');
+        grad.addColorStop(1, 'rgba(20, 48, 44, 0.18)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(m.x - m.halfWidth + wobble * 0.15, m.y - h * 0.016, m.halfWidth * 2, h * 0.034);
+      }
+      // 流れの筋：奥へ向かう細い光の線が、速さを変えながら進む
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 30; i++) {
+        const speed = 0.016 + (i % 5) * 0.004;
+        const t = ((i / 30) + timeSec * speed) % 1;
+        const m = getRiverMetrics(t);
+        const lane = Math.sin(i * 12.9898) * 0.78;
+        const cx = m.x + lane * m.halfWidth + Math.sin(timeSec * 0.8 + i * 1.7) * 3 * m.scale;
+        const len = m.halfWidth * (0.10 + (i % 4) * 0.035);
+        ctx.strokeStyle = pal.shimmer;
+        ctx.globalAlpha = Math.sin(t * Math.PI) * 0.5;
+        ctx.lineWidth = Math.max(0.8, 1.7 * m.scale);
+        ctx.beginPath();
+        ctx.moveTo(cx - len, m.y + 2 * m.scale);
+        ctx.quadraticCurveTo(cx, m.y - 2.5 * m.scale, cx + len, m.y + 1 * m.scale);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.restore();
+
+      // 岸際のやわらかい線（水と岸の境目を溶かす）
+      ctx.save();
+      ctx.strokeStyle = pal.shimmer;
+      ctx.lineCap = 'round';
+      [leftPts, rightPts].forEach((pts) => {
+        ctx.globalAlpha = 0.35;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        pts.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+        ctx.stroke();
+      });
+      ctx.restore();
+
       // 5. 水面のさざ波ライン（奥へ流れる動き）
       ctx.save();
       ctx.strokeStyle = pal.shimmer;
       ctx.lineCap = 'round';
       riverShimmers.forEach((s) => {
         const m = getRiverMetrics(s.t);
-        const cx = m.x + s.offset * m.halfWidth;
-        const halfLen = m.halfWidth * s.len;
+        const drift = Math.sin(timeSec * 0.7 + s.phase) * m.halfWidth * 0.05;
+        const cx = m.x + s.offset * m.halfWidth + drift;
+        const halfLen = m.halfWidth * s.len * (0.85 + 0.3 * Math.sin(timeSec * 1.1 + s.phase));
         const alpha = Math.sin(s.t * Math.PI);
-        ctx.globalAlpha = alpha * 0.8;
+        const flicker = 0.55 + 0.45 * Math.sin(timeSec * 1.6 + s.phase * 2.0);
+        ctx.globalAlpha = alpha * flicker * 0.85;
         ctx.lineWidth = Math.max(1, 2.4 * m.scale);
         ctx.beginPath();
         ctx.moveTo(cx - halfLen, m.y);
-        ctx.quadraticCurveTo(cx, m.y - 2 * m.scale, cx + halfLen, m.y);
+        ctx.quadraticCurveTo(cx, m.y - 2.5 * m.scale, cx + halfLen, m.y);
+        ctx.stroke();
+        // すぐ下の薄い影で、水面の起伏に見せる
+        ctx.globalAlpha = alpha * flicker * 0.22;
+        ctx.beginPath();
+        ctx.moveTo(cx - halfLen * 0.8, m.y + 3.5 * m.scale);
+        ctx.quadraticCurveTo(cx, m.y + 1.5 * m.scale, cx + halfLen * 0.8, m.y + 3.5 * m.scale);
         ctx.stroke();
       });
       ctx.restore();
@@ -2554,7 +2619,8 @@
       const m = getRiverMetrics(leaf.t);
       const swayX = Math.sin(leaf.swayPhase) * m.halfWidth * leaf.swayAmp;
       const x = m.x + swayX;
-      const y = m.y + (leaf.state === 'waiting' ? leaf.dragOffsetY : 0);
+      const bob = Math.sin(leaf.swayPhase * 1.7) * 2.2 * m.scale;
+      const y = m.y + bob + (leaf.state === 'waiting' ? leaf.dragOffsetY : 0);
       const scale = m.scale;
 
       // 葉全体のフェードアウト（遠くの霧へ溶ける）
@@ -2583,11 +2649,20 @@
         ctx.beginPath();
         ctx.ellipse(x, y + 4 * scale, rx, ry, 0, 0, Math.PI * 2);
         ctx.stroke();
+        // 内側にもう一重、遅れて広がる波紋
+        const inner = Math.max(0, leaf.ripple - 0.25) / 0.75;
+        if (inner > 0) {
+          ctx.globalAlpha = (1 - inner) * 0.4 * leafAlpha;
+          ctx.beginPath();
+          ctx.ellipse(x, y + 4 * scale, (18 + inner * 42) * scale, (7 + inner * 15) * scale, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
       }
 
       // 葉っぱ本体
       ctx.translate(x, y);
-      ctx.rotate(Math.sin(leaf.swayPhase * 0.8) * 0.08);
+      ctx.rotate(Math.sin(leaf.swayPhase * 0.8) * 0.11 + Math.sin(leaf.swayPhase * 0.31) * 0.05);
       ctx.scale(scale, scale);
       ctx.globalAlpha = leafAlpha;
 
@@ -3500,7 +3575,7 @@
   <script>
   // 音の機能：最初は無音。ユーザーがオンにしたときだけ、Web Audio APIで生成した小さな音を流す。
   (() => {
-    let ctx = null, master = null, riverGain = null, riverNodes = [], enabled = false;
+    let ctx = null, master = null, riverGain = null, riverNodes = [], enabled = false, dropletTimer = null;
     const btn = document.getElementById('sound-toggle');
     const label = document.getElementById('sound-toggle-label');
     const status = document.getElementById('sound-status');
@@ -3511,7 +3586,10 @@
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return false;
       ctx = new AC();
-      master = ctx.createGain(); master.gain.value = 0.6; master.connect(ctx.destination);
+      master = ctx.createGain(); master.gain.value = 0.55;
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -28; comp.ratio.value = 6;
+      master.connect(comp); comp.connect(ctx.destination);
       return true;
     }
     function noiseBuffer(seconds) {
@@ -3522,21 +3600,48 @@
     }
     function startRiver() {
       if (!ensureCtx() || riverNodes.length) return;
-      const src = ctx.createBufferSource(); src.buffer = noiseBuffer(4); src.loop = true;
-      const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 720; filter.Q.value = 0.4;
       riverGain = ctx.createGain(); riverGain.gain.value = 0;
-      riverGain.gain.linearRampToValueAtTime(0.05, ctx.currentTime + 1.2);
-      const lfo = ctx.createOscillator(); lfo.frequency.value = 0.08;
-      const lfoGain = ctx.createGain(); lfoGain.gain.value = 0.012;
-      lfo.connect(lfoGain); lfoGain.connect(riverGain.gain);
-      src.connect(filter); filter.connect(riverGain); riverGain.connect(master);
-      src.start(); lfo.start(); riverNodes = [src, lfo];
+      riverGain.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.6);
+      riverGain.connect(master);
+      const nodes = [];
+      // 層1：水の厚み（低くやわらかい流れ）
+      const low = ctx.createBufferSource(); low.buffer = noiseBuffer(5); low.loop = true;
+      const lowFilter = ctx.createBiquadFilter(); lowFilter.type = 'lowpass'; lowFilter.frequency.value = 520; lowFilter.Q.value = 0.35;
+      const lowGain = ctx.createGain(); lowGain.gain.value = 0.045;
+      low.connect(lowFilter); lowFilter.connect(lowGain); lowGain.connect(riverGain);
+      // 層2：せせらぎのきらめき（中高域が不規則に揺れる）
+      const hi = ctx.createBufferSource(); hi.buffer = noiseBuffer(4); hi.loop = true; hi.playbackRate.value = 1.7;
+      const hiFilter = ctx.createBiquadFilter(); hiFilter.type = 'bandpass'; hiFilter.frequency.value = 1900; hiFilter.Q.value = 0.55;
+      const hiGain = ctx.createGain(); hiGain.gain.value = 0.010;
+      hi.connect(hiFilter); hiFilter.connect(hiGain); hiGain.connect(riverGain);
+      // ゆっくりしたうねり（2つの周期を重ねて単調さを消す）
+      [[0.07, 0.014, lowGain.gain], [0.23, 0.006, hiGain.gain], [0.11, 260, hiFilter.frequency]].forEach(([freq, amt, param]) => {
+        const lfo = ctx.createOscillator(); lfo.frequency.value = freq;
+        const g = ctx.createGain(); g.gain.value = amt;
+        lfo.connect(g); g.connect(param); lfo.start(); nodes.push(lfo);
+      });
+      low.start(); hi.start(); nodes.push(low, hi);
+      riverNodes = nodes;
+      scheduleDroplet();
+    }
+    function scheduleDroplet() {
+      clearTimeout(dropletTimer);
+      dropletTimer = setTimeout(() => {
+        if (!enabled) return;
+        if (!document.hidden) tone(980 + Math.random() * 320, 620, 0.22, 0.010, 'sine');
+        scheduleDroplet();
+      }, 2600 + Math.random() * 4200);
     }
     function stopRiver() {
+      clearTimeout(dropletTimer); dropletTimer = null;
       if (!ctx || !riverNodes.length) return;
       const nodes = riverNodes; riverNodes = [];
-      if (riverGain) riverGain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5);
-      setTimeout(() => nodes.forEach(n => { try { n.stop(); } catch (_) {} }), 600);
+      if (riverGain) {
+        riverGain.gain.cancelScheduledValues(ctx.currentTime);
+        riverGain.gain.setValueAtTime(riverGain.gain.value, ctx.currentTime);
+        riverGain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.6);
+      }
+      setTimeout(() => nodes.forEach(n => { try { n.stop(); } catch (_) {} }), 700);
     }
     function tone(from, to, dur, vol, type) {
       if (!enabled || !ensureCtx()) return;
@@ -3550,11 +3655,27 @@
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       osc.connect(g); g.connect(master); osc.start(t); osc.stop(t + dur + 0.05);
     }
-    function plop() { // 葉っぱが水面に触れる音
-      tone(420, 170, 0.35, 0.08, 'sine');
-      setTimeout(() => tone(760, 520, 0.18, 0.025, 'sine'), 60);
+    function splash(dur, vol, freq) {
+      if (!enabled || !ensureCtx()) return;
+      const t = ctx.currentTime;
+      const src = ctx.createBufferSource(); src.buffer = noiseBuffer(1); src.playbackRate.value = 2.2;
+      const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 0.8;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(f); f.connect(g); g.connect(master);
+      src.start(t); src.stop(t + dur + 0.05);
     }
-    function tap() { tone(640, 520, 0.1, 0.03, 'triangle'); }
+    function plop() { // 葉っぱが水面に触れる音：小さな水しぶき＋水滴の余韻
+      splash(0.28, 0.035, 1400);
+      tone(380, 155, 0.38, 0.065, 'sine');
+      setTimeout(() => tone(720, 500, 0.20, 0.018, 'sine'), 90);
+    }
+    function tap() { // 木の小さい音のような、落ち着いたタップ
+      tone(235, 185, 0.09, 0.028, 'triangle');
+      splash(0.05, 0.008, 900);
+    }
 
     btn.addEventListener('click', async () => {
       if (!enabled) {
