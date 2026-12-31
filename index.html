@@ -405,8 +405,8 @@
       <!-- 2. 感情（複数追加OK・それぞれ0〜100%スライダー） -->
       <div class="bg-washi/80 rounded-2xl border border-borderline p-4 space-y-3">
         <div>
-          <span class="text-sm font-bold text-ink block">2. 感情（複数追加OK・それぞれ0〜100%）</span>
-          <p class="text-[11px] text-subink mt-0.5">モヤモヤは複数の感情が混ざっていることが普通です。当てはまるものをタップして追加できます。</p>
+          <span class="text-sm font-bold text-ink block">2. 感情（複数追加OK）</span>
+          <p class="text-[11px] text-subink mt-0.5">モヤモヤは複数の感情が混ざっていることが普通です。当てはまるものをタップして追加できます。強さ（0〜100%）は任意で、スライダーを動かしたときだけ数字を保存します。動かさなければ「未評価」のまま保存できます。</p>
         </div>
 
         <div class="flex flex-wrap gap-1.5" id="cbt-emotion-chips"></div>
@@ -516,11 +516,13 @@
 
       <!-- 保存時の自動フィードバックカード -->
       <div id="cbt-feedback" class="hidden fade-up-anim bg-sage-tint border border-sage-light rounded-2xl p-4 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-sage-dark">整理おつかれさまでした</span>
-          <button type="button" onclick="switchTab('records')" class="text-xs font-bold text-sage-dark underline">マイ記録＆天気を見る →</button>
-        </div>
+        <span class="text-xs font-bold text-sage-dark block">今日はここまででも大丈夫です</span>
+        <p class="text-xs sm:text-sm text-ink leading-relaxed">自分の気持ちに目を向ける時間が取れましたね。入力欄は空に戻してあります。</p>
         <p id="cbt-feedback-text" class="text-xs sm:text-sm text-ink leading-relaxed"></p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" onclick="switchTab('home')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-sage text-white hover:bg-sage-hover transition">今日はここまで</button>
+          <button type="button" onclick="switchTab('records')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-card text-sage-dark border border-sage-light hover:bg-washi transition">記録を振り返る</button>
+        </div>
         <div id="cbt-feedback-leaf-wrap" class="hidden pt-1">
           <button type="button" onclick="startLeafFromCbt()"
             class="px-3.5 py-2 rounded-xl text-xs font-bold bg-card hover:bg-washi text-sage-dark border border-sage-light transition">
@@ -670,7 +672,12 @@
               <button type="button" onclick="switchTab('records')" class="text-xs font-bold text-sage-dark underline">マイ記録を見る →</button>
             </div>
             <p id="leaf-feedback-text" class="text-xs text-ink leading-relaxed"></p>
-            <button type="button" onclick="switchTab('matrix')" class="text-xs font-bold text-sage-dark underline">大切にしたい方向を見つめる →</button>
+            <p class="text-xs text-ink leading-relaxed">今日はここまででも大丈夫です。入力欄は空に戻してあります。</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="switchTab('home')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-sage text-white hover:bg-sage-hover transition">今日はここまで</button>
+              <button type="button" onclick="switchTab('records')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-card text-sage-dark border border-sage-light hover:bg-washi transition">記録を振り返る</button>
+              <button type="button" onclick="switchTab('matrix')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-sage-dark underline">大切にしたい方向を見つめる →</button>
+            </div>
           </div>
         </div>
       </details>
@@ -714,7 +721,7 @@
               class="text-left rounded-2xl border-2 p-3 min-h-[112px] sm:min-h-[126px] transition flex flex-col justify-between bg-amberwarm-tint/60 border-amberwarm-border hover:border-amberwarm">
               <div>
                 <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/90 text-amberwarm-dark border border-amberwarm-border">Step 3</span>
-                <p class="text-xs font-bold text-ink mt-1 leading-tight">避けるための行動</p>
+                <p class="text-xs font-bold text-ink mt-1 leading-tight">つらいとき、つい何をする？</p><p class="text-[10px] text-subink mt-0.5">避けるための行動</p>
               </div>
               <p id="mx-preview-away" class="text-[11px] text-subink line-clamp-3 mt-1.5 leading-snug">タップして書く</p>
             </button>
@@ -723,7 +730,7 @@
               class="text-left rounded-2xl border-2 p-3 min-h-[112px] sm:min-h-[126px] transition flex flex-col justify-between bg-sage-tint/70 border-sage-light hover:border-sage">
               <div>
                 <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/90 text-sage-dark border border-sage-light">Step 4</span>
-                <p class="text-xs font-bold text-ink mt-1 leading-tight">近づく1ミリの行動</p>
+                <p class="text-xs font-bold text-ink mt-1 leading-tight">今日できそうな小さなことは？</p><p class="text-[10px] text-subink mt-0.5">近づく1ミリの行動</p>
               </div>
               <p id="mx-preview-toward" class="text-[11px] text-subink line-clamp-3 mt-1.5 leading-snug">タップして書く</p>
             </button>
@@ -732,7 +739,7 @@
               class="text-left rounded-2xl border-2 p-3 min-h-[112px] sm:min-h-[126px] transition flex flex-col justify-between bg-washi border-borderline hover:border-amberwarm">
               <div>
                 <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-white text-subink border border-borderline">Step 2</span>
-                <p class="text-xs font-bold text-ink mt-1 leading-tight">つらい感情・思考</p>
+                <p class="text-xs font-bold text-ink mt-1 leading-tight">どんな気持ちや考えが引っかかる？</p><p class="text-[10px] text-subink mt-0.5">つらい感情・思考</p>
               </div>
               <p id="mx-preview-unwanted" class="text-[11px] text-subink line-clamp-3 mt-1.5 leading-snug">タップして書く</p>
             </button>
@@ -741,7 +748,7 @@
               class="text-left rounded-2xl border-2 p-3 min-h-[112px] sm:min-h-[126px] transition flex flex-col justify-between bg-washi border-sage ring-2 ring-sage-tint">
               <div>
                 <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-sage-tint text-sage-dark border border-sage-light">Step 1</span>
-                <p class="text-xs font-bold text-ink mt-1 leading-tight">大切にしたい価値・人</p>
+                <p class="text-xs font-bold text-ink mt-1 leading-tight">本当はどんな自分でいたい？</p><p class="text-[10px] text-subink mt-0.5">大切にしたい価値・人</p>
               </div>
               <p id="mx-preview-values" class="text-[11px] text-subink line-clamp-3 mt-1.5 leading-snug">タップして書く</p>
             </button>
@@ -783,7 +790,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span id="mx-editor-step" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sage text-white">Step 1</span>
-            <h3 id="mx-editor-title" class="text-sm font-bold text-ink">大切にしたい価値・人（右下）</h3>
+            <h3 id="mx-editor-title" class="text-sm font-bold text-ink">本当はどんな自分でいたい？</h3><span id="mx-editor-term" class="text-[11px] text-subink">大切にしたい価値・人</span>
           </div>
         </div>
 
@@ -825,6 +832,11 @@
           <button type="button" onclick="switchTab('records')" class="text-xs font-bold text-sage-dark underline">マイ記録＆天気を見る →</button>
         </div>
         <p id="matrix-feedback-text" class="text-xs sm:text-sm text-ink leading-relaxed"></p>
+        <p class="text-xs sm:text-sm text-ink leading-relaxed">今日はここまででも大丈夫です。入力欄は空に戻してあります。</p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" onclick="switchTab('home')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-sage text-white hover:bg-sage-hover transition">今日はここまで</button>
+          <button type="button" onclick="switchTab('records')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-card text-sage-dark border border-sage-light hover:bg-washi transition">記録を振り返る</button>
+        </div>
       </div>
     </section>
 
@@ -854,7 +866,25 @@
         </div>
       </div>
 
-      <!-- ② 1ミリの行動：振り返り＆サイズ調整ループ -->
+      <!-- ② 保存された記録一覧（直近優先＋折りたたみ） -->
+      <div class="space-y-3">
+        <div class="flex items-end justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-ink">保存された記録一覧</h2>
+            <p class="text-xs text-subink">データはお使いの端末のブラウザ内にのみ保存されます。</p>
+          </div>
+          <span id="records-range-note" class="text-[11px] text-subink"></span>
+        </div>
+
+        <div id="records-list" class="space-y-3.5"></div>
+
+        <div id="records-more-wrap" class="hidden text-center pt-1">
+          <button type="button" id="records-more-btn" onclick="toggleShowAllRecords()"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-card border border-borderline text-subink hover:text-ink hover:border-sage transition"></button>
+        </div>
+      </div>
+
+      <!-- ③ 1ミリの行動：振り返り＆サイズ調整ループ -->
       <div class="bg-card rounded-3xl border border-borderline p-5 sm:p-6 shadow-xs space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-2">
           <div>
@@ -877,7 +907,7 @@
         </div>
       </div>
 
-      <!-- ③ テキスト相談セクション -->
+      <!-- ④ テキスト相談セクション -->
       <div class="bg-card rounded-3xl border border-sage-light p-5 sm:p-6 shadow-xs space-y-4">
         <div class="space-y-1.5">
           <span class="inline-block text-[11px] font-bold bg-sage-tint text-sage-dark border border-sage-light px-2.5 py-0.5 rounded-full">テキスト相談（1往復フィードバック）</span>
@@ -889,31 +919,13 @@
         </div>
 
         <div id="selected-consult-info" class="text-xs text-subink">
-          下の記録一覧から共有したい記録を選べます。未選択の場合は内容を空欄のまま開きます。
+          上の記録一覧から共有したい記録を選べます。未選択の場合は内容を空欄のまま開きます。
         </div>
 
         <button type="button" onclick="copyAndOpenConsultForm()"
           class="w-full py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-sage hover:bg-sage-hover active:scale-[0.99] text-white shadow-xs transition flex items-center justify-center gap-2">
           <span>共有する内容を確認する</span>
         </button>
-      </div>
-
-      <!-- ④ 保存された記録一覧（直近優先＋折りたたみ） -->
-      <div class="space-y-3">
-        <div class="flex items-end justify-between gap-2">
-          <div>
-            <h2 class="text-base font-bold text-ink">保存された記録一覧</h2>
-            <p class="text-xs text-subink">データはお使いの端末のブラウザ内にのみ保存されます。</p>
-          </div>
-          <span id="records-range-note" class="text-[11px] text-subink"></span>
-        </div>
-
-        <div id="records-list" class="space-y-3.5"></div>
-
-        <div id="records-more-wrap" class="hidden text-center pt-1">
-          <button type="button" id="records-more-btn" onclick="toggleShowAllRecords()"
-            class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-card border border-borderline text-subink hover:text-ink hover:border-sage transition"></button>
-        </div>
       </div>
 
       <section class="bg-card rounded-3xl border border-borderline p-5 space-y-3">
@@ -1257,28 +1269,32 @@
     const MATRIX_META = {
       values: {
         step: 'Step 1',
-        title: '大切にしたい価値・人',
+        title: '本当はどんな自分でいたい？',
+        term: '大切にしたい価値・人',
         hint: '本当はどうありたいですか？大切にしたい人や、大事にしたい生き方・価値観を書いてみましょう。',
         placeholder: '例：自分のペースを大事にしたい、誠実に向き合いたい、家族や友達との時間を大切にしたい',
         chips: ['自分の心と体を大切にしたい', '誠実に学び続けたい', '大切な人と穏やかに過ごしたい', '不完全でも一歩進みたい'],
       },
       unwanted: {
         step: 'Step 2',
-        title: 'つらい感情・思考',
+        title: 'どんな気持ちや考えが引っかかる？',
+        term: 'つらい感情・思考',
         hint: '大切なことに向かおうとするとき、心の中に浮かんでくる不安や思考はありますか？',
         placeholder: '例：失敗したらどうしようという焦り、嫌われる怖さ、完璧にできない無力感',
         chips: ['失敗する怖さ', '人にどう見られるかの不安', 'どうせ無理だという思考', '焦り・イライラ'],
       },
       away: {
         step: 'Step 3',
-        title: 'つらさから遠ざかる行動',
+        title: 'つらいとき、つい何をする？',
+        term: '避けるための行動',
         hint: 'つらさから離れようとするとき、どんな行動をとりますか？ 良し悪しを決めず、その場面での働きを眺めてみましょう。',
         placeholder: '例：不安をごまかすためにスマホを見続ける、やるべきことを先延ばしにする',
         chips: ['スマホをダラダラ見る', '課題を先延ばしにする', 'ひとりで抱え込んで黙る', '夜ふかししてしまう'],
       },
       toward: {
         step: 'Step 4',
-        title: '大切な方向へ近づく1ミリ',
+        title: '今日できそうな小さなことは？',
+        term: '近づく1ミリの行動',
         hint: '不安があっても大丈夫。Step 1の「大切なもの」に1ミリだけ近づく具体的な行動を1つ書いてみましょう。',
         placeholder: '例：5分だけタイマーをかけて机に向かう、温かい飲み物を飲んで深呼吸する',
         chips: ['5分だけ手をつけてみる', '信頼できる人に少し話す', '深呼吸して肩の力を抜く', '今日は早めに布団に入る'],
@@ -1633,9 +1649,8 @@
           if (isNaN(ts) || ts < cutoff) return;
           if (rec.type === 'CBT') {
             const d = rec.data || {};
-            const maxInt = (d.emotions && d.emotions.length > 0)
-              ? Math.max(...d.emotions.map((e) => Number(e.intensity) || 0))
-              : null;
+            const rated = (d.emotions || []).filter((e) => e.intensity != null).map((e) => Number(e.intensity));
+            const maxInt = rated.length ? Math.max(...rated) : null;
             seeded.push({
               timestamp: rec.createdAt,
               sourceRecordId: rec.id,
@@ -1776,8 +1791,9 @@
         else if (!e.shiftKey && (document.activeElement === items.at(-1) || !sheet.contains(document.activeElement))) { e.preventDefault(); items[0].focus(); }
       });
     }
+    let savedCbtThoughtForLeaf = '';
     function startLeafFromCbt() {
-      const thought = document.getElementById('cbt-thought').value.trim();
+      const thought = document.getElementById('cbt-thought').value.trim() || savedCbtThoughtForLeaf;
       switchTab('leaf');
       openLeafInputSheet();
       document.getElementById('leaf-sheet-input').value = thought.slice(0,60);
@@ -1871,7 +1887,7 @@
       renderCbtAfterFeelingChips();
     }
 
-    function addEmotionItem(name, intensity = 60) {
+    function addEmotionItem(name, intensity = null) {
       const trimmed = name.trim();
       if (!trimmed) return;
       if (cbtEmotions.some((e) => e.name === trimmed)) {
@@ -1889,7 +1905,7 @@
         showToast('感情の名前を入力してください');
         return;
       }
-      addEmotionItem(val, 60);
+      addEmotionItem(val);
       input.value = '';
     }
 
@@ -1912,7 +1928,7 @@
       renderCbtAfterIntensities();
       const container = document.getElementById('cbt-emotions-container');
       if (cbtEmotions.length === 0) {
-        container.innerHTML = `<p class="text-xs text-subink bg-card/70 rounded-xl border border-dashed border-borderline p-3 text-center">上のチップをタップすると、感情ごとの強さスライダーが追加されます</p>`;
+        container.innerHTML = `<p class="text-xs text-subink bg-card/70 rounded-xl border border-dashed border-borderline p-3 text-center">上のチップをタップすると感情が追加されます（強さは任意です）</p>`;
         return;
       }
       container.innerHTML = cbtEmotions.map((em) => `
@@ -1920,13 +1936,14 @@
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs sm:text-sm font-bold text-ink">${escapeHtml(em.name)}</span>
             <div class="flex items-center gap-2">
-              <span id="em-val-${em.id}" class="text-xs font-bold text-sage-dark bg-sage-tint px-2 py-0.5 rounded-md">${em.intensity}%</span>
+              <span id="em-val-${em.id}" class="text-xs font-bold text-sage-dark bg-sage-tint px-2 py-0.5 rounded-md">${em.intensity != null ? em.intensity + '%' : '未評価'}</span>
               <button type="button" onclick="removeEmotionItem('${em.id}')" aria-label="削除"
                 class="w-6 h-6 rounded-lg text-subink hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center text-sm font-bold transition">×</button>
             </div>
           </div>
-          <input type="range" min="0" max="100" value="${em.intensity}" aria-label="${escapeHtml(em.name)}の記入時の強さ" class="w-full"
+          <input type="range" min="0" max="100" value="${em.intensity != null ? em.intensity : 50}" aria-label="${escapeHtml(em.name)}の記入時の強さ（任意。動かしたときだけ保存されます）" class="w-full"
             oninput="updateEmotionIntensity('${em.id}', this.value)" />
+          ${em.intensity == null ? '<p class="text-[11px] text-subink">強さは未評価です。数字にしたいときだけスライダーを動かしてください。</p>' : ''}
         </div>
       `).join('');
     }
@@ -1937,16 +1954,17 @@
       list.innerHTML = cbtEmotions.length ? cbtEmotions.map(em => `
         <div class="border border-borderline bg-card rounded-xl p-3 space-y-2">
           <label class="flex items-center gap-2 text-xs font-semibold text-ink">
-            <input type="checkbox" ${em.afterIntensity != null ? 'checked' : ''} onchange="toggleAfterIntensity('${em.id}', this.checked)" />
-            ${escapeHtml(em.name)}（記入時 <span id="after-before-${em.id}">${em.intensity}%</span>）
+            <input type="checkbox" ${em.afterIntensityEnabled ? 'checked' : ''} onchange="toggleAfterIntensity('${em.id}', this.checked)" />
+            ${escapeHtml(em.name)}（記入時 <span id="after-before-${em.id}">${em.intensity != null ? em.intensity + '%' : '未評価'}</span>）
           </label>
-          ${em.afterIntensity != null ? `<div class="flex items-center gap-3"><input type="range" min="0" max="100" value="${em.afterIntensity}" aria-label="${escapeHtml(em.name)}の振り返り時の強さ" class="flex-1" oninput="setAfterIntensity('${em.id}',this.value)"><span id="after-val-${em.id}" class="text-xs font-semibold text-sage-dark">${em.afterIntensity}%</span></div>` : ''}
+          ${em.afterIntensityEnabled ? `<div class="flex items-center gap-3"><input type="range" min="0" max="100" value="${em.afterIntensity != null ? em.afterIntensity : 50}" aria-label="${escapeHtml(em.name)}の振り返り時の強さ（任意。動かしたときだけ保存されます）" class="flex-1" oninput="setAfterIntensity('${em.id}',this.value)"><span id="after-val-${em.id}" class="text-xs font-semibold text-sage-dark">${em.afterIntensity != null ? em.afterIntensity + '%' : '未評価'}</span></div><p class="text-[11px] text-subink">スライダーを動かしたときだけ数字を保存します。</p>` : ''}
         </div>`).join('') : '<p class="text-xs text-subink">上の欄で感情を選ぶと、ここで振り返れます。</p>';
     }
     function toggleAfterIntensity(id, enabled) {
       const em = cbtEmotions.find(e => e.id === id);
       if (!em) return;
-      em.afterIntensity = enabled ? em.intensity : null;
+      em.afterIntensityEnabled = enabled;
+      if (!enabled) em.afterIntensity = null;
       renderCbtAfterIntensities();
     }
     function setAfterIntensity(id, value) {
@@ -1995,7 +2013,7 @@
     function saveCbtRecord() {
       const data = {
         event: document.getElementById('cbt-event').value.trim(),
-        emotions: cbtEmotions.map(e => ({ name:e.name, intensity:e.intensity, ...(e.afterIntensity != null ? {afterIntensity:e.afterIntensity} : {}) })),
+        emotions: cbtEmotions.map(e => ({ name:e.name, ...(e.intensity != null ? {intensity:e.intensity} : {}), ...(e.afterIntensity != null ? {afterIntensity:e.afterIntensity} : {}) })),
         thought: document.getElementById('cbt-thought').value.trim(),
         body: document.getElementById('cbt-body').value.trim(),
         behavior: document.getElementById('cbt-behavior').value.trim(),
@@ -2007,7 +2025,8 @@
         showToast('いずれかの項目を入力してから保存してください');
         return;
       }
-      const maxIntensity = data.emotions.length ? Math.max(...data.emotions.map(e => Number(e.intensity) || 0)) : null;
+      const ratedIntensities = data.emotions.filter(e => e.intensity != null).map(e => Number(e.intensity));
+      const maxIntensity = ratedIntensities.length ? Math.max(...ratedIntensities) : null;
       if (!saveRecordAndRelated('CBT', data, {type:'cbt', maxIntensity, emotions:data.emotions.map(e => e.name)}, data.oneMm)) return;
 
       renderRecordsTabAll();
@@ -2028,7 +2047,21 @@
         document.getElementById('cbt-feedback-text').textContent = `${emMsg}${shiftMsg} ${stepMsg}`;
         leafWrap.classList.toggle('hidden', !data.thought);
       }
-      document.getElementById('cbt-feedback').classList.remove('hidden');
+      savedCbtThoughtForLeaf = data.thought;
+      ['cbt-event', 'cbt-thought', 'cbt-body', 'cbt-behavior', 'cbt-perspective', 'cbt-onemm', 'cbt-custom-emotion-input'].forEach((id) => {
+        document.getElementById(id).value = '';
+      });
+      cbtEmotions = [];
+      cbtAfterFeeling = '';
+      activePerspectivePromptIdx = -1;
+      renderCbtEmotions();
+      renderCbtPerspectiveChips();
+      renderCbtAfterFeelingChips();
+      document.getElementById('cbt-more-details').open = false;
+      document.getElementById('cbt-after-intensity-details').open = false;
+      const cbtFeedback = document.getElementById('cbt-feedback');
+      cbtFeedback.classList.remove('hidden');
+      cbtFeedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
       showToast('記録を保存しました');
     }
 
@@ -2305,7 +2338,11 @@
       const countMsg = count > 0 ? `今日${count}枚の葉っぱを見送ったあとの記録を残しました。` : '今の感覚を言葉にして記録できました。';
       const stepMsg = oneMm ? `あとは「${oneMm}」だけ意識して過ごせたら十分です。` : '思考はそのまま置いておいて、今ここに戻ってこられましたね。';
       document.getElementById('leaf-feedback-text').textContent = `${countMsg} ${oneMm ? stepMsg : '考えの変化に正解はありません。今の感覚を大切にしてください。'}`;
-      document.getElementById('leaf-feedback').classList.remove('hidden');
+      document.getElementById('leaf-reflection').value = '';
+      document.getElementById('leaf-onemm').value = '';
+      const leafFeedback = document.getElementById('leaf-feedback');
+      leafFeedback.classList.remove('hidden');
+      leafFeedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
       showToast('感覚メモを保存しました');
     }
 
@@ -3312,6 +3349,7 @@
 
       document.getElementById('mx-editor-step').textContent = meta.step;
       document.getElementById('mx-editor-title').textContent = meta.title;
+      document.getElementById('mx-editor-term').textContent = meta.term || '';
       document.getElementById('mx-editor-hint').textContent = meta.hint;
 
       const ta = document.getElementById('mx-editor-textarea');
@@ -3405,7 +3443,12 @@
         stepMsg = `まずは「${data.toward}」を1ミリだけ試してみましょう。`;
       }
       document.getElementById('matrix-feedback-text').textContent = `書けたところから、今の行動を眺める手がかりにできます。${stepMsg}`;
-      document.getElementById('matrix-feedback').classList.remove('hidden');
+      matrixValues = { values: '', unwanted: '', away: '', toward: '' };
+      updateMatrixPreviews();
+      selectMatrixQuadrant('values');
+      const matrixFeedback = document.getElementById('matrix-feedback');
+      matrixFeedback.classList.remove('hidden');
+      matrixFeedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
       showToast('記録を保存しました');
     }
 
@@ -3746,7 +3789,7 @@
         lines.push('ワーク：モヤモヤ分解（CBT 5領域）');
         if (d.event) lines.push(`■ 出来事：${d.event}`);
         if (d.emotions && d.emotions.length > 0) {
-          lines.push(`■ 感情：${d.emotions.map((e) => `${e.name}(${e.intensity}%${e.afterIntensity != null ? ` → ${e.afterIntensity}%` : ''})`).join(' / ')}`);
+          lines.push(`■ 感情：${d.emotions.map((e) => `${e.name}(${e.intensity != null ? e.intensity + '%' : '強さは未評価'}${e.afterIntensity != null ? ` → ${e.afterIntensity}%` : ''})`).join(' / ')}`);
         }
         if (d.thought) lines.push(`■ 思考：${d.thought}`);
         if (d.body) lines.push(`■ 体の反応：${d.body}`);
@@ -3766,10 +3809,10 @@
       } else {
         const d = rec.data;
         lines.push('ワーク：今の自分マップ（ACTマトリックス）');
-        if (d.values) lines.push(`■ Step1 大切にしたい価値：${d.values}`);
-        if (d.unwanted) lines.push(`■ Step2 つらい感情・思考：${d.unwanted}`);
-        if (d.away) lines.push(`■ Step3 避けるための行動：${d.away}`);
-        if (d.toward) lines.push(`■ Step4 近づく1ミリの行動：${d.toward}`);
+        if (d.values) lines.push(`■ Step1 本当はどんな自分でいたい？（大切にしたい価値・人）：${d.values}`);
+        if (d.unwanted) lines.push(`■ Step2 どんな気持ちや考えが引っかかる？（つらい感情・思考）：${d.unwanted}`);
+        if (d.away) lines.push(`■ Step3 つらいとき、つい何をする？（避けるための行動）：${d.away}`);
+        if (d.toward) lines.push(`■ Step4 今日できそうな小さなこと（近づく1ミリの行動）：${d.toward}`);
       }
       return lines.join('\n');
     }
@@ -3876,7 +3919,7 @@
         if(!obj(r)||!safeId(r.id)||!['CBT','LEAF','MATRIX'].includes(r.type)||!timestamp(r.createdAt)||!obj(r.data)) return false;
         const d=r.data;
         if(!['event','thought','body','behavior','perspective','oneMm','afterFeeling','reflection','values','unwanted','away','toward'].every(k=>opt(d[k],str))) return false;
-        if(!opt(d.emotions,a=>Array.isArray(a)&&a.every(e=>obj(e)&&str(e.name)&&pct(e.intensity)&&opt(e.afterIntensity,pct)))) return false;
+        if(!opt(d.emotions,a=>Array.isArray(a)&&a.every(e=>obj(e)&&str(e.name)&&opt(e.intensity,pct)&&opt(e.afterIntensity,pct)))) return false;
         return opt(d.thoughts,a=>Array.isArray(a)&&a.every(str)) && opt(d.leafCount,x=>number(x)&&x>=0);
       };
       const records=list(STORAGE_KEY,recordCheck);
@@ -3979,9 +4022,9 @@
                 <div class="flex items-center gap-2 text-xs">
                   <span class="w-20 shrink-0 font-semibold text-ink truncate">${escapeHtml(e.name)}</span>
                   <div class="flex-1 h-2 bg-washi rounded-full overflow-hidden border border-borderline">
-                    <div class="h-full bg-sage rounded-full" style="width:${Math.min(100, Math.max(0, Number(e.intensity) || 0))}%"></div>
+                    ${e.intensity != null ? `<div class="h-full bg-sage rounded-full" style="width:${Math.min(100, Math.max(0, Number(e.intensity) || 0))}%"></div>` : ''}
                   </div>
-                  <span class="shrink-0 text-right text-[11px] font-bold text-sage-dark">${Number(e.intensity) || 0}%${e.afterIntensity != null ? ` → ${Number(e.afterIntensity) || 0}%` : ''}</span>
+                  <span class="shrink-0 text-right text-[11px] font-bold text-sage-dark">${e.intensity != null ? (Number(e.intensity) || 0) + '%' : '未評価'}${e.afterIntensity != null ? ` → ${Number(e.afterIntensity) || 0}%` : ''}</span>
                 </div>
               `).join('')}</div>`
             : '';
@@ -4024,10 +4067,10 @@
           oneMmText = d.toward || '';
           bodyHtml = `
             <div class="matrix-grid-2x2 text-[11px] sm:text-xs">
-              <div class="bg-amberwarm-tint/50 rounded-xl p-2.5 border border-amberwarm-border"><span class="font-bold text-amberwarm-dark block">避ける行動</span>${escapeHtml(d.away || '—')}</div>
-              <div class="bg-sage-tint/60 rounded-xl p-2.5 border border-sage-light"><span class="font-bold text-sage-dark block">近づく行動</span>${escapeHtml(d.toward || '—')}</div>
-              <div class="bg-washi rounded-xl p-2.5 border border-borderline"><span class="font-bold text-subink block">つらい感情・思考</span>${escapeHtml(d.unwanted || '—')}</div>
-              <div class="bg-washi rounded-xl p-2.5 border border-borderline"><span class="font-bold text-sage-dark block">大切な価値</span>${escapeHtml(d.values || '—')}</div>
+              <div class="bg-amberwarm-tint/50 rounded-xl p-2.5 border border-amberwarm-border"><span class="font-bold text-amberwarm-dark block">つらいとき、つい何をする？</span>${escapeHtml(d.away || '—')}</div>
+              <div class="bg-sage-tint/60 rounded-xl p-2.5 border border-sage-light"><span class="font-bold text-sage-dark block">今日できそうな小さなこと</span>${escapeHtml(d.toward || '—')}</div>
+              <div class="bg-washi rounded-xl p-2.5 border border-borderline"><span class="font-bold text-subink block">引っかかる気持ち・考え</span>${escapeHtml(d.unwanted || '—')}</div>
+              <div class="bg-washi rounded-xl p-2.5 border border-borderline"><span class="font-bold text-sage-dark block">本当はどんな自分でいたい？</span>${escapeHtml(d.values || '—')}</div>
             </div>
           `;
         }
