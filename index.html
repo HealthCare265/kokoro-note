@@ -120,7 +120,6 @@
     #home-weather-grid .weather-choice { font-size:10px; }
     .leaf-privacy-choice { display:flex; align-items:flex-start; gap:8px; font-size:12px; line-height:1.6; color:#42554A; background:#F9F8F4; border:1px solid #E6E4DC; border-radius:12px; padding:10px; }
     .leaf-privacy-choice input { flex:none; width:17px; height:17px; margin-top:2px; accent-color:#4F7B66; }
-    #consult-preview-dialog a { text-decoration:none; }
 
     #toast > div { white-space: normal; text-align: center; overflow-wrap: anywhere; }
     .home-choice { display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:16px; background:#fff; border:1px solid #E6E4DC; border-radius:20px; transition: background .15s, border-color .15s; }
@@ -132,9 +131,6 @@
     .weather-choice { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-width:0; min-height:58px; padding:7px 2px; border-radius:14px; border:1px solid #E6E4DC; background:#fff; font-size:11px; line-height:1.4; font-weight:600; color:#42554A; }
     .weather-choice[aria-pressed="true"] { background:#EBF3EE; border:2px solid #4F7B66; }
     .weather-choice svg { width:28px; height:28px; }
-    #consult-preview-dialog { position:fixed; inset:0; margin:auto; width:min(92vw,560px); max-height:86dvh; overflow:auto; border:1px solid #CFE1D7; border-radius:22px; padding:20px; background:#fff; color:#2D3732; box-shadow:0 20px 60px #2D373233; }
-    #consult-preview-dialog::backdrop { background:#26332C66; }
-    #consult-preview-text { min-height:150px; }
     [id$="-sheet"] > div { max-height: min(90vh, 90dvh); overflow-y:auto; }
     @media(max-width: 480px) {
       #cbt-emotion-chips button, #cbt-after-feeling-chips button, #leaf-recent-chips button, #mx-editor-chips button { min-height:36px; }
@@ -337,10 +333,10 @@
         <p class="text-xs text-sage-dark font-medium">入力はこのブラウザに保存。すべて埋める必要はありません。</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <button type="button" class="home-choice" onclick="switchTab('cbt')"><span class="home-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5M3 7h4M3 11h4M3 15h4"/></svg></span><span class="flex-1"><span class="block text-sm font-bold text-ink">気持ちを整理したい</span><span class="block text-xs text-subink mt-1">モヤモヤ分解 · CBT</span></span><span class="text-sage" aria-hidden="true">›</span></button>
-        <button type="button" class="home-choice" onclick="switchTab('leaf')"><span class="home-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-9 0-14 5-14 11a5 5 0 005 5c6 0 9-7 9-16zM4 21 15 10"/></svg></span><span class="flex-1"><span class="block text-sm font-bold text-ink">考えすぎて疲れた</span><span class="block text-xs text-subink mt-1">葉っぱワーク · ACT</span></span><span class="text-sage" aria-hidden="true">›</span></button>
-        <button type="button" class="home-choice" onclick="switchTab('matrix')"><span class="home-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4 4-2z"/></svg></span><span class="flex-1"><span class="block text-sm font-bold text-ink">これからどうしたいか考えたい</span><span class="block text-xs text-subink mt-1">今の自分マップ · ACT</span></span><span class="text-sage" aria-hidden="true">›</span></button>
-        <button type="button" class="home-choice" onclick="switchTab('records')"><span class="home-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16M7 21h10M7 13a5 5 0 119 0M12 2v2M4 5l2 2M20 5l-2 2"/></svg></span><span class="flex-1"><span class="block text-sm font-bold text-ink">記録や小さな行動を振り返りたい</span><span class="block text-xs text-subink mt-1">マイ記録・1ミリの行動</span></span><span class="text-sage" aria-hidden="true">›</span></button>
+        <button type="button" class="home-choice" onclick="switchTab('cbt')"><span class="home-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5M3 7h4M3 11h4M3 15h4"/></svg></span><span class="flex-1"><span class="block text-sm font-bold text-ink">気持ちを整理したい</span><span class="block text-xs text-subink mt-1">モヤモヤ分解 · CBT</span><span class="block text-xs text-subink mt-1">出来事と気持ちを分けて書く</span></span><span class="text-sage" aria-hidden="true">›</span></button>
+        <button type="button" class="home-choice" onclick="switchTab('leaf')"><span class="home-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-9 0-14 5-14 11a5 5 0 005 5c6 0 9-7 9-16zM4 21 15 10"/></svg></span><span class="flex-1"><span class="block text-sm font-bold text-ink">考えすぎて疲れた</span><span class="block text-xs text-subink mt-1">葉っぱワーク · ACT</span><span class="block text-xs text-subink mt-1">葉っぱを流す。書かずに試せます</span></span><span class="text-sage" aria-hidden="true">›</span></button>
+        <button type="button" class="home-choice" onclick="switchTab('matrix')"><span class="home-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4 4-2z"/></svg></span><span class="flex-1"><span class="block text-sm font-bold text-ink">これからどうしたいか考えたい</span><span class="block text-xs text-subink mt-1">今の自分マップ · ACT</span><span class="block text-xs text-subink mt-1">大切にしたいことを見つめる</span></span><span class="text-sage" aria-hidden="true">›</span></button>
+        <button type="button" class="home-choice" onclick="switchTab('records')"><span class="home-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16M7 21h10M7 13a5 5 0 119 0M12 2v2M4 5l2 2M20 5l-2 2"/></svg></span><span class="flex-1"><span class="block text-sm font-bold text-ink">記録や小さな行動を振り返りたい</span><span class="block text-xs text-subink mt-1">マイ記録・1ミリの行動</span><span class="block text-xs text-subink mt-1">以前の記録を見返す</span></span><span class="text-sage" aria-hidden="true">›</span></button>
       </div>
       <div class="bg-card border border-borderline rounded-3xl p-5 space-y-3">
         <div>
@@ -491,6 +487,13 @@
       <div class="bg-washi/80 rounded-2xl border border-borderline p-3.5 space-y-2">
         <span class="block text-xs font-bold text-subink">書き出してみて、今の重さはどう？（えらばなくてもOK）</span>
         <div id="cbt-after-feeling-chips" class="flex flex-wrap gap-1.5"></div>
+        <div id="cbt-distress-support" class="hidden bg-card border border-sage-light rounded-xl p-3.5 space-y-2.5" role="status">
+          <p class="text-xs sm:text-sm text-ink leading-relaxed">今は、ここで止めることもできます。書いた内容を保存しなくても大丈夫です。</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="pauseCbtWork()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-sage text-white hover:bg-sage-hover transition">いったん休む</button>
+            <button type="button" onclick="showSupportInfo()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-card text-sage-dark border border-sage-light hover:bg-washi transition">相談先を見る</button>
+          </div>
+        </div>
       </div>
 
       <details id="cbt-after-intensity-details" class="bg-washi/80 rounded-2xl border border-borderline p-3.5 space-y-2">
@@ -522,12 +525,6 @@
         <div class="flex flex-wrap gap-2 pt-1">
           <button type="button" onclick="switchTab('home')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-sage text-white hover:bg-sage-hover transition">今日はここまで</button>
           <button type="button" onclick="switchTab('records')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-card text-sage-dark border border-sage-light hover:bg-washi transition">記録を振り返る</button>
-        </div>
-        <div id="cbt-feedback-leaf-wrap" class="hidden pt-1">
-          <button type="button" onclick="startLeafFromCbt()"
-            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-card hover:bg-washi text-sage-dark border border-sage-light transition">
-            思考を葉っぱに乗せてみる →
-          </button>
         </div>
       </div>
     </section>
@@ -601,6 +598,14 @@
         <span id="leaf-status" role="status" class="sr-only"></span>
       </div>
 
+      <div id="leaf-example-complete" class="hidden fade-up-anim bg-sage-tint border border-sage-light rounded-2xl p-4 space-y-2.5" role="status">
+        <p class="text-xs sm:text-sm text-ink leading-relaxed">見本はここまでです。考えがまた浮かんできても大丈夫です。今、自分の中に浮かんでいる言葉があれば、一枚の葉っぱに載せることもできます。</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="startOwnLeafFromExample()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-sage text-white hover:bg-sage-hover transition">自分の言葉で一枚</button>
+          <button type="button" onclick="finishLeafExample()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-card text-sage-dark border border-sage-light hover:bg-washi transition">今日はここまで</button>
+        </div>
+      </div>
+
       <!-- 川の下：キーボードで潰れないメイン操作バー＆当日再投入チップ -->
       <div class="space-y-3">
         <button type="button" onclick="openLeafInputSheet()"
@@ -668,15 +673,13 @@
 
           <div id="leaf-feedback" class="hidden fade-up-anim bg-sage-tint border border-sage-light rounded-2xl p-3.5 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-sage-dark">思考を見送る時間をつくれました</span>
-              <button type="button" onclick="switchTab('records')" class="text-xs font-bold text-sage-dark underline">マイ記録を見る →</button>
+              <span class="text-xs font-bold text-sage-dark">記録しました</span>
             </div>
             <p id="leaf-feedback-text" class="text-xs text-ink leading-relaxed"></p>
             <p class="text-xs text-ink leading-relaxed">今日はここまででも大丈夫です。入力欄は空に戻してあります。</p>
             <div class="flex flex-wrap gap-2 pt-1">
               <button type="button" onclick="switchTab('home')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-sage text-white hover:bg-sage-hover transition">今日はここまで</button>
               <button type="button" onclick="switchTab('records')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-card text-sage-dark border border-sage-light hover:bg-washi transition">記録を振り返る</button>
-              <button type="button" onclick="switchTab('matrix')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-sage-dark underline">大切にしたい方向を見つめる →</button>
             </div>
           </div>
         </div>
@@ -828,8 +831,7 @@
 
       <div id="matrix-feedback" class="hidden fade-up-anim bg-sage-tint border border-sage-light rounded-2xl p-4 space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-sage-dark">今の自分マップを記録しました</span>
-          <button type="button" onclick="switchTab('records')" class="text-xs font-bold text-sage-dark underline">マイ記録＆天気を見る →</button>
+          <span class="text-xs font-bold text-sage-dark">記録しました</span>
         </div>
         <p id="matrix-feedback-text" class="text-xs sm:text-sm text-ink leading-relaxed"></p>
         <p class="text-xs sm:text-sm text-ink leading-relaxed">今日はここまででも大丈夫です。入力欄は空に戻してあります。</p>
@@ -841,7 +843,7 @@
     </section>
 
     <!-- =========================================================================
-         タブ4：マイ記録＆こころ天気＆相談
+         タブ4：マイ記録＆こころ天気
     ========================================================================== -->
     <section id="panel-records" class="hidden space-y-5">
 
@@ -907,25 +909,17 @@
         </div>
       </div>
 
-      <!-- ④ テキスト相談セクション -->
-      <div class="bg-card rounded-3xl border border-sage-light p-5 sm:p-6 shadow-xs space-y-4">
+      <!-- ④ 公的相談先（記録とは切り離して案内） -->
+      <div class="bg-card rounded-3xl border border-sage-light p-5 sm:p-6 shadow-xs space-y-3">
         <div class="space-y-1.5">
-          <span class="inline-block text-[11px] font-bold bg-sage-tint text-sage-dark border border-sage-light px-2.5 py-0.5 rounded-full">テキスト相談（1往復フィードバック）</span>
-          <h2 class="text-base sm:text-lg font-bold text-ink">ひとりで抱えきれないときは、記録を送れます</h2>
+          <span class="inline-block text-[11px] font-bold bg-sage-tint text-sage-dark border border-sage-light px-2.5 py-0.5 rounded-full">公的な相談先</span>
+          <h2 class="text-base sm:text-lg font-bold text-ink">ひとりで抱えきれないときは</h2>
         </div>
-
-        <div class="bg-washi rounded-2xl border border-borderline p-4 text-xs sm:text-sm text-ink leading-relaxed">
-          電話や顔出しは不要です。単語や箇条書きのまま、うまくまとまっていなくても大丈夫。まずは記録の整理を目的としたやり取りです。医療・心理療法や緊急対応ではありません。
-        </div>
-
-        <div id="selected-consult-info" class="text-xs text-subink">
-          上の記録一覧から共有したい記録を選べます。未選択の場合は内容を空欄のまま開きます。
-        </div>
-
-        <button type="button" onclick="copyAndOpenConsultForm()"
-          class="w-full py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-sage hover:bg-sage-hover active:scale-[0.99] text-white shadow-xs transition flex items-center justify-center gap-2">
-          <span>共有する内容を確認する</span>
-        </button>
+        <p class="text-xs sm:text-sm text-ink leading-relaxed">書いた記録を送らなくても、相談先を探すことができます。差し迫った危険がある場合は、周囲の人や緊急機関に助けを求めてください。</p>
+        <ul class="space-y-2 text-xs sm:text-sm text-ink font-medium">
+          <li>よりそいホットライン（24時間無料）：<a href="tel:0120279338" class="text-sage-dark underline">0120-279-338</a></li>
+          <li>厚生労働省「まもろうよ こころ」（外部サイト）：<a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener noreferrer" class="text-sage-dark underline">相談先を探す ↗</a></li>
+        </ul>
       </div>
 
       <section class="bg-card rounded-3xl border border-borderline p-5 space-y-3">
@@ -992,7 +986,7 @@
   <footer class="bg-card border-t border-borderline mt-6">
     <div class="max-w-[760px] mx-auto px-4 py-7 space-y-4 text-xs text-subink leading-relaxed">
       <p>
-        本ツールは医療行為・診断・治療を目的としたものではなく、日々の思考整理・セルフケアのサポートを目的としています。入力した記録はこのブラウザのローカルストレージに保存されます。ツールから入力内容を自動送信することはありません。相談フォームへ貼り付けて送信した場合やバックアップを共有した場合は、その内容が端末外に出ます。共有端末では他の利用者から閲覧される可能性があります。サイトへのアクセス自体は配信サービスに記録される場合があります。
+        本ツールは医療行為・診断・治療を目的としたものではなく、日々の思考整理・セルフケアのサポートを目的としています。入力した記録はこのブラウザのローカルストレージに保存されます。ツールから入力内容を自動送信することはありません。バックアップを共有した場合は、その内容が端末外に出ます。共有端末では他の利用者から閲覧される可能性があります。サイトへのアクセス自体は配信サービスに記録される場合があります。
       </p>
       <p>
         利用状況を把握するため、公開サイトではVercel Web Analyticsによるページ訪問の統計を取得します（Cookieを使用しない方式）。アクセス時刻・参照元・端末情報・地域などの統計が対象となります。ワークに入力した文章、感情の選択・強度、こころ天気、保存された記録やワーク操作は解析用データとして送信しません。計測URLには検索文字列やハッシュを含めません。ブラウザのDo Not TrackまたはGlobal Privacy Controlが有効な場合は計測スクリプトを読み込みません。<a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-sage-dark underline">アクセス解析のプライバシーについて</a>
@@ -1174,24 +1168,6 @@
     </div>
   </div>
 
-  <dialog id="consult-preview-dialog" aria-labelledby="consult-dialog-title">
-    <div class="space-y-4">
-      <div class="flex items-start justify-between gap-2">
-        <h2 id="consult-dialog-title" class="text-lg font-bold text-ink">共有する内容を確認</h2>
-        <button type="button" onclick="document.getElementById('consult-preview-dialog').close()" aria-label="閉じる" class="text-lg px-3 py-1 rounded-xl border border-borderline">×</button>
-      </div>
-      <p class="text-sm text-subink leading-relaxed">ここに表示された内容を確認し、名前・連絡先・所属など共有したくない情報は削除してください。コピーだけでは運営者に送信されません。</p>
-      <label for="consult-preview-text" class="block text-xs font-bold text-ink">共有用テキスト（自由に編集できます）</label>
-      <textarea id="consult-preview-text" rows="7" class="w-full rounded-xl border border-borderline bg-washi px-3 py-3 text-sm" placeholder="必要な内容だけ入力できます"></textarea>
-      <button type="button" onclick="copyConsultPreview()" class="primary-touch w-full py-3 rounded-xl text-sm font-bold bg-sage text-white">この内容をコピーする</button>
-      <p id="consult-copy-status" role="status" class="text-xs text-sage-dark"></p>
-      <div class="bg-washi rounded-xl border border-borderline p-3 text-xs leading-relaxed space-y-2">
-        <p>次のフォームは外部サービス（Google フォーム）です。貼り付け・送信先・取り扱いを確認してから送信してください。返信を待てない緊急の相談には対応できません。</p>
-        <p>運営者は心理学を学んでいる大学院生です。このやり取りは医療・心理療法の代替ではありません。</p>
-      </div>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSe4vJbfVf0suhahxpOl865fdm5dhZhoAjxl8DdVawn9FuQ2Sg/viewform" target="_blank" rel="noopener noreferrer" class="block text-center primary-touch py-3 rounded-xl text-sm font-bold border border-sage-light text-sage-dark bg-sage-tint">外部の相談フォームを開く ↗</a>
-    </div>
-  </dialog>
 
   <!-- =========================================================================
        トースト通知
@@ -1206,8 +1182,20 @@
     // =========================================================================
     // 定数・ストレージキー（既存キーは後方互換を維持）
     // =========================================================================
-    const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSe4vJbfVf0suhahxpOl865fdm5dhZhoAjxl8DdVawn9FuQ2Sg/viewform';
     const SHARE_URL = 'https://kokoro-note-two.vercel.app';
+    const SAVED_FEEDBACK_MESSAGE = '記録しました。ここで終えても、あとで見返しても大丈夫です。書いたことを実際にどうするかは、あらためて考えることもできます。';
+    function showSupportInfo() {
+      const el = document.getElementById('support-info');
+      if (!el) return;
+      el.setAttribute('tabindex', '-1');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.focus({ preventScroll: true });
+    }
+    function pauseCbtWork() {
+      // 入力は保存も破棄もせず画面から離れる。戻れば続きを選べる。
+      switchTab('home');
+      showToast('いったん休みましょう。入力は保存されていません');
+    }
     // 自分のnoteプロフィールURL（例：'https://note.com/あなたのID'）を入れると、運営者カードのnoteが自動でリンクになります
     const NOTE_URL = 'https://note.com/mental_kigi';
 
@@ -1359,7 +1347,6 @@
     let matrixValues = { values: '', unwanted: '', away: '', toward: '' };
     let activeMatrixKey = 'values';
     let observerGroundingIdx = -1;
-    let selectedConsultRecordId = null;
     let pendingDeleteId = null;
     let showAllRecords = false;
     let showAllActions = false;
@@ -1887,6 +1874,7 @@
     function toggleCbtAfterFeeling(label) {
       cbtAfterFeeling = cbtAfterFeeling === label ? '' : label;
       renderCbtAfterFeelingChips();
+      document.getElementById('cbt-distress-support').classList.toggle('hidden', cbtAfterFeeling !== 'かえってつらくなった');
     }
 
     function addEmotionItem(name, intensity = null) {
@@ -2009,6 +1997,7 @@
       renderCbtEmotions();
       renderCbtPerspectiveChips();
       renderCbtAfterFeelingChips();
+      document.getElementById('cbt-distress-support').classList.add('hidden');
       document.getElementById('cbt-feedback').classList.add('hidden');
     }
 
@@ -2033,22 +2022,7 @@
 
       renderRecordsTabAll();
 
-      const leafWrap = document.getElementById('cbt-feedback-leaf-wrap');
-      if (data.afterFeeling === 'かえってつらくなった') {
-        document.getElementById('cbt-feedback-text').textContent = 'つらくなることもあります。これ以上書く必要はありません。いったん画面を閉じたり、必要に応じて信頼できる人や相談先につながったりすることを選べます。';
-        leafWrap.classList.add('hidden');
-      } else if (data.afterFeeling === '変わらない' || data.afterFeeling === 'まだ重い') {
-        const extra = data.oneMm ? `余力があれば「${data.oneMm}」だけ試してみてくださいね。` : '';
-        document.getElementById('cbt-feedback-text').textContent = `言葉にして外に出せただけで十分です。無理に解決しようとせず、試したいときは、葉っぱワークで思考を眺めることもできます。${extra}`;
-        leafWrap.classList.remove('hidden');
-      } else {
-        const emCount = data.emotions.length;
-        const emMsg = emCount > 0 ? '今の気持ちに、ひとつ名前をつけられましたね。まだモヤモヤが残っていても大丈夫です。' : '頭の中のモヤモヤを、外に置いて眺める時間が取れましたね。まだ残っていても大丈夫です。';
-        const shiftMsg = data.afterFeeling === '少し軽くなった' ? 'ほんの少しでも軽くなった感覚をそのまま大切にしてくださいね。' : '';
-        const stepMsg = data.oneMm ? `まずは「${data.oneMm}」だけ試せたら十分です。` : '今は深呼吸をひとつして、自分を労わってあげてくださいね。';
-        document.getElementById('cbt-feedback-text').textContent = `${emMsg}${shiftMsg} ${stepMsg}`;
-        leafWrap.classList.toggle('hidden', !data.thought);
-      }
+      document.getElementById('cbt-feedback-text').textContent = SAVED_FEEDBACK_MESSAGE;
       savedCbtThoughtForLeaf = data.thought;
       ['cbt-event', 'cbt-thought', 'cbt-body', 'cbt-behavior', 'cbt-perspective', 'cbt-onemm', 'cbt-custom-emotion-input'].forEach((id) => {
         document.getElementById(id).value = '';
@@ -2059,6 +2033,7 @@
       renderCbtEmotions();
       renderCbtPerspectiveChips();
       renderCbtAfterFeelingChips();
+      document.getElementById('cbt-distress-support').classList.add('hidden');
       document.getElementById('cbt-more-details').open = false;
       document.getElementById('cbt-after-intensity-details').open = false;
       const cbtFeedback = document.getElementById('cbt-feedback');
@@ -2290,7 +2265,18 @@
       leaf.state = 'flowing'; leaf.dragOffsetY = 0; leaf.ripple = .01;
       if (leafMotionPaused) { riverLeaves = riverLeaves.filter(l => l.id !== leaf.id); drawRiverScene(0); }
       renderLeafSessionUi();
-      document.getElementById('leaf-status').textContent = '葉っぱを見送りました。考えが戻ってきても大丈夫です。';
+      document.getElementById('leaf-status').textContent = leaf.isExample
+        ? '見本はここまでです。考えがまた浮かんできても大丈夫です。'
+        : '葉っぱを見送りました。考えが戻ってきても大丈夫です。';
+      if (leaf.isExample) document.getElementById('leaf-example-complete').classList.remove('hidden');
+    }
+    function startOwnLeafFromExample() {
+      document.getElementById('leaf-example-complete').classList.add('hidden');
+      openLeafInputSheet();
+    }
+    function finishLeafExample() {
+      document.getElementById('leaf-example-complete').classList.add('hidden');
+      switchTab('home');
     }
     function fillLeafExample() {
       checkLeafSessionDateReset();
@@ -2298,6 +2284,7 @@
         showToast('今の葉っぱを見送ってから、記入例を試してください'); return;
       }
       placeWaitingLeaf('ちゃんとしなきゃ', false, true);
+      document.getElementById('leaf-example-complete').classList.add('hidden');
       showToast('これは体験用の葉っぱです。記録には残りません。');
     }
     function setRememberLeafWords(enabled) {
@@ -2337,9 +2324,7 @@
       if (!saveRecordAndRelated('LEAF', data, null, oneMm)) return;
       renderRecordsTabAll();
 
-      const countMsg = count > 0 ? `今日${count}枚の葉っぱを見送ったあとの記録を残しました。` : '今の感覚を言葉にして記録できました。';
-      const stepMsg = oneMm ? `あとは「${oneMm}」だけ意識して過ごせたら十分です。` : '思考はそのまま置いておいて、今ここに戻ってこられましたね。';
-      document.getElementById('leaf-feedback-text').textContent = `${countMsg} ${oneMm ? stepMsg : '考えの変化に正解はありません。今の感覚を大切にしてください。'}`;
+      document.getElementById('leaf-feedback-text').textContent = SAVED_FEEDBACK_MESSAGE;
       document.getElementById('leaf-reflection').value = '';
       document.getElementById('leaf-onemm').value = '';
       const leafFeedback = document.getElementById('leaf-feedback');
@@ -3472,13 +3457,7 @@
 
       renderRecordsTabAll();
 
-      let stepMsg = '今の自分のバランスを真ん中から俯瞰できましたね。';
-      if (data.values && data.toward) {
-        stepMsg = `「${data.values}」に近づく一歩として、まずは「${data.toward}」を1ミリだけ試してみましょう。`;
-      } else if (data.toward) {
-        stepMsg = `まずは「${data.toward}」を1ミリだけ試してみましょう。`;
-      }
-      document.getElementById('matrix-feedback-text').textContent = `書けたところから、今の行動を眺める手がかりにできます。${stepMsg}`;
+      document.getElementById('matrix-feedback-text').textContent = SAVED_FEEDBACK_MESSAGE;
       matrixValues = { values: '', unwanted: '', away: '', toward: '' };
       updateMatrixPreviews();
       selectMatrixQuadrant('values');
@@ -3853,14 +3832,6 @@
       return lines.join('\n');
     }
 
-    function selectForConsult(id) {
-      selectedConsultRecordId = selectedConsultRecordId === id ? null : id;
-      renderRecords();
-      if (selectedConsultRecordId) {
-        showToast('この記録を相談用に選択しました');
-      }
-    }
-
     async function copySingleRecord(id) {
       const rec = getRecords().find((r) => r.id === id);
       if (!rec) return;
@@ -3868,23 +3839,6 @@
       showToast(ok ? '記録をテキストコピーしました' : 'コピーに失敗しました');
     }
 
-    function openRecordConsultPreview(id) {
-      selectedConsultRecordId = id;
-      renderRecords();
-      copyAndOpenConsultForm();
-    }
-    function copyAndOpenConsultForm() {
-      const target = getRecords().find(r => r.id === selectedConsultRecordId);
-      document.getElementById('consult-preview-text').value = target ? formatRecordAsPlainText(target) : '';
-      document.getElementById('consult-copy-status').textContent = '';
-      document.getElementById('consult-preview-dialog').showModal();
-    }
-    async function copyConsultPreview() {
-      const val = document.getElementById('consult-preview-text').value.trim();
-      if (!val) { document.getElementById('consult-copy-status').textContent = 'コピーする内容はありません。必要であればフォームに直接入力できます。'; return; }
-      const ok = await copyTextToClipboard(val);
-      document.getElementById('consult-copy-status').textContent = ok ? 'コピーしました。フォームへ貼り付ける前に内容を確認してください。' : 'コピーできませんでした。テキストを選択して手動でコピーしてください。';
-    }
     async function copyShareUrl() {
       const ok = await copyTextToClipboard(SHARE_URL);
       showToast(ok ? 'URLをコピーしました' : 'コピーに失敗しました');
@@ -3914,7 +3868,6 @@
       const logType = rec.type.toLowerCase();
       const logs = getWeatherLogs().filter(l=>l.sourceRecordId!==id && !removeActions.has(l.actionId) && !(!l.sourceRecordId && l.timestamp===rec.createdAt && l.type===logType));
       if (!writeStorageBatch([[STORAGE_KEY,records.filter(r=>r.id!==id)],[ACTIONS_KEY,allActions.filter(a=>!removeActions.has(a.id))],[WEATHER_LOGS_KEY,logs]])) return;
-      if (selectedConsultRecordId===id) selectedConsultRecordId=null;
       pendingDeleteId=null; lastSave={key:'',at:0};
       renderRecordsTabAll();
       showToast('記録と紐づくデータを削除しました');
@@ -3982,13 +3935,12 @@
       } catch(e) { showToast('復元できませんでした。対応するバックアップ形式か確認してください。'); }
     }
     function resetRuntimeData() {
-      selectedConsultRecordId=null; pendingDeleteId=null; lastSave={key:'',at:0};
+      pendingDeleteId=null; lastSave={key:'',at:0};
       showAllRecords=false; showAllActions=false;
       riverLeaves=[]; initLeafSession();
       resetCbtForm(true); resetMatrixForm(true); resetLeafMemoForm(true);
-      ['leaf-sheet-input','direct-action-input','review-next-step-input','review-adjust-input','review-rest-smaller-input','consult-preview-text'].forEach(id=>{const el=document.getElementById(id); if(el) el.value='';});
+      ['leaf-sheet-input','direct-action-input','review-next-step-input','review-adjust-input','review-rest-smaller-input'].forEach(id=>{const el=document.getElementById(id); if(el) el.value='';});
       closeLeafInputSheet(); closeActionReviewSheet(); closeAddActionSheet();
-      document.getElementById('consult-preview-dialog').close();
       updateRiverOverlayHints();
     }
     function deleteAllAppData() {
@@ -4007,16 +3959,6 @@
       const records = getRecords();
       document.getElementById('header-badge-count').textContent = records.length;
       document.getElementById('tab-badge-count').textContent = records.length;
-
-      const infoEl = document.getElementById('selected-consult-info');
-      const selectedRec = records.find((r) => r.id === selectedConsultRecordId);
-      if (selectedRec) {
-        infoEl.innerHTML = `<span class="font-bold text-sage-dark">選択中の記録：${formatDate(selectedRec.createdAt)} の記録を共有候補として確認できます</span>`;
-      } else if (records.length > 0) {
-        infoEl.textContent = `共有する記録はまだ選ばれていません。上の一覧から選べます。勝手にコピーすることはありません。`;
-      } else {
-        infoEl.textContent = '※ まだ記録がなくても、そのまま相談フォームを開いて直接入力できます。';
-      }
 
       const container = document.getElementById('records-list');
       const moreWrap = document.getElementById('records-more-wrap');
@@ -4120,7 +4062,6 @@
           }
         }
 
-        const isSelected = selectedConsultRecordId === rec.id;
         const isDeleting = pendingDeleteId === rec.id;
         const deleteUi = isDeleting
           ? `<div class="flex items-center gap-1.5">
@@ -4130,7 +4071,7 @@
           : `<button type="button" onclick="requestDelete('${rec.id}')" class="px-2 py-1 rounded-lg text-xs text-subink hover:text-rose-600 hover:bg-rose-50 transition">削除</button>`;
 
         return `
-          <article class="bg-card rounded-3xl border ${isSelected ? 'border-sage ring-2 ring-sage-tint' : 'border-borderline'} p-4 sm:p-5 shadow-xs space-y-3">
+          <article class="bg-card rounded-3xl border border-borderline p-4 sm:p-5 shadow-xs space-y-3">
             <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-borderline">
               <div class="flex items-center gap-2">
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}">${badge}</span>
@@ -4143,11 +4084,6 @@
             ${oneMmHtml}
 
             <div class="pt-2.5 border-t border-borderline flex flex-wrap items-center justify-end gap-2">
-              <button type="button" onclick="selectForConsult('${rec.id}')"
-                class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${isSelected ? 'bg-sage text-white border-sage' : 'bg-washi text-sage-dark border-sage-light hover:bg-sage-tint'}">
-                ${isSelected ? '✓ 相談用に選択中' : '相談用に選ぶ'}
-              </button>
-              ${isSelected ? `<button type="button" onclick="openRecordConsultPreview('${rec.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sage text-white">内容を確認</button>` : ''}
               <button type="button" onclick="copySingleRecord('${rec.id}')"
                 class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-washi hover:bg-slate-100 border border-borderline text-ink transition">
                 テキストコピー
