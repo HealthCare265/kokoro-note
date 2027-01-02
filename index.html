@@ -332,6 +332,15 @@
         <p class="text-sm text-subink leading-relaxed">何も書かずに、少し眺めていくだけでも大丈夫です。<br class="hidden sm:block">書かずに試して、そこで終えてもかまいません。</p>
         <p class="text-xs text-sage-dark font-medium">記録はこのブラウザに保存されます。すべて埋める必要はありません。</p>
       </div>
+      <div class="bg-card border border-borderline rounded-3xl p-5 space-y-3" aria-label="はじめての方へ">
+        <h2 class="text-base font-bold text-ink">はじめての方へ（1分だけ）</h2>
+        <ol class="space-y-2 text-sm text-subink leading-relaxed list-none">
+          <li><strong class="text-ink">1. 眺めるだけでも大丈夫。</strong>書かずに葉っぱの見本を見て、そこで終えてもかまいません。見本は記録に残りません。</li>
+          <li><strong class="text-ink">2. 気になるものを1つ選ぶ。</strong>全部やる必要はありません。空欄があっても、途中でやめても大丈夫です。</li>
+          <li><strong class="text-ink">3. 保存は任意です。</strong>保存した記録はこのブラウザだけに残り、ホームには前回の内容を表示しません。あとで見返したいときは、SNSの中ではなく普段のブラウザで開いてください。</li>
+        </ol>
+        <p class="text-xs text-subink leading-relaxed">合わない・つらいと感じたら、いつでも止めて画面から離れてください。音は最初は無音で、葉っぱワークの中でオンにしたときだけ鳴ります。</p>
+      </div>
       <div class="bg-card border border-borderline rounded-3xl p-5 space-y-3">
         <h2 class="text-base font-bold text-ink">まずは、書かずに試してみる</h2>
         <p class="text-xs text-subink leading-relaxed">葉っぱが川を流れていく様子を眺められます。入力なし・音なし・記録なしで試せます。</p>
@@ -913,7 +922,7 @@
           <div id="weather-history" class="grid grid-cols-7 gap-1"></div>
           <div id="weather-counts" class="grid grid-cols-3 gap-2 text-center"></div>
           <ul id="weather-memo-bullets" class="space-y-1.5 text-xs sm:text-sm text-ink leading-relaxed"></ul>
-          <p class="text-xs text-subink leading-relaxed">記録した内容と利用回数の振り返りです。利用頻度や時間帯から心の状態を判定するものではありません。</p>
+          <p class="text-xs text-subink leading-relaxed">選んだ天気だけを静かに振り返る場所です。記録のない日や、使わなかった期間を悪い状態として扱いません。</p>
         </div>
       </div>
 
@@ -921,8 +930,8 @@
       <div class="space-y-3">
         <div class="flex items-end justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold text-ink">保存された記録一覧</h2>
-            <p class="text-xs text-subink">データはお使いの端末のブラウザ内にのみ保存されます。</p>
+            <h2 class="text-base font-bold text-ink">保存された記録</h2>
+            <p class="text-xs text-subink leading-relaxed">一覧には日付とワーク名だけを表示します。本文は「開く」を押したときだけ表示され、閉じると隠れます。データはお使いの端末のブラウザ内にのみ保存されます。記録のない日があっても、そのまま大丈夫です。</p>
           </div>
           <span id="records-range-note" class="text-[11px] text-subink"></span>
         </div>
@@ -1408,6 +1417,7 @@
     let observerGroundingIdx = -1;
     let pendingDeleteId = null;
     let showAllRecords = false;
+    let expandedRecordId = null;
     let showAllActions = false;
     let toastTimer = null;
 
@@ -1776,6 +1786,7 @@
     function switchTab(tab, scroll = true) {
       const tabs = ['home', 'cbt', 'leaf', 'matrix', 'records', 'about', 'rest'];
       if (!tabs.includes(tab)) return;
+      if (tab !== 'records') { expandedRecordId = null; pendingDeleteId = null; }
       currentTab = tab;
       document.getElementById('header-subtitle').textContent = tab === 'home' ? 'Kigi room｜心理学とやさしいツールづくり' : '‹ ホームへ戻る';
       document.getElementById('work-nav').classList.toggle('hidden', ['home','about','rest'].includes(tab));
@@ -3578,16 +3589,8 @@
         const label = `${d.getMonth()+1}/${d.getDate()}`;
         return `<div class="flex flex-col items-center gap-1 p-1 rounded-lg ${w ? 'bg-card' : ''}" title="${label}：${w ? w.name : '未記録'}"><span class="text-[10px] text-subink">${label}</span><span class="h-7 flex items-center justify-center" aria-label="${w ? w.name : '未記録'}">${w ? w.smallSvg : '—'}</span><span class="text-[9px] text-subink leading-tight text-center">${w ? w.short : '未記録'}</span></div>`;
       }).join('');
-      const cbtCount = records.filter(r => r.type === 'CBT').length;
-      const leafCount = logs.filter(l => l.type === 'leaf').length;
-      const matrixCount = records.filter(r => r.type === 'MATRIX').length;
-      document.getElementById('weather-counts').innerHTML = [['モヤモヤ分解',cbtCount,'件'],['葉っぱを見送った',leafCount,'枚'],['自分マップ',matrixCount,'件']].map(([label,count,unit])=>`<div class="bg-card rounded-xl border border-borderline p-2"><p class="text-[10px] text-subink">${label}</p><p class="text-lg font-bold text-sage-dark">${count}<span class="text-xs font-normal">${unit}</span></p></div>`).join('');
-      const bullets = [];
-      if (actions.length) bullets.push(`更新した行動：${actions.length}件（実行済み ${actions.filter(a=>a.status==='moved').length}件・調整中 ${actions.filter(a=>a.status==='adjusted').length}件）`);
-      const slots = { '朝（5〜10時）':0, '日中（11〜16時）':0, '夕方・夜（17〜21時）':0, '深夜（22〜4時）':0 };
-      for (const r of records) { const h = new Date(r.createdAt).getHours(); const k = h >= 22 || h < 5 ? '深夜（22〜4時）' : h < 11 ? '朝（5〜10時）' : h < 17 ? '日中（11〜16時）' : '夕方・夜（17〜21時）'; slots[k]++; }
-      if (records.length) bullets.push('ワークを保存した時間帯：' + Object.entries(slots).filter(([,n])=>n).map(([k,n])=>k+' '+n+'件').join(' ／ '));
-      if (!bullets.length) bullets.push('まだ振り返りの記録はありません。気が向いたときに使ってください。');
+      document.getElementById('weather-counts').innerHTML = '';
+      const bullets = ['記録のない日も、そのまま大丈夫です。天気や回数で心の状態を採点するものではありません。感情の強さを選ばなかった記録は「未評価」のままで、0点として扱いません。'];
       document.getElementById('weather-memo-bullets').innerHTML = bullets.map(b=>`<li>・${escapeHtml(b)}</li>`).join('');
     }
 
@@ -3929,7 +3932,7 @@
       const logType = rec.type.toLowerCase();
       const logs = getWeatherLogs().filter(l=>l.sourceRecordId!==id && !removeActions.has(l.actionId) && !(!l.sourceRecordId && l.timestamp===rec.createdAt && l.type===logType));
       if (!writeStorageBatch([[STORAGE_KEY,records.filter(r=>r.id!==id)],[ACTIONS_KEY,allActions.filter(a=>!removeActions.has(a.id))],[WEATHER_LOGS_KEY,logs]])) return;
-      pendingDeleteId=null; lastSave={key:'',at:0};
+      pendingDeleteId=null; expandedRecordId=null; lastSave={key:'',at:0};
       renderRecordsTabAll();
       showToast('記録と紐づくデータを削除しました');
     }
@@ -3996,7 +3999,7 @@
       } catch(e) { showToast('復元できませんでした。対応するバックアップ形式か確認してください。'); }
     }
     function resetRuntimeData() {
-      pendingDeleteId=null; lastSave={key:'',at:0};
+      pendingDeleteId=null; expandedRecordId=null; lastSave={key:'',at:0};
       showAllRecords=false; showAllActions=false;
       riverLeaves=[]; initLeafSession();
       resetCbtForm(true); resetMatrixForm(true); resetLeafMemoForm(true);
@@ -4016,6 +4019,11 @@
       renderRecords();
     }
 
+    function toggleRecordBody(id) {
+      expandedRecordId = expandedRecordId === id ? null : id;
+      if (expandedRecordId !== id) pendingDeleteId = null;
+      renderRecords();
+    }
     function renderRecords() {
       const records = getRecords();
       // ホーム・ヘッダーに記録件数を表示しない（共有端末でのプライバシー配慮）
@@ -4040,9 +4048,7 @@
       // 直近10件を標準表示（それ以前は折りたたみ）
       const defaultLimit = 10;
       const visibleRecords = showAllRecords ? records : records.slice(0, defaultLimit);
-      rangeNote.textContent = records.length > defaultLimit && !showAllRecords
-        ? `最新${defaultLimit}件を表示中`
-        : `全${records.length}件`;
+      rangeNote.textContent = records.length > defaultLimit && !showAllRecords ? '新しい順に表示中' : '';
 
       container.innerHTML = visibleRecords.map((rec) => {
         let badge = '';
@@ -4130,32 +4136,33 @@
              </div>`
           : `<button type="button" onclick="requestDelete('${rec.id}')" class="px-2 py-1 rounded-lg text-xs text-subink hover:text-rose-600 hover:bg-rose-50 transition">削除</button>`;
 
+        const isOpen = expandedRecordId === rec.id;
         return `
           <article class="bg-card rounded-3xl border border-borderline p-4 sm:p-5 shadow-xs space-y-3">
-            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-borderline">
-              <div class="flex items-center gap-2">
+            <div class="flex items-center justify-between gap-2 ${isOpen ? 'pb-2.5 border-b border-borderline' : ''}">
+              <div class="flex items-center gap-2 min-w-0">
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}">${badge}</span>
                 <time class="text-[11px] text-subink">${formatDate(rec.createdAt)}</time>
               </div>
-              ${deleteUi}
+              <button type="button" onclick="toggleRecordBody('${rec.id}')" aria-expanded="${isOpen}" class="px-4 py-2 rounded-xl text-xs font-bold bg-sage-tint border border-sage-light text-sage-dark shrink-0" style="min-height:44px">${isOpen ? '閉じる' : '開く'}</button>
             </div>
-
+            ${isOpen ? `
             ${bodyHtml}
             ${oneMmHtml}
-
-            <div class="pt-2.5 border-t border-borderline flex flex-wrap items-center justify-end gap-2">
+            <div class="pt-2.5 border-t border-borderline flex flex-wrap items-center justify-between gap-2">
+              ${deleteUi}
               <button type="button" onclick="copySingleRecord('${rec.id}')"
                 class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-washi hover:bg-slate-100 border border-borderline text-ink transition">
                 テキストコピー
               </button>
-            </div>
+            </div>` : ''}
           </article>
         `;
       }).join('');
 
       if (records.length > defaultLimit) {
         moreWrap.classList.remove('hidden');
-        moreBtn.textContent = showAllRecords ? '最新10件だけ表示する' : `過去の記録をすべて見る（あと${records.length - defaultLimit}件）`;
+        moreBtn.textContent = showAllRecords ? '新しい記録だけ表示する' : '過去の記録も見る';
       } else {
         moreWrap.classList.add('hidden');
       }
