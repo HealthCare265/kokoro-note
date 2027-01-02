@@ -281,7 +281,7 @@
       <button type="button" onclick="switchTab('records')"
         class="text-xs font-semibold text-sage-dark bg-sage-tint hover:bg-sage-light/80 border border-sage-light px-3 py-2 rounded-xl transition flex items-center gap-1.5 shrink-0" style="min-height:44px">
         <span>マイ記録</span>
-        <span id="header-badge-count" class="bg-sage text-white text-[11px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+        
       </button>
       </div>
     </div>
@@ -316,38 +316,87 @@
         class="px-2.5 py-2.5 rounded-xl text-xs font-bold transition-all text-subink hover:text-ink text-center">
         <span class="inline-flex items-center justify-center gap-1">
           <span>マイ記録＆天気</span>
-          <span id="tab-badge-count" class="bg-sage text-white text-[10px] font-bold px-1.5 rounded-full">0</span>
+          
         </span>
         <span class="block text-[10px] font-normal text-subink mt-0.5">こころ天気・行動・相談</span>
       </button>
     </nav>
 
-    <!-- ホーム：今日の状態から選ぶ -->
+    <!-- ホーム：前回の悩み・感情・天気・記録件数を表示しない -->
     <section id="panel-home" class="space-y-4">
       <div class="home-hero rounded-3xl border border-sage-light p-5 sm:p-7 space-y-3">
         <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-sage-dark">
-          <span class="w-2 h-2 rounded-full bg-sage"></span> 無料・登録不要
+          <span class="w-2 h-2 rounded-full bg-sage"></span> 無料・登録不要・入力内容の外部送信なし
         </div>
-        <h1 id="home-title" class="font-bold text-ink tracking-tight" style="font-size:clamp(22px,7vw,30px);line-height:1.35"><span style="display:block;white-space:nowrap;word-break:keep-all">今日は、</span><span style="display:block;white-space:nowrap;word-break:keep-all">どんな気分ですか？</span></h1>
-        <p class="text-sm text-subink leading-relaxed">考えを整理したい日も、何も書けない日も。<br class="hidden sm:block">今の自分に合うワークを、ひとつだけ選んでみましょう。</p>
-        <p class="text-xs text-sage-dark font-medium">入力はこのブラウザに保存。すべて埋める必要はありません。</p>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <button type="button" class="home-choice" onclick="switchTab('cbt')"><span class="home-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5M3 7h4M3 11h4M3 15h4"/></svg></span><span class="flex-1"><span class="block text-sm font-bold text-ink">気持ちを整理したい</span><span class="block text-xs text-subink mt-1">モヤモヤ分解 · CBT</span><span class="block text-xs text-subink mt-1">出来事と気持ちを分けて書く</span></span><span class="text-sage" aria-hidden="true">›</span></button>
-        <button type="button" class="home-choice" onclick="switchTab('leaf')"><span class="home-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-9 0-14 5-14 11a5 5 0 005 5c6 0 9-7 9-16zM4 21 15 10"/></svg></span><span class="flex-1"><span class="block text-sm font-bold text-ink">考えすぎて疲れた</span><span class="block text-xs text-subink mt-1">葉っぱワーク · ACT</span><span class="block text-xs text-subink mt-1">葉っぱを流す。書かずに試せます</span></span><span class="text-sage" aria-hidden="true">›</span></button>
-        <button type="button" class="home-choice" onclick="switchTab('matrix')"><span class="home-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4 4-2z"/></svg></span><span class="flex-1"><span class="block text-sm font-bold text-ink">これからどうしたいか考えたい</span><span class="block text-xs text-subink mt-1">今の自分マップ · ACT</span><span class="block text-xs text-subink mt-1">大切にしたいことを見つめる</span></span><span class="text-sage" aria-hidden="true">›</span></button>
-        <button type="button" class="home-choice" onclick="switchTab('records')"><span class="home-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16M7 21h10M7 13a5 5 0 119 0M12 2v2M4 5l2 2M20 5l-2 2"/></svg></span><span class="flex-1"><span class="block text-sm font-bold text-ink">記録や小さな行動を振り返りたい</span><span class="block text-xs text-subink mt-1">マイ記録・1ミリの行動</span><span class="block text-xs text-subink mt-1">以前の記録を見返す</span></span><span class="text-sage" aria-hidden="true">›</span></button>
+        <h1 id="home-title" class="font-bold text-ink tracking-tight" style="font-size:clamp(22px,7vw,30px);line-height:1.35">今日は、どうしたいですか？</h1>
+        <p class="text-sm text-subink leading-relaxed">何も書かずに、少し眺めていくだけでも大丈夫です。<br class="hidden sm:block">書かずに試して、そこで終えてもかまいません。</p>
+        <p class="text-xs text-sage-dark font-medium">記録はこのブラウザに保存されます。すべて埋める必要はありません。</p>
       </div>
       <div class="bg-card border border-borderline rounded-3xl p-5 space-y-3">
-        <div>
-          <h2 class="text-base font-bold text-ink">今日のこころ天気</h2>
-          <p class="text-xs text-subink mt-1">言葉にできない日も、近い空模様をひとつ選ぶだけで大丈夫。</p>
-        </div>
-        <div id="home-weather-grid" class="grid grid-cols-5 gap-1.5" aria-label="今日のこころ天気"></div>
-        <p id="home-weather-status" class="text-xs text-subink" aria-live="polite">選択は任意です。</p>
-        <button type="button" onclick="switchTab('records')" class="text-xs font-semibold text-sage-dark underline">これまでの記録を見る</button>
+        <h2 class="text-base font-bold text-ink">まずは、書かずに試してみる</h2>
+        <p class="text-xs text-subink leading-relaxed">葉っぱが川を流れていく様子を眺められます。入力なし・音なし・記録なしで試せます。</p>
+        <button type="button" onclick="startLeafExampleFromHome()" class="px-5 py-3 rounded-xl text-sm font-bold bg-sage hover:bg-sage-hover text-white shadow-xs transition" style="min-height:48px">動きをためす</button>
       </div>
-      <p class="text-xs text-subink text-center leading-relaxed">このノートは、診断や治療ではなく日々のセルフケアのための道具です。<br><a href="#support-info" class="underline text-sage-dark">つらさが強いときの相談先</a></p>
+      <h2 class="text-sm font-bold text-ink pt-1">今の自分に合わせて選ぶ</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button type="button" class="home-choice" onclick="switchTab('cbt')"><span class="flex-1"><span class="block text-sm font-bold text-ink">気持ちを整理したい</span><span class="block text-xs text-subink mt-1">モヤモヤ分解</span><span class="block text-xs text-subink mt-1">出来事と気持ちを分けてみる</span></span><span class="text-sage" aria-hidden="true">›</span></button>
+        <button type="button" class="home-choice" onclick="switchTab('leaf')"><span class="flex-1"><span class="block text-sm font-bold text-ink">考えから少し離れたい</span><span class="block text-xs text-subink mt-1">葉っぱワーク</span><span class="block text-xs text-subink mt-1">浮かんだ言葉を葉っぱに載せる</span></span><span class="text-sage" aria-hidden="true">›</span></button>
+        <button type="button" class="home-choice" onclick="switchTab('matrix')"><span class="flex-1"><span class="block text-sm font-bold text-ink">これからのことを考えたい</span><span class="block text-xs text-subink mt-1">今の自分マップ</span><span class="block text-xs text-subink mt-1">大切にしたいことを見つめる</span></span><span class="text-sage" aria-hidden="true">›</span></button>
+        <button type="button" class="home-choice" onclick="switchTab('records')"><span class="flex-1"><span class="block text-sm font-bold text-ink">今の気分だけ残したい</span><span class="block text-xs text-subink mt-1">こころ天気・マイ記録</span><span class="block text-xs text-subink mt-1">空模様をひとつ選ぶ／記録を見る</span></span><span class="text-sage" aria-hidden="true">›</span></button>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button type="button" onclick="switchTab('rest')" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-card border border-borderline text-sage-dark" style="min-height:44px">ひと休み</button>
+        <button type="button" onclick="switchTab('records')" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-card border border-borderline text-sage-dark" style="min-height:44px">マイ記録</button>
+        <button type="button" onclick="switchTab('about')" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-card border border-borderline text-sage-dark" style="min-height:44px">このツールの考え方と限界</button>
+        <button type="button" onclick="showSupportInfo()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-card border border-borderline text-sage-dark" style="min-height:44px">相談先を見る</button>
+      </div>
+      <p class="text-xs text-subink text-center leading-relaxed">このノートは、診断や治療ではなく日々のセルフケアのための道具です。<br>『こころの整理ノート』自体の有効性と安全性は、まだ検証されていません。</p>
+    </section>
+
+    <!-- ひと休み：自動開始なし・呼吸以外の選択肢・途中終了可 -->
+    <section id="panel-rest" class="hidden bg-card rounded-3xl border border-borderline p-5 sm:p-6 space-y-4">
+      <h2 class="text-base sm:text-lg font-bold text-ink">ひと休み</h2>
+      <p class="text-sm text-subink leading-relaxed">練習を選ばずに休んでも大丈夫です。目を閉じる必要も、呼吸の秒数を合わせる必要もありません。途中で終えられます。</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button type="button" class="home-choice" onclick="showRestNote('周りにある色や形を、ひとつだけ眺めてみましょう。')"><span class="flex-1"><span class="block text-sm font-bold text-ink">色や形を眺める</span></span></button>
+        <button type="button" class="home-choice" onclick="showRestNote('今いる場所の音に、そっと気づいてみましょう。')"><span class="flex-1"><span class="block text-sm font-bold text-ink">音に気づく</span></span></button>
+        <button type="button" class="home-choice" onclick="showRestNote('自然な呼吸に気づくだけで大丈夫です。息を止めたり、秒数を合わせたりしなくてかまいません。合わないと感じたら止めてください。')"><span class="flex-1"><span class="block text-sm font-bold text-ink">呼吸に気づく（任意）</span></span></button>
+        <button type="button" class="home-choice" onclick="showRestNote('何もせずに休んで大丈夫です。')"><span class="flex-1"><span class="block text-sm font-bold text-ink">何もせずに休む</span></span></button>
+      </div>
+      <p id="rest-note" class="hidden text-sm text-ink bg-sage-tint/75 border border-sage-light rounded-2xl p-3.5 leading-relaxed" aria-live="polite"></p>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="switchTab('home')" class="px-5 py-3 rounded-xl text-sm font-bold bg-sage text-white" style="min-height:48px">今日はここまで</button>
+        <button type="button" onclick="showSupportInfo()" class="px-4 py-3 rounded-xl text-xs font-semibold border border-borderline text-sage-dark" style="min-height:48px">相談先を見る</button>
+      </div>
+    </section>
+
+    <!-- 考え方と限界 -->
+    <section id="panel-about" class="hidden bg-card rounded-3xl border border-borderline p-5 sm:p-6 space-y-4 text-sm leading-relaxed text-ink">
+      <h2 class="text-base sm:text-lg font-bold">このツールの考え方と限界</h2>
+      <p>返事を待って何度もスマホを見てしまう夜や、疲れているけれど何があったのかうまく言えない日に、今の自分のことを少しだけ整理するための道具です。悩みを書かずに葉っぱの見本を眺めて、そこで終えてもかまいません。</p>
+      <p class="bg-washi border border-borderline rounded-2xl p-3.5"><strong>『こころの整理ノート』自体の有効性と安全性は、まだ検証されていません。</strong>どんな人にどのくらい役立つか、どんな負担が生じるかはわかっていません。診断や治療、緊急時の対応は行いません。運営者が入力を見守ったり、内容に応じて連絡したりする仕組みもありません。</p>
+      <h3 class="font-bold pt-1">合わないと感じたら</h3>
+      <p class="text-subink">書くうちに嫌な場面が何度も浮かぶ、体の感覚に意識を向けると不安が強くなる、川の動きや音がつらい。そんなときは途中でもワークを止めて、画面から離れてかまいません。つらさが続くときや生活に支障があるときは、身近な人や相談窓口、医療機関を頼ることもできます。今すぐ身の安全を保てないときは、ワークを中断し、近くの人や緊急機関に助けを求めてください。</p>
+      <button type="button" onclick="showSupportInfo()" class="px-4 py-2.5 rounded-xl text-xs font-semibold border border-borderline text-sage-dark" style="min-height:44px">相談先を見る</button>
+      <h3 class="font-bold pt-1">参考にしている考え方</h3>
+      <ul class="space-y-2 text-subink list-disc pl-5">
+        <li><strong class="text-ink">モヤモヤ分解：</strong>認知行動療法（CBT）の5領域モデルを参考に、出来事・考え・気持ち・体の反応・行動に分けて眺めます。</li>
+        <li><strong class="text-ink">葉っぱワーク：</strong>ACTの脱フュージョンを参考に、浮かんだ言葉を葉っぱに載せて眺める練習です。考えが戻ってきても、何度も流す必要はありません。</li>
+        <li><strong class="text-ink">今の自分マップと1ミリの行動：</strong>ACTの価値と行動の考え方を参考にしています。同じ行動でも、つらい気持ちから離れるためか、大切なことに近づくためかで意味が変わります。書いたことを実行するかは、あとで決められます。</li>
+        <li><strong class="text-ink">こころ天気：</strong>気持ちを空模様にたとえる独自の表現です。天気から心の状態や病気の有無を判定することはできません。</li>
+      </ul>
+      <p class="text-subink">参考にした心理学の考え方には研究があります。このツールそのものについて、どんな人にどれほど役立つか、どのような負担が生じるかは、まだ十分に確かめられていません。</p>
+      <h3 class="font-bold pt-1">書いたことはどこに残りますか</h3>
+      <p class="text-subink">記録は、使った端末のそのブラウザに保存されます。同じスマホでも、SNSの中で開いた画面と普段使うブラウザで記録が別になることがあります。あとで見返したいときは、書き始める前に普段のブラウザで開いてください。葉っぱの見本は記録に残りません。共有端末では、同じブラウザを使う人に記録を見られる可能性があります。ホームには前回の悩み・感情・こころ天気・記録件数を表示しませんが、マイ記録を開けば本文が見られます。</p>
+      <p class="text-subink">ワークに入力した文章、選んだ感情や強さ、こころ天気、記録の内容を、このツールが外部に送信することはありません。サイトではページへの訪問統計を取得しています。</p>
+      <h3 class="font-bold pt-1">運営と参考資料</h3>
+      <p class="text-subink">Kigi roomが個人で制作・運営しています。以下は考え方や注意点の参考資料で、このノートの効果や安全性を調べたものではありません。</p>
+      <ul class="space-y-1 text-subink list-disc pl-5">
+        <li><a class="underline text-sage-dark" href="https://www.merseycare.nhs.uk/cbt-films" target="_blank" rel="noopener noreferrer">Mersey Care NHS｜CBTと5領域モデル（英語）</a></li>
+        <li><a class="underline text-sage-dark" href="https://contextualscience.org/the_six_core_processes_of_act" target="_blank" rel="noopener noreferrer">ACBS｜ACTの中核プロセス（英語）</a></li>
+        <li><a class="underline text-sage-dark" href="https://www.nhs.uk/mental-health/self-help/tips-and-support/mindfulness/" target="_blank" rel="noopener noreferrer">NHS｜マインドフルネスが合わない場合（英語）</a></li>
+      </ul>
+      <button type="button" onclick="switchTab('home')" class="px-5 py-3 rounded-xl text-sm font-bold bg-sage text-white" style="min-height:48px">ホームへ戻る</button>
     </section>
 
     <!-- =========================================================================
@@ -1191,6 +1240,16 @@
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       el.focus({ preventScroll: true });
     }
+    function startLeafExampleFromHome() {
+      switchTab('leaf');
+      requestAnimationFrame(() => fillLeafExample());
+    }
+    function showRestNote(text) {
+      const el = document.getElementById('rest-note');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove('hidden');
+    }
     function pauseCbtWork() {
       // 入力は保存も破棄もせず画面から離れる。戻れば続きを選べる。
       switchTab('home');
@@ -1715,11 +1774,11 @@
     // タブ切替
     // =========================================================================
     function switchTab(tab, scroll = true) {
-      const tabs = ['home', 'cbt', 'leaf', 'matrix', 'records'];
+      const tabs = ['home', 'cbt', 'leaf', 'matrix', 'records', 'about', 'rest'];
       if (!tabs.includes(tab)) return;
       currentTab = tab;
       document.getElementById('header-subtitle').textContent = tab === 'home' ? 'Kigi room｜心理学とやさしいツールづくり' : '‹ ホームへ戻る';
-      document.getElementById('work-nav').classList.toggle('hidden', tab === 'home');
+      document.getElementById('work-nav').classList.toggle('hidden', ['home','about','rest'].includes(tab));
       tabs.forEach(t => {
         const panel = document.getElementById('panel-' + t);
         const btn = document.getElementById('tab-btn-' + t);
@@ -1740,7 +1799,7 @@
           resizeRiverCanvas(); startRiverAnimation();
         });
       } else stopRiverAnimation();
-      if (tab === 'records' || tab === 'home') renderRecordsTabAll();
+      if (tab === 'records') renderRecordsTabAll();
       if (scroll) window.scrollTo({top:0, behavior:'instant'});
     }
 
@@ -3501,8 +3560,10 @@
         return `<button type="button" class="weather-choice" aria-pressed="${k === manual}" onclick="setManualWeather('${k}')" aria-label="${w.name}">${w.smallSvg}<span>${w.short}</span></button>`;
       }).join('');
       document.getElementById('weather-picker-grid').innerHTML = choices;
-      document.getElementById('home-weather-grid').innerHTML = choices;
-      document.getElementById('home-weather-status').textContent = manual ? `今日の天気：${meta.name}（タップして変更できます）` : '選択は任意です。';
+      const homeWeatherGrid = document.getElementById('home-weather-grid');
+      if (homeWeatherGrid) homeWeatherGrid.innerHTML = choices;
+      const homeWeatherStatus = document.getElementById('home-weather-status');
+      if (homeWeatherStatus) homeWeatherStatus.textContent = manual ? `今日の天気：${meta.name}（タップして変更できます）` : '選択は任意です。';
       const cutoff = new Date();
       cutoff.setDate(cutoff.getDate() - 6); cutoff.setHours(0,0,0,0);
       const logs = getWeatherLogs().filter(l => new Date(l.timestamp) >= cutoff);
@@ -3957,8 +4018,7 @@
 
     function renderRecords() {
       const records = getRecords();
-      document.getElementById('header-badge-count').textContent = records.length;
-      document.getElementById('tab-badge-count').textContent = records.length;
+      // ホーム・ヘッダーに記録件数を表示しない（共有端末でのプライバシー配慮）
 
       const container = document.getElementById('records-list');
       const moreWrap = document.getElementById('records-more-wrap');
@@ -4273,10 +4333,17 @@
       if (isLeafVisible()) startRiver(); else stopRiver();
     }).observe(leafPanel, { attributes: true, attributeFilter: ['class'] });
 
-    document.addEventListener('visibilitychange', () => {
-      if (!ctx || !enabled) return;
-      if (document.hidden) ctx.suspend(); else ctx.resume();
-    });
+    function stopSoundForLeave() {
+      if (!enabled) return;
+      enabled = false; stopRiver();
+      if (ctx && ctx.state === 'running') ctx.suspend();
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-label', '葉っぱワークの音をオンにする');
+      label.textContent = '川の音オフ';
+      status.textContent = '画面を離れたため音を止めました。';
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopSoundForLeave(); });
+    window.addEventListener('pagehide', stopSoundForLeave);
   })();
   </script>
 </body>
