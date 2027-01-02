@@ -365,12 +365,14 @@
     <!-- ひと休み：自動開始なし・呼吸以外の選択肢・途中終了可 -->
     <section id="panel-rest" class="hidden bg-card rounded-3xl border border-borderline p-5 sm:p-6 space-y-4">
       <h2 class="text-base sm:text-lg font-bold text-ink">ひと休み</h2>
-      <p class="text-sm text-subink leading-relaxed">練習を選ばずに休んでも大丈夫です。目を閉じる必要も、呼吸の秒数を合わせる必要もありません。途中で終えられます。</p>
+      <p class="text-sm text-subink leading-relaxed">何もしないまま、ここで閉じられます。練習を選ばずに休んでも大丈夫です。目を閉じる必要も、呼吸の秒数を合わせる必要もありません。途中で終えられます。運転中など、画面操作が安全にできない状況では使わないでください。</p>
+      <button type="button" onclick="switchTab('home')" class="px-5 py-3 rounded-xl text-sm font-bold bg-sage text-white" style="min-height:48px">閉じる</button>
+      <p class="text-xs font-bold text-subink">別の休み方を見る（任意）</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <button type="button" class="home-choice" onclick="showRestNote('周りにある色や形を、ひとつだけ眺めてみましょう。')"><span class="flex-1"><span class="block text-sm font-bold text-ink">色や形を眺める</span></span></button>
-        <button type="button" class="home-choice" onclick="showRestNote('今いる場所の音に、そっと気づいてみましょう。')"><span class="flex-1"><span class="block text-sm font-bold text-ink">音に気づく</span></span></button>
-        <button type="button" class="home-choice" onclick="showRestNote('自然な呼吸に気づくだけで大丈夫です。息を止めたり、秒数を合わせたりしなくてかまいません。合わないと感じたら止めてください。')"><span class="flex-1"><span class="block text-sm font-bold text-ink">呼吸に気づく（任意）</span></span></button>
         <button type="button" class="home-choice" onclick="showRestNote('何もせずに休んで大丈夫です。')"><span class="flex-1"><span class="block text-sm font-bold text-ink">何もせずに休む</span></span></button>
+        <button type="button" class="home-choice" onclick="showRestNote('もし周りを見られそうなら、目に入る色をひとつ。何も探さず、そのまま閉じてもかまいません。')"><span class="flex-1"><span class="block text-sm font-bold text-ink">色や形を眺める</span></span></button>
+        <button type="button" class="home-choice" onclick="showRestNote('もし聞けそうなら、今いる場所の音にそっと気づいてみましょう。音が気になるときは、そのまま閉じてかまいません。')"><span class="flex-1"><span class="block text-sm font-bold text-ink">音に気づく</span></span></button>
+        <button type="button" class="home-choice" onclick="showRestNote('自然な呼吸に気づくだけで大丈夫です。息を止めたり、秒数を合わせたりしなくてかまいません。合わないと感じたら止めてください。')"><span class="flex-1"><span class="block text-sm font-bold text-ink">呼吸に気づく（任意）</span></span></button>
       </div>
       <p id="rest-note" class="hidden text-sm text-ink bg-sage-tint/75 border border-sage-light rounded-2xl p-3.5 leading-relaxed" aria-live="polite"></p>
       <div class="flex flex-wrap gap-2">
@@ -391,8 +393,9 @@
       <ul class="space-y-2 text-subink list-disc pl-5">
         <li><strong class="text-ink">モヤモヤ分解：</strong>認知行動療法（CBT）の5領域モデルを参考に、出来事・考え・気持ち・体の反応・行動に分けて眺めます。</li>
         <li><strong class="text-ink">葉っぱワーク：</strong>ACTの脱フュージョンを参考に、浮かんだ言葉を葉っぱに載せて眺める練習です。考えが戻ってきても、何度も流す必要はありません。</li>
-        <li><strong class="text-ink">今の自分マップと1ミリの行動：</strong>ACTの価値と行動の考え方を参考にしています。同じ行動でも、つらい気持ちから離れるためか、大切なことに近づくためかで意味が変わります。書いたことを実行するかは、あとで決められます。</li>
-        <li><strong class="text-ink">こころ天気：</strong>気持ちを空模様にたとえる独自の表現です。天気から心の状態や病気の有無を判定することはできません。</li>
+        <li><strong class="text-ink">今の自分マップと1ミリの行動：</strong>ACTの価値と行動の考え方を参考にしています。同じ行動でも、つらい気持ちや言葉から離れようとするためか、大切なことに近づこうとするためかで意味が変わります。行動の見た目だけで回避かどうかは決めません。離れることが自分を守る場面もあります。書いたことを実行するかは、あとで決められます。</li>
+        <li><strong class="text-ink">こころ天気：</strong>気持ちを空模様にたとえる独自の表現です。本人が選んだときだけ記録し、ツールが自動で判定したものではありません。天気から心の状態や病気の有無を判定することはできません。</li>
+        <li><strong class="text-ink">1ミリの行動の問い：</strong>「自分で決められそうな部分はありますか？」は問題解決の考え方を参考にした短い問いです。この短い問い自体の有効性や安全性は検証されていません。決めないことも選べます。</li>
       </ul>
       <p class="text-subink">参考にした心理学の考え方には研究があります。このツールそのものについて、どんな人にどれほど役立つか、どのような負担が生じるかは、まだ十分に確かめられていません。</p>
       <h3 class="font-bold pt-1">書いたことはどこに残りますか</h3>
@@ -428,7 +431,7 @@
 
       <!-- 3行以内のやさしいミニ解説 -->
       <div class="bg-sage-tint/75 border border-sage-light rounded-2xl p-3.5 text-xs sm:text-sm text-ink leading-relaxed">
-        つらい出来事があったとき、頭の中は「事実・感情・思考・体・行動」がごちゃ混ぜになりがちです。5つの箱に分けて書くことで、今起きていることを整理する手がかりになります。軽くならなくても大丈夫です。
+        どんな場面だったか、どんな気持ちだったか、頭に浮かんだ言葉はあったか。書けたところで区切れます。軽くならなくても、現実の困りごとが残っても大丈夫です。考え方だけの問題として扱うものではありません。
       </div>
 
       <!-- 順番の誤解を解く安心ガイド＋ミニ図解バッジ -->
@@ -451,16 +454,17 @@
 
       <!-- 1. 出来事 -->
       <div class="space-y-1.5">
-        <label for="cbt-event" class="block text-sm font-bold text-ink">1. 出来事（なにがあった？）</label>
-        <textarea id="cbt-event" rows="2" placeholder="例：返信が遅い、会議でうまく言えなかった、SNSを見て落ち込んだ"
+        <label for="cbt-event" class="block text-sm font-bold text-ink">1. どんな場面でしたか？</label>
+        <p class="text-[11px] text-subink">わかっている範囲で。名前やメッセージの全文は不要です。空欄でも次へ進めます。</p>
+        <textarea id="cbt-event" rows="2" placeholder="例：夕方に送って、夜に見たら既読だった"
           class="w-full rounded-xl border border-borderline bg-washi/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:bg-card focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
       </div>
 
       <!-- 2. 感情（複数追加OK・それぞれ0〜100%スライダー） -->
       <div class="bg-washi/80 rounded-2xl border border-borderline p-4 space-y-3">
         <div>
-          <span class="text-sm font-bold text-ink block">2. 感情（複数追加OK）</span>
-          <p class="text-[11px] text-subink mt-0.5">モヤモヤは複数の感情が混ざっていることが普通です。当てはまるものをタップして追加できます。強さ（0〜100%）は任意で、スライダーを動かしたときだけ数字を保存します。動かさなければ「未評価」のまま保存できます。</p>
+          <span class="text-sm font-bold text-ink block">2. そのとき、どんな気持ちでしたか？</span>
+          <p class="text-[11px] text-subink mt-0.5">複数選んでも、「わからない」でも、空欄でも大丈夫です。当てはまるものをタップして追加できます。強さ（0〜100%）は任意で、スライダーを動かしたときだけ数字を保存します。動かさなければ「未評価」のまま保存できます。</p>
         </div>
 
         <div class="flex flex-wrap gap-1.5" id="cbt-emotion-chips"></div>
@@ -479,8 +483,9 @@
 
       <!-- 3. 思考 -->
       <div class="space-y-1.5">
-        <label for="cbt-thought" class="block text-sm font-bold text-ink">3. 思考（頭に浮かんだ言葉）</label>
-        <textarea id="cbt-thought" rows="3" placeholder="「〜すべき」「きっと嫌われた」など、頭の中で流れたセリフをそのまま"
+        <label for="cbt-thought" class="block text-sm font-bold text-ink">3. 頭に浮かんだ言葉はありますか？</label>
+        <p class="text-[11px] text-subink">気持ちの欄に考えが混ざっていても、訂正を求めません。肯定的な言い換えは課題にしません。</p>
+        <textarea id="cbt-thought" rows="3" placeholder="例：誘わないほうがよかったかな"
           class="w-full rounded-xl border border-borderline bg-washi/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:bg-card focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
       </div>
 
@@ -501,7 +506,8 @@
         <div class="mt-4 space-y-4">
           <!-- 4. 体の反応 -->
           <div class="bg-card rounded-2xl border border-borderline p-4 space-y-2.5">
-            <label for="cbt-body" class="block text-sm font-bold text-ink">4. 体の反応</label>
+            <label for="cbt-body" class="block text-sm font-bold text-ink">4. 体に気づいたことは？</label>
+        <p class="text-[11px] text-subink">探さなくてよい項目です。身体症状の原因を推定するものではありません。</p>
             <div class="flex flex-wrap gap-1.5" id="cbt-body-chips"></div>
             <textarea id="cbt-body" rows="2" placeholder="タップで追加、または自由に記入（単語だけでOK）"
               class="w-full rounded-xl border border-borderline bg-washi/70 px-3 py-2 text-sm text-ink placeholder:text-slate-400 focus:bg-card focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
@@ -509,7 +515,8 @@
 
           <!-- 5. 取った行動 -->
           <div class="bg-card rounded-2xl border border-borderline p-4 space-y-2.5">
-            <label for="cbt-behavior" class="block text-sm font-bold text-ink">5. 取った行動（やりたくなった行動）</label>
+            <label for="cbt-behavior" class="block text-sm font-bold text-ink">5. そのあと、何をしていましたか？</label>
+        <p class="text-[11px] text-subink">「何もしなかった」も書けます。行動を採点しません。</p>
             <div class="flex flex-wrap gap-1.5" id="cbt-behavior-chips"></div>
             <textarea id="cbt-behavior" rows="2" placeholder="タップで追加、または自由に記入"
               class="w-full rounded-xl border border-borderline bg-washi/70 px-3 py-2 text-sm text-ink placeholder:text-slate-400 focus:bg-card focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
@@ -518,24 +525,25 @@
           <!-- 6. 別の視点（問いかけチップ付き） -->
           <div class="bg-card rounded-2xl border border-borderline p-4 space-y-2.5">
             <div>
-              <label for="cbt-perspective" class="block text-sm font-bold text-ink">6. 別の視点</label>
-              <p class="text-[11px] text-subink mt-0.5">無理に前向きに考える必要はありません。別の見方があるか、事実に照らして考えてみましょう。</p>
+              <label for="cbt-perspective" class="block text-sm font-bold text-ink">6. 別の視点（任意）</label>
+              <p class="text-[11px] text-subink mt-0.5">無理に前向きに考える必要はありません。空欄のままでも大丈夫です。「明日の予定を決めたい」のような実際の困りごとが残ることもあります。解決を急がなくてかまいません。</p>
             </div>
             <div class="flex flex-wrap gap-1.5" id="cbt-perspective-chips"></div>
             <div id="cbt-perspective-guide" class="hidden fade-up-anim bg-sage-tint/70 border border-sage-light rounded-xl px-3 py-2 text-xs text-sage-dark leading-relaxed"></div>
-            <textarea id="cbt-perspective" rows="2" placeholder="例：「たまたま忙しいだけかもよ」「それだけ真剣に向き合ってた証拠だね」"
+            <textarea id="cbt-perspective" rows="2" placeholder="思いついたときだけ。空欄でも大丈夫です"
               class="w-full rounded-xl border border-borderline bg-washi/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:bg-card focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition resize-none"></textarea>
           </div>
 
           <!-- 7. 今日の「1ミリの行動」 -->
           <div class="bg-amberwarm-tint rounded-2xl border border-amberwarm-border p-4 space-y-2.5">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amberwarm text-white">おすすめ</span>
-              <label for="cbt-onemm" class="text-sm font-bold text-amberwarm-dark">7. 今日の「1ミリの行動」</label>
-            </div>
-            <p class="text-[11px] text-subink">問題を完璧に解決しなくて大丈夫。今の自分をほんの少し楽にする小さな一歩を選びましょう（保存すると「マイ記録」で振り返りやサイズ調整もできます）。</p>
+            <label for="cbt-onemm" class="text-sm font-bold text-amberwarm-dark">7. このあと、自分で選べそうなことはありますか？（任意）</label>
+            <p class="text-[11px] text-subink">「今は決めない」も選べます。空欄のまま保存しても、課題は作られません。書いたことを実行するかは、あとで決められます。</p>
+            <details class="bg-card/70 border border-amberwarm-border rounded-xl px-3 py-2">
+              <summary class="text-[11px] font-bold text-amberwarm-dark cursor-pointer">例を見る（任意）</summary>
+              <p class="text-[11px] text-subink mt-1.5 leading-relaxed">今の困りごとのうち、自分で決められそうな部分はありますか？ たとえば、明日いちばん早く家を出られる時間だけメモする。今は思いつかなくても、ここで区切れます。この短い問い自体の有効性や安全性は検証されていません。</p>
+            </details>
             <div class="flex flex-wrap gap-1.5" id="cbt-onemm-chips"></div>
-            <input id="cbt-onemm" type="text" placeholder="例：温かい飲み物を飲む、5分だけ目を閉じる"
+            <input id="cbt-onemm" type="text" placeholder="例：明日の出発時刻だけメモする（空欄でも大丈夫です）"
               class="w-full rounded-xl border border-amberwarm-border bg-card px-3 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-amberwarm focus:ring-2 focus:ring-amberwarm-tint outline-none transition" />
           </div>
         </div>
@@ -546,7 +554,7 @@
         <span class="block text-xs font-bold text-subink">書き出してみて、今の重さはどう？（えらばなくてもOK）</span>
         <div id="cbt-after-feeling-chips" class="flex flex-wrap gap-1.5"></div>
         <div id="cbt-distress-support" class="hidden bg-card border border-sage-light rounded-xl p-3.5 space-y-2.5" role="status">
-          <p class="text-xs sm:text-sm text-ink leading-relaxed">今は、ここで止めることもできます。書いた内容を保存しなくても大丈夫です。</p>
+          <p class="text-xs sm:text-sm text-ink leading-relaxed">ここで止めてかまいません。書いたことを読み返さずに離れられます。保存や追加の質問は求めません。</p>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="pauseCbtWork()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-sage text-white hover:bg-sage-hover transition">いったん休む</button>
             <button type="button" onclick="showSupportInfo()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-card text-sage-dark border border-sage-light hover:bg-washi transition">相談先を見る</button>
@@ -612,9 +620,13 @@
 
       <!-- 短いミニ解説 -->
       <div class="bg-sage-tint/75 border border-sage-light rounded-2xl p-3.5 text-xs sm:text-sm text-ink leading-relaxed">
-        モヤモヤを消すためではなく、浮かんだ考えを水面に置いて眺める練習です。考えが消えなくても、戻ってきても、失敗ではありません。つらくなったらいつでもやめて大丈夫です。
+        言葉が浮かぶ様子を、葉っぱにのせて眺めます。考えを消すためではありません。考えが消えなくても、戻ってきても、一枚で終えられます。枚数を目標にしません。つらくなったらいつでもやめて大丈夫です。安全に関わる場面では、流して忘れるのではなく、今の安全と周囲の助けを優先してください。
       </div>
 
+      <details class="bg-washi rounded-2xl border border-borderline px-4 py-3 text-xs text-subink">
+        <summary class="font-bold text-ink cursor-pointer select-none">動きを使わず読む</summary>
+        <p class="mt-2 leading-relaxed">「まだかな」という言葉が浮かんでいる。そう眺めるだけでも大丈夫です。読むだけで終えられます。</p>
+      </details>
       <!-- 奥行きのある川ステージ（スマホ縦画面でも広く見える設計） -->
       <div id="river-stage-wrap" class="relative rounded-3xl overflow-hidden border border-borderline shadow-inner h-[390px] sm:h-[430px] bg-[#E8F2ED]">
         <canvas id="leaf-river-canvas" class="w-full h-full block"></canvas>
@@ -657,7 +669,7 @@
       </div>
 
       <div id="leaf-example-complete" class="hidden fade-up-anim bg-sage-tint border border-sage-light rounded-2xl p-4 space-y-2.5" role="status">
-        <p class="text-xs sm:text-sm text-ink leading-relaxed">見本はここまでです。考えがまた浮かんできても大丈夫です。今、自分の中に浮かんでいる言葉があれば、一枚の葉っぱに載せることもできます。</p>
+        <p class="text-xs sm:text-sm text-ink leading-relaxed">これで見本はおしまいです。見本は記録に残りません。同じ言葉が戻ってきても、一枚で終えられます。今浮かんでいる言葉があれば、一枚の葉っぱに載せることもできます。</p>
         <div class="flex flex-wrap gap-2">
           <button type="button" onclick="startOwnLeafFromExample()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-sage text-white hover:bg-sage-hover transition">自分の言葉で一枚</button>
           <button type="button" onclick="finishLeafExample()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-card text-sage-dark border border-sage-light hover:bg-washi transition">今日はここまで</button>
@@ -676,12 +688,12 @@
 
         <label class="leaf-privacy-choice">
           <input id="leaf-remember-words" type="checkbox" onchange="setRememberLeafWords(this.checked)">
-          <span><strong>今日の言葉を再投入できるように保存する（任意）</strong><br>オフの場合、言葉そのものは端末に保存せず、見送った回数だけを記録します。</span>
+          <span><strong>今日の言葉を再投入できるように保存する（任意）</strong><br>オフの場合、葉っぱの言葉は残しません。見送った回数はこのブラウザに残ります。オンの場合、このブラウザに言葉を残します。共有端末では、ほかの人が読めることがあります。</span>
         </label>
         <!-- 当日の押し出し式チップ（最大6件・タップで再投入・日付リセット） -->
         <div id="leaf-recent-chips-wrap" class="hidden bg-washi rounded-2xl border border-borderline p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-subink">また浮かんだら、タップでもう一度流せます</span>
+            <span class="text-[11px] font-bold text-subink">同じ言葉が戻っても、流し直す必要はありません</span>
             <span class="text-[10px] text-subink/80">最大6件・翌日リセット</span>
           </div>
           <div id="leaf-recent-chips" class="flex flex-wrap gap-1.5"></div>
@@ -689,7 +701,7 @@
         </div>
 
         <p class="text-[11px] text-subink leading-relaxed text-center px-2">
-          同じ考えが何度戻ってきても大丈夫。そのたびに、ただ次の葉っぱに乗せるだけです。<br />
+          同じ考えが戻ってきても大丈夫です。消えるまで繰り返す必要はありません。<br />
           <span class="text-subink/75">※ 保存を選んだ言葉は当日の分だけブラウザに残り、翌日以降に開いたときに消去します。すぐ消すこともできます。</span>
         </p>
       </div>
@@ -713,8 +725,9 @@
           </div>
 
           <div class="bg-amberwarm-tint rounded-2xl border border-amberwarm-border p-3.5 space-y-1.5">
-            <label for="leaf-onemm" class="block text-xs font-bold text-amberwarm-dark">今日の「1ミリの行動」</label>
-            <input id="leaf-onemm" type="text" placeholder="例：深呼吸を3回して、温かいお茶を淹れる"
+            <label for="leaf-onemm" class="block text-xs font-bold text-amberwarm-dark">このあと、自分で選べそうなことは？（任意・決めなくても大丈夫です）</label>
+            <p class="text-[11px] text-subink">今の困りごとのうち、自分で決められそうな部分はありますか？ 今は思いつかなくても、ここで区切れます。</p>
+            <input id="leaf-onemm" type="text" placeholder="例：明日の出発時刻だけメモする（空欄でも大丈夫です）"
               class="w-full rounded-xl border border-amberwarm-border bg-card px-3 py-2 text-sm text-ink placeholder:text-slate-400 focus:border-amberwarm focus:ring-2 focus:ring-amberwarm-tint outline-none transition" />
           </div>
 
@@ -763,7 +776,7 @@
       </div>
 
       <div class="bg-sage-tint/75 border border-sage-light rounded-2xl p-3.5 text-xs sm:text-sm text-ink leading-relaxed">
-        自分の行動を「大切にしたい方向に近づく動き」と「つらさから遠ざかる動き」に分けて眺めます。同じ行動でも状況によって意味は変わります。避けることが悪いという意味ではありません。
+        自分の行動を「大切なことに近づこうとする動き」と「つらい気持ちや言葉から離れようとする動き」に分けて眺めます。同じ行動が両方に入ることもあります。今は決めずに閉じても大丈夫です。離れることが自分を守る場面もあり、避けることが悪いという意味ではありません。欄はすべて飛ばせます。
       </div>
 
       <!-- 2×2 俯瞰マトリックス -->
@@ -772,8 +785,8 @@
           ▲ 外側（目に見える行動）
         </div>
         <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-bold px-1">
-          <span class="text-amberwarm-dark">◀ 避ける・遠ざかる</span>
-          <span class="text-sage-dark">大切にする・近づく ▶</span>
+          <span class="text-amberwarm-dark">◀ つらさから離れようとする</span>
+          <span class="text-sage-dark">大切なことに近づこうとする ▶</span>
         </div>
 
         <div class="relative">
@@ -782,7 +795,7 @@
               class="text-left rounded-2xl border-2 p-3 min-h-[112px] sm:min-h-[126px] transition flex flex-col justify-between bg-amberwarm-tint/60 border-amberwarm-border hover:border-amberwarm">
               <div>
                 <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/90 text-amberwarm-dark border border-amberwarm-border">Step 3</span>
-                <p class="text-xs font-bold text-ink mt-1 leading-tight">つらいとき、つい何をする？</p><p class="text-[10px] text-subink mt-0.5">避けるための行動</p>
+                <p class="text-xs font-bold text-ink mt-1 leading-tight">そのつらさから少し離れたいとき、どんなことをしますか？</p><p class="text-[10px] text-subink mt-0.5">離れようとする行動</p>
               </div>
               <p id="mx-preview-away" class="text-[11px] text-subink line-clamp-3 mt-1.5 leading-snug">タップして書く</p>
             </button>
@@ -791,7 +804,7 @@
               class="text-left rounded-2xl border-2 p-3 min-h-[112px] sm:min-h-[126px] transition flex flex-col justify-between bg-sage-tint/70 border-sage-light hover:border-sage">
               <div>
                 <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/90 text-sage-dark border border-sage-light">Step 4</span>
-                <p class="text-xs font-bold text-ink mt-1 leading-tight">今日できそうな小さなことは？</p><p class="text-[10px] text-subink mt-0.5">近づく1ミリの行動</p>
+                <p class="text-xs font-bold text-ink mt-1 leading-tight">大切にしたいことに沿って、選べそうなことは？</p><p class="text-[10px] text-subink mt-0.5">近づこうとする行動（決めなくても大丈夫です）</p>
               </div>
               <p id="mx-preview-toward" class="text-[11px] text-subink line-clamp-3 mt-1.5 leading-snug">タップして書く</p>
             </button>
@@ -800,7 +813,7 @@
               class="text-left rounded-2xl border-2 p-3 min-h-[112px] sm:min-h-[126px] transition flex flex-col justify-between bg-washi border-borderline hover:border-amberwarm">
               <div>
                 <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-white text-subink border border-borderline">Step 2</span>
-                <p class="text-xs font-bold text-ink mt-1 leading-tight">どんな気持ちや考えが引っかかる？</p><p class="text-[10px] text-subink mt-0.5">つらい感情・思考</p>
+                <p class="text-xs font-bold text-ink mt-1 leading-tight">気がかりな気持ちや言葉はありますか？</p><p class="text-[10px] text-subink mt-0.5">つらい気持ち・言葉</p>
               </div>
               <p id="mx-preview-unwanted" class="text-[11px] text-subink line-clamp-3 mt-1.5 leading-snug">タップして書く</p>
             </button>
@@ -809,14 +822,14 @@
               class="text-left rounded-2xl border-2 p-3 min-h-[112px] sm:min-h-[126px] transition flex flex-col justify-between bg-washi border-sage ring-2 ring-sage-tint">
               <div>
                 <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-sage-tint text-sage-dark border border-sage-light">Step 1</span>
-                <p class="text-xs font-bold text-ink mt-1 leading-tight">本当はどんな自分でいたい？</p><p class="text-[10px] text-subink mt-0.5">大切にしたい価値・人</p>
+                <p class="text-xs font-bold text-ink mt-1 leading-tight">この場面で、大切にしたい人やことは？</p><p class="text-[10px] text-subink mt-0.5">大切にしたい人・こと</p>
               </div>
               <p id="mx-preview-values" class="text-[11px] text-subink line-clamp-3 mt-1.5 leading-snug">タップして書く</p>
             </button>
           </div>
 
           <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <button type="button" id="mx-observer-btn" onclick="cycleObserverGrounding()" aria-label="観察する私：10秒グラウンディングを開く"
+            <button type="button" id="mx-observer-btn" onclick="cycleObserverGrounding()" aria-label="観察する私：休み方のメモを開く"
               class="pointer-events-auto w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-ink hover:bg-sage-dark active:scale-95 text-white shadow-md border-[3px] border-card ring-2 ring-sage/25 hover:ring-sage/50 flex flex-col items-center justify-center text-center p-1 transition cursor-pointer">
               <span class="text-[10px] sm:text-[11px] font-bold leading-tight">観察する<br />私</span>
               <span class="text-[8px] text-sage-light/90 mt-0.5 font-medium">タップ</span>
@@ -828,7 +841,7 @@
           ▼ 内側（心の中の体験）
         </div>
         <p class="text-[10px] text-subink/80 text-center">
-          真ん中の「観察する私」をタップすると、10秒だけ呼吸に戻るメモが開きます
+          真ん中の「観察する私」をタップすると、休み方のメモが開きます（任意）
         </p>
 
         <!-- 10秒グラウンディングカード（タップで開閉＆切替） -->
@@ -840,7 +853,7 @@
           <p id="mx-observer-text" class="text-xs sm:text-sm text-ink leading-relaxed"></p>
           <div class="flex justify-end">
             <button type="button" onclick="cycleObserverGrounding(true)" class="text-[11px] font-semibold text-sage-dark underline">
-              別の10秒メモを見る
+              別の休み方メモを見る
             </button>
           </div>
         </div>
@@ -851,7 +864,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span id="mx-editor-step" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sage text-white">Step 1</span>
-            <h3 id="mx-editor-title" class="text-sm font-bold text-ink">本当はどんな自分でいたい？</h3><span id="mx-editor-term" class="text-[11px] text-subink">大切にしたい価値・人</span>
+            <h3 id="mx-editor-title" class="text-sm font-bold text-ink">この場面で、大切にしたい人やことは？</h3><span id="mx-editor-term" class="text-[11px] text-subink">大切にしたい人・こと</span>
           </div>
         </div>
 
@@ -873,6 +886,7 @@
         </div>
       </div>
 
+      <p class="text-[11px] text-subink leading-relaxed">同じ行動が両方に入ることもあります。今は決めずに閉じても大丈夫です。人間関係の修復や接触を自動で提案するものではありません。</p>
       <div class="flex items-center justify-end gap-2.5 pt-1">
         <button type="button" onclick="resetMatrixForm()"
           class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-subink hover:text-ink hover:bg-slate-100 transition">
@@ -912,11 +926,14 @@
           <div class="min-w-0">
             <p class="text-xs font-semibold text-sage-dark">今日のこころ天気</p>
             <h2 id="weather-title" class="text-lg sm:text-xl font-bold text-ink mt-1">未記録</h2>
-            <p class="text-xs text-subink mt-1">今の感覚に近い空模様を、あなた自身で選べます。</p>
+            <p class="text-xs text-subink mt-1">今を天気にたとえるなら？ 自分で選ぶことも、今日はつけないこともできます。これは候補や自動判定ではなく、本人が選んだときだけ記録されます。画面を開くだけでは確定しません。</p>
           </div>
         </div>
         <div id="weather-picker-grid" class="grid grid-cols-5 gap-1.5" aria-label="今日の天気を選ぶ"></div>
-        <button type="button" id="weather-reset-auto-btn" onclick="clearManualWeather()" class="hidden text-xs font-medium text-sage-dark underline">今日の天気を取り消す</button>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="clearManualWeather()" class="text-xs font-medium text-sage-dark underline">今日はつけない</button>
+          <button type="button" id="weather-reset-auto-btn" onclick="clearManualWeather()" class="hidden text-xs font-medium text-sage-dark underline">今日の天気を取り消す</button>
+        </div>
         <div class="bg-washi rounded-2xl border border-borderline p-4 space-y-3">
           <h3 class="text-sm font-bold text-ink">最近7日間の記録</h3>
           <div id="weather-history" class="grid grid-cols-7 gap-1"></div>
@@ -949,7 +966,7 @@
         <div class="flex flex-wrap items-start justify-between gap-2">
           <div>
             <h2 class="text-base font-bold text-ink">1ミリの行動・サイズ調整</h2>
-            <p class="text-xs text-subink mt-0.5">タップして「少し動けた」「重かったから小さく刻む」をゆるく記録できます。</p>
+            <p class="text-xs text-subink mt-0.5">本人が開いたときだけ振り返れます。実行の催促はしません。決めない選択も尊重します。</p>
           </div>
           <button type="button" onclick="openAddActionSheet()"
             class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amberwarm-tint hover:bg-amberwarm/20 text-amberwarm-dark border border-amberwarm-border transition shrink-0">
@@ -1074,13 +1091,14 @@
       </div>
 
       <div class="space-y-2.5">
-        <input id="leaf-sheet-input" aria-label="葉っぱに乗せる言葉" type="text" maxlength="60" placeholder="例：また失敗するかも、休むのはダメだ"
+        <input id="leaf-sheet-input" aria-label="葉っぱに乗せる言葉" type="text" maxlength="60" placeholder="例：まだかな、明日の予定、うまく言えない"
           class="w-full rounded-xl border border-borderline bg-washi px-3.5 py-3 text-sm text-ink placeholder:text-slate-400 focus:bg-card focus:border-sage focus:ring-2 focus:ring-sage-tint outline-none transition" />
 
-        <div class="space-y-1.5">
-          <span class="text-[11px] text-subink">うまく打てないときは、近いものをタップしてもOK</span>
-          <div id="leaf-quick-chips" class="flex flex-wrap gap-1.5"></div>
-        </div>
+        <details class="space-y-1.5">
+          <summary class="text-[11px] font-bold text-subink cursor-pointer">例を見る（任意）</summary>
+          <p class="text-[11px] text-subink mt-1.5">選んでも、すぐには流れません。</p>
+          <div id="leaf-quick-chips" class="flex flex-wrap gap-1.5 mt-1.5"></div>
+        </details>
       </div>
 
       <div class="flex items-center justify-end gap-2 pt-1">
@@ -1113,23 +1131,23 @@
 
       <!-- ステップ1：3択 -->
       <div class="space-y-2">
-        <p class="text-xs font-bold text-subink">やってみて（または今みて）どうでしたか？</p>
+        <p class="text-xs font-bold text-subink">その後、どうしましたか？（答えなくても閉じられます）</p>
         <div class="grid grid-cols-1 gap-2">
           <button type="button" id="rev-choice-moved" onclick="selectReviewOutcome('moved')"
             class="text-left px-3.5 py-3 rounded-2xl border border-borderline bg-washi hover:border-sage transition">
-            <span class="text-xs sm:text-sm font-bold text-ink block">少し動けた</span>
+            <span class="text-xs sm:text-sm font-bold text-ink block">試した</span>
             <span class="text-[11px] text-subink">完璧じゃなくても、1ミリでも触れられたらこれ</span>
           </button>
 
           <button type="button" id="rev-choice-heavy" onclick="selectReviewOutcome('heavy')"
             class="text-left px-3.5 py-3 rounded-2xl border border-borderline bg-washi hover:border-amberwarm transition">
-            <span class="text-xs sm:text-sm font-bold text-ink block">やってみたけど重かった</span>
+            <span class="text-xs sm:text-sm font-bold text-ink block">別のことにした／重かった</span>
             <span class="text-[11px] text-subink">今の自分に合わせて、もっと小さく刻み直せる</span>
           </button>
 
           <button type="button" id="rev-choice-rest" onclick="selectReviewOutcome('rest')"
             class="text-left px-3.5 py-3 rounded-2xl border border-borderline bg-washi hover:border-mist transition">
-            <span class="text-xs sm:text-sm font-bold text-ink block">まだ・いまはお休み</span>
+            <span class="text-xs sm:text-sm font-bold text-ink block">保留にした</span>
             <span class="text-[11px] text-subink">いまのバッテリー量には大きかっただけ。棚に置いてもOK</span>
           </button>
         </div>
@@ -1211,15 +1229,19 @@
     <div class="sheet-up-anim bg-card w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl border border-borderline p-5 pb-7 sm:pb-5 shadow-2xl space-y-4">
       <div class="w-10 h-1 rounded-full bg-borderline mx-auto sm:hidden"></div>
       <div class="flex items-center justify-between gap-2">
-        <h3 class="text-sm sm:text-base font-bold text-ink">今日の「1ミリの行動」を置く</h3>
+        <h3 class="text-sm sm:text-base font-bold text-ink">このあと、自分で選べそうなことは？</h3>
         <button type="button" onclick="closeAddActionSheet()" aria-label="閉じる"
           class="w-8 h-8 rounded-full text-subink hover:bg-washi flex items-center justify-center text-lg">×</button>
       </div>
-      <input id="direct-action-input" aria-label="今日の小さな行動" type="text" placeholder="例：温かい飲み物を飲む、PCを開くだけ"
+      <details class="bg-washi border border-borderline rounded-xl px-3 py-2">
+        <summary class="text-[11px] font-bold text-subink cursor-pointer">例を見る（任意）</summary>
+        <p class="text-[11px] text-subink mt-1.5 leading-relaxed">今の困りごとのうち、自分で決められそうな部分はありますか？ たとえば、明日いちばん早く家を出られる時間だけメモする。今は思いつかなくても、ここで区切れます。この短い問い自体の有効性や安全性は検証されていません。</p>
+      </details>
+      <input id="direct-action-input" aria-label="今日の小さな行動" type="text" placeholder="例：明日の出発時刻だけメモする"
         class="w-full rounded-xl border border-amberwarm-border bg-washi px-3.5 py-3 text-sm text-ink placeholder:text-slate-400 focus:bg-card focus:border-amberwarm outline-none" />
       <div class="flex items-center justify-end gap-2">
         <button type="button" onclick="closeAddActionSheet()"
-          class="px-4 py-2 rounded-xl text-xs text-subink hover:bg-washi transition">やめる</button>
+          class="px-4 py-2 rounded-xl text-xs text-subink hover:bg-washi transition">今は決めない</button>
         <button type="button" onclick="submitDirectAction()"
           class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sage hover:bg-sage-hover text-white transition">置いておく</button>
       </div>
@@ -1290,70 +1312,70 @@
         placeholder: '例：あのときすごく真剣だったな、そんなに抱え込まなくて大丈夫だよ',
       },
       {
-        label: '今の自分に50点あげるなら？',
-        guide: '100点じゃなくてOK。今の自分の「それでもよくやっているところ」を1つだけ見つけるなら？',
-        placeholder: '例：しんどい中でもこうして画面を開いて言葉にできた',
+        label: '具体的な一場面だけなら？',
+        guide: '「どうして私っていつもこうなんだろう」と浮かんだら、一場面だけ書くならどこでしょう。ここで区切ってもかまいません。',
+        placeholder: '例：寝る前、ベッドで送った文を読み返していた',
       },
       {
         label: '大切な友達になんて言う？',
-        guide: 'もし大切な友達がまったく同じ状況で悩んでいたら、隣でなんて声をかけますか？',
-        placeholder: '例：たまたま忙しいだけかもよ、それだけ真剣に向き合ってた証拠だね',
+        guide: 'もし大切な友達が同じ状況なら、どんな言い方が合いそうでしょう。中立的な文でも、最初の一文のままでもかまいません。',
+        placeholder: '例：返事を待つの、落ち着かないよね／いま、返事を待っている',
       },
     ];
     const CBT_AFTER_FEELINGS = ['少し軽くなった', '変わらない', 'まだ重い', 'かえってつらくなった'];
 
     const OBSERVER_GROUNDING_NOTES = [
       {
-        title: '足の裏と呼吸の10秒メモ',
-        text: 'いま、足の裏が床や靴にふれている感覚を3秒だけ感じてみましょう。そのあと、息をひとつだけゆっくり長く吐き出してみます。',
+        title: '休み方のメモ',
+        text: '何もしないまま閉じてもかまいません。もし見られそうなら、目に入る色をひとつ眺めてみましょう。',
       },
       {
-        title: '真ん中から見渡す10秒メモ',
+        title: '休み方のメモ',
         text: '肩の力をそっと落として、目の前にある色や光をひとつだけ眺めてみましょう。思考や感情の渦から一歩さがって見渡す場所が「観察する私」です。',
       },
       {
-        title: 'いい・悪いを決めない10秒メモ',
-        text: '胸やお腹が呼吸で小さく動くのを、ただ眺めてみましょう。「避ける行動」も「つらい気持ち」も、今はジャッジせずに置いておいて大丈夫です。',
+        title: 'いい・悪いを決めないメモ',
+        text: '離れようとする行動も、近づこうとする行動も、今はジャッジせずに置いておいて大丈夫です。同じ行動が両方に入ることもあります。',
       },
     ];
 
     // タブ2：葉っぱワーク用クイックチップ
-    const LEAF_QUICK_THOUGHTS = ['また失敗するかも', 'ちゃんとしなきゃ', '嫌われたかもしれない', '休むのはダメだ', '全部うまくいかない'];
+    const LEAF_QUICK_THOUGHTS = ['まだかな', '明日の予定', 'うまく言えない'];
 
     // タブ3：ACTマトリックス定義
     const MATRIX_ORDER = ['values', 'unwanted', 'away', 'toward'];
     const MATRIX_META = {
       values: {
         step: 'Step 1',
-        title: '本当はどんな自分でいたい？',
-        term: '大切にしたい価値・人',
-        hint: '本当はどうありたいですか？大切にしたい人や、大事にしたい生き方・価値観を書いてみましょう。',
-        placeholder: '例：自分のペースを大事にしたい、誠実に向き合いたい、家族や友達との時間を大切にしたい',
+        title: 'この場面で、大切にしたい人やことは？',
+        term: '大切にしたい人・こと',
+        hint: 'この場面で大切にしたい人やことはありますか？ 空欄でも大丈夫です。',
+        placeholder: '例：相手の都合と、自分の休む時間',
         chips: ['自分の心と体を大切にしたい', '誠実に学び続けたい', '大切な人と穏やかに過ごしたい', '不完全でも一歩進みたい'],
       },
       unwanted: {
         step: 'Step 2',
-        title: 'どんな気持ちや考えが引っかかる？',
-        term: 'つらい感情・思考',
-        hint: '大切なことに向かおうとするとき、心の中に浮かんでくる不安や思考はありますか？',
-        placeholder: '例：失敗したらどうしようという焦り、嫌われる怖さ、完璧にできない無力感',
+        title: '気がかりな気持ちや言葉はありますか？',
+        term: 'つらい気持ち・言葉',
+        hint: '気がかりな気持ちや言葉はありますか？ 思い出したくないときは飛ばせます。',
+        placeholder: '例：嫌われたかも',
         chips: ['失敗する怖さ', '人にどう見られるかの不安', 'どうせ無理だという思考', '焦り・イライラ'],
       },
       away: {
         step: 'Step 3',
-        title: 'つらいとき、つい何をする？',
-        term: '避けるための行動',
-        hint: 'つらさから離れようとするとき、どんな行動をとりますか？ 良し悪しを決めず、その場面での働きを眺めてみましょう。',
-        placeholder: '例：不安をごまかすためにスマホを見続ける、やるべきことを先延ばしにする',
-        chips: ['スマホをダラダラ見る', '課題を先延ばしにする', 'ひとりで抱え込んで黙る', '夜ふかししてしまう'],
+        title: 'そのつらさから少し離れたいとき、どんなことをしますか？',
+        term: '離れようとする行動',
+        hint: 'つらい気持ちや言葉から少し離れたいとき、どんなことをしますか？ 良し悪しを決めず、その場面での働きを眺めてみましょう。離れることが自分を守る場面もあります。',
+        placeholder: '例：今夜はスマホを置く',
+        chips: ['今夜はスマホを置く', '返信を明日にする', 'ひとりで静かに過ごす', '画面から離れる'],
       },
       toward: {
         step: 'Step 4',
-        title: '今日できそうな小さなことは？',
-        term: '近づく1ミリの行動',
-        hint: '不安があっても大丈夫。Step 1の「大切なもの」に1ミリだけ近づく具体的な行動を1つ書いてみましょう。',
-        placeholder: '例：5分だけタイマーをかけて机に向かう、温かい飲み物を飲んで深呼吸する',
-        chips: ['5分だけ手をつけてみる', '信頼できる人に少し話す', '深呼吸して肩の力を抜く', '今日は早めに布団に入る'],
+        title: '大切にしたいことに沿って、選べそうなことは？',
+        term: '近づこうとする行動',
+        hint: '大切にしたいことに沿って、選べそうなことはありますか？ 決めずに閉じても大丈夫です。同じ行動が両方に入ることもあります。',
+        placeholder: '例：今夜はスマホを置く',
+        chips: ['今夜はスマホを置く', '落ち着いてから返信する', '信頼できる人に少し話す', '今日は早めに休む'],
       },
     };
 
@@ -3493,10 +3515,10 @@
     function fillMatrixExample() {
       if (MATRIX_ORDER.some(k => matrixValues[k].trim()) && !confirm('入力中の内容を記入例に置き換えますか？')) return;
       matrixValues = {
-        values: '自分のペースを大事にしながら、誠実に学び続けたい',
-        unwanted: '失敗したらどうしようという焦り、人にどう見られるかの不安',
-        away: '不安をごまかすためにスマホをダラダラ見る、課題を先延ばしにする',
-        toward: '5分だけタイマーをかけて机に向かう、温かい飲み物を飲んで深呼吸する',
+        values: '相手の都合と、自分の休む時間',
+        unwanted: '嫌われたかも',
+        away: '今夜はスマホを置く',
+        toward: '今夜はスマホを置く',
       };
       updateMatrixPreviews();
       selectMatrixQuadrant(activeMatrixKey);
@@ -3671,7 +3693,7 @@
     function submitDirectAction() {
       const val = document.getElementById('direct-action-input').value.trim();
       if (!val) {
-        showToast('小さな一歩を1行書いてみてください');
+        showToast('今は決めない場合は「今は決めない」で閉じられます');
         return;
       }
       if (!registerOneMmAction(val, 'MANUAL')) return;
@@ -3888,10 +3910,10 @@
       } else {
         const d = rec.data;
         lines.push('ワーク：今の自分マップ（ACTマトリックス）');
-        if (d.values) lines.push(`■ Step1 本当はどんな自分でいたい？（大切にしたい価値・人）：${d.values}`);
-        if (d.unwanted) lines.push(`■ Step2 どんな気持ちや考えが引っかかる？（つらい感情・思考）：${d.unwanted}`);
-        if (d.away) lines.push(`■ Step3 つらいとき、つい何をする？（避けるための行動）：${d.away}`);
-        if (d.toward) lines.push(`■ Step4 今日できそうな小さなこと（近づく1ミリの行動）：${d.toward}`);
+        if (d.values) lines.push(`■ Step1 この場面で、大切にしたい人やことは？（大切にしたい人・こと）：${d.values}`);
+        if (d.unwanted) lines.push(`■ Step2 気がかりな気持ちや言葉（つらい気持ち・言葉）：${d.unwanted}`);
+        if (d.away) lines.push(`■ Step3 そのつらさから少し離れたいとき（離れようとする行動）：${d.away}`);
+        if (d.toward) lines.push(`■ Step4 大切にしたいことに沿って、選べそうなこと（近づこうとする行動）：${d.toward}`);
       }
       return lines.join('\n');
     }
